@@ -1274,6 +1274,7 @@ def main():
     with open(os.path.join(OUT,"api","_names.js"),"w",encoding="utf-8") as f: f.write("module.exports = "+json.dumps(names,ensure_ascii=False)+";\n")
     write("vercel.json", json.dumps({"cleanUrls": False, "trailingSlash": True, "redirects": [{"source": "/_src/:path*", "destination": "/", "permanent": False}, {"source": "/_build/:path*", "destination": "/", "permanent": False}],
         "rewrites":[{"source":"/daily.xml","destination":"/api/feed"}],
+        "functions":{"api/telegram.js":{"maxDuration":60}},
         "crons":[{"path":"/api/telegram?daily=1","schedule":"30 7 * * *"},{"path":"/api/indexnow","schedule":"0 6 * * 1"}],
         "headers":[{"source":"/img/(.*)","headers":[{"key":"Cache-Control","value":"public, max-age=604800"}]}]}, indent=1))
     print(f"{len(PRODUCTS)} products, {len(urls)} pages -> {OUT}/ (base {BASE})")

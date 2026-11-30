@@ -19,6 +19,11 @@
    "destination": "/api/feed"
   }
  ],
+ "functions": {
+  "api/telegram.js": {
+   "maxDuration": 60
+  }
+ },
  "crons": [
   {
    "path": "/api/telegram?daily=1",

@@ -117,8 +117,17 @@ module.exports = async (req, res) => {
   // daily post to a channel (Vercel Cron)
   if (q.daily) {
     if (!key || (req.headers.authorization !== 'Bearer ' + key && q.key !== key)) return res.status(401).json({ error: 'unauthorized' });
-    if (!process.env.TELEGRAM_CHANNEL) return res.status(200).json({ skipped: 'no channel' });
-    return res.status(200).json(await sendToday(process.env.TELEGRAM_CHANNEL, true));
+    if (!process.env.TELEGRAM_CHANNEL) { console.log('tg-daily ' + JSON.stringify({ ok: false, error: 'no channel' })); return res.status(200).json({ skipped: 'no channel' }); }
+    // one retry after a short pause: AliExpress / DeepSeek / Telegram can fail transiently
+    let r = null, tries = 0;
+    for (; tries < 2; tries++) {
+      try { r = await sendToday(process.env.TELEGRAM_CHANNEL, true); } catch (e) { r = { ok: false, description: String(e.message || e) }; }
+      if (r && r.ok) break;
+      if (tries === 0) await new Promise(f => setTimeout(f, 15000));
+    }
+    // one greppable line per run, read by the daily monitor (Vercel runtime logs)
+    console.log('tg-daily ' + JSON.stringify({ ok: !!(r && r.ok), tries: tries + (r && r.ok ? 1 : 0), error: r && !r.ok ? (r.description || 'unknown') : undefined, msg: r && r.result && r.result.message_id }));
+    return res.status(200).json(r);
   }
 
   // webhook updates from Telegram
