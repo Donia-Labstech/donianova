@@ -161,7 +161,7 @@ const RULES = {
   airmouse: { min: 4, keep: /remote|air ?mouse|تحكم/i, drop: /cover|\bcase\b|silicone|sleeve|غطاء|حافظة/i },
   inkjet:   { min: 50, keep: /printer|طابعة/i, drop: PRN_DROP },
   a4print:  { min: 30, keep: /printer|طابعة/i, drop: PRN_DROP },
-  photoprn: { min: 15, keep: /(photo|picture|صور).*(printer|طابعة)|(printer|طابعة).*(photo|picture|صور)/i, drop: /\bA4\b|shipping label|zink paper|photo paper(?! printer)|cartridge|refill|ribbon|^\d+ ?(sheets?|pcs|packs?)/i }
+  photoprn: { min: 15, keep: /(photo|picture|صور).*(printer|طابعة)|(printer|طابعة).*(photo|picture|صور)/i, drop: /\bA4\b|shipping label|zink paper|printer paper|\d+ ?sheets|photo paper(?! printer)|cartridge|refill|ribbon|^\d+ ?(sheets?|pcs|packs?)/i }
 };
 
 // Free-text search: Arabic (or mixed) queries are turned into short English keywords,
