@@ -717,6 +717,11 @@ body.ovl-on{overflow:hidden}
 .cp-tips ul{margin:0;padding-inline-start:20px;display:grid;gap:10px;line-height:1.75}
 .cp-avoid{margin:14px 0 0;padding:10px 14px;border-radius:12px;background:rgba(242,194,102,.14);line-height:1.7}
 .cp-rel{margin-top:22px}.cp-disc{color:var(--muted);font-size:13px;margin-top:16px}
+.cp-tg-s{padding-block:6px 4px}.cp-tg{display:flex;align-items:center;gap:16px;padding:16px 20px;border-radius:20px;text-decoration:none;color:#fff;background:linear-gradient(120deg,#1B1155,#2AABEE);box-shadow:0 18px 40px -24px rgba(42,171,238,.8);transition:transform .25s}
+.cp-tg:hover{transform:translateY(-3px)}.cp-tg img{width:64px;height:64px;border-radius:16px;flex:none}
+.cp-tg-t{display:grid;gap:4px;flex:1}.cp-tg-t b{font-size:17px}.cp-tg-t span{opacity:.88;font-size:14px;line-height:1.6}
+.cp-tg-b{flex:none;padding:10px 16px;border-radius:999px;background:#fff;color:#1B1155;font-weight:800;font-size:14px}
+@media (max-width:620px){.cp-tg{flex-wrap:wrap}.cp-tg-b{width:100%;text-align:center}}
 .cp-chips{display:flex;flex-wrap:wrap;gap:8px}
 .cp-chips a{padding:8px 14px;border-radius:999px;border:1px solid var(--line);text-decoration:none;color:inherit;font-weight:600;font-size:14px;transition:.2s}
 .cp-chips a:hover{border-color:#E6B95B;transform:translateY(-2px)}

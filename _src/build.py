@@ -667,10 +667,12 @@ CAT_UI = {
  "ar": dict(hub="كل الأقسام", hubT="كل أقسام التقنية بأسعار اليوم", hubL="تصفّح أقسام DoniaNova: لكل قسم صفحة فيها أفضل العروض الحيّة من علي إكسبريس، ونصائح صادقة قبل الشراء، وأسئلة شائعة.",
             deals="أفضل العروض الآن", dealsP="مرتّبة حسب الأكثر مبيعاً، بتقييم 85% فأكثر. الأسعار تتحدث تلقائياً، فتأكّد من السعر النهائي على صفحة المنتج.",
             tips="ما الذي تتحقق منه قبل الشراء", faq="أسئلة شائعة", rel="أقسام قريبة", all="🔎 قارن كل عروض القسم", guide="📘 اقرأ دليل الشراء", adv="🧠 جرّب المستشار الذكي",
+            tgT="📢 لا تفوّت أفضل عرض كل صباح", tgP="انضم إلى قناتنا على تيليغرام: كل يوم نختار قسماً ونقارن أفضل 3 منتجات بالسعر والتقييم والمبيعات الحقيقية. مجاناً.", tgB="انضم للقناة ↗",
             disc="روابط عمولة: قد نحصل على عمولة صغيرة دون أي تكلفة إضافية عليك.", load="جارٍ تحميل العروض…", n="قسماً"),
  "en": dict(hub="All sections", hubT="All tech sections at today's prices", hubL="Browse every DoniaNova section: each one has the best live AliExpress deals, honest tips before you buy, and common questions.",
             deals="Best deals right now", dealsP="Best sellers first, rated 85%+ only. Prices update automatically, so check the final price on the product page.",
             tips="What to check before you buy", faq="Frequently asked questions", rel="Related sections", all="🔎 Compare all deals in this section", guide="📘 Read the buying guide", adv="🧠 Try the smart advisor",
+            tgT="📢 Never miss the best deal of the morning", tgP="Join our Telegram channel: every day we pick a section and compare the top 3 products by real price, rating and sales. Free.", tgB="Join the channel ↗",
             disc="Affiliate links: we may earn a small commission at no extra cost to you.", load="Loading deals…", n="sections"),
 }
 ADV_N = {"tvbox":"tv","tvstick":"tv","airmouse":"tv","smartphone":"phone","rugged":"phone","tablet":"tablet","kidstab":"tablet","ereader":"tablet","laptop":"laptop","minipc":"laptop","inkjet":"printer","a4print":"printer","photoprn":"printer","labelprn":"printer"}
@@ -707,6 +709,10 @@ def cat_page(k, lang):
 <div class="grid" id="cpGrid" data-n="{k}"><!--DN-PRODUCTS--></div>
 <p class="status" id="cpSt" hidden>{e(U['load'])}</p>
 <div class="cp-btns">{btns}</div></div></section>
+<section class="cp-tg-s"><div class="wrap"><a class="cp-tg" href="https://t.me/donianova_deals" target="_blank" rel="noopener">
+<img src="/img/tg-channel.jpg" alt="" width="64" height="64" loading="lazy">
+<span class="cp-tg-t"><b>{e(U['tgT'])}</b><span>{e(U['tgP'])}</span></span>
+<span class="cp-tg-b">{e(U['tgB'])}</span></a></div></section>
 <section class="cp-info"><div class="wrap"><div class="cp-cols">
 <div class="cp-tips"><h2>{e(U['tips'])}</h2><ul>{tips}</ul><p class="cp-avoid"><span aria-hidden="true">⚠️</span> {e(C['avoid'])}</p></div>
 <div class="cp-faq"><h2>{e(U['faq'])}</h2><div class="faq">{faq}</div></div></div>
@@ -742,6 +748,11 @@ CSS_CAT = r"""
 .cp-tips ul{margin:0;padding-inline-start:20px;display:grid;gap:10px;line-height:1.75}
 .cp-avoid{margin:14px 0 0;padding:10px 14px;border-radius:12px;background:rgba(242,194,102,.14);line-height:1.7}
 .cp-rel{margin-top:22px}.cp-disc{color:var(--muted);font-size:13px;margin-top:16px}
+.cp-tg-s{padding-block:6px 4px}.cp-tg{display:flex;align-items:center;gap:16px;padding:16px 20px;border-radius:20px;text-decoration:none;color:#fff;background:linear-gradient(120deg,#1B1155,#2AABEE);box-shadow:0 18px 40px -24px rgba(42,171,238,.8);transition:transform .25s}
+.cp-tg:hover{transform:translateY(-3px)}.cp-tg img{width:64px;height:64px;border-radius:16px;flex:none}
+.cp-tg-t{display:grid;gap:4px;flex:1}.cp-tg-t b{font-size:17px}.cp-tg-t span{opacity:.88;font-size:14px;line-height:1.6}
+.cp-tg-b{flex:none;padding:10px 16px;border-radius:999px;background:#fff;color:#1B1155;font-weight:800;font-size:14px}
+@media (max-width:620px){.cp-tg{flex-wrap:wrap}.cp-tg-b{width:100%;text-align:center}}
 .cp-chips{display:flex;flex-wrap:wrap;gap:8px}
 .cp-chips a{padding:8px 14px;border-radius:999px;border:1px solid var(--line);text-decoration:none;color:inherit;font-weight:600;font-size:14px;transition:.2s}
 .cp-chips a:hover{border-color:#E6B95B;transform:translateY(-2px)}
