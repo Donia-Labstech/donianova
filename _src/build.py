@@ -241,7 +241,7 @@ def head(lang, title, desc, path, image=None, jsonld=None):
 <body>
 """
 
-WORLD_TONE = ["rose","cyan","teal","violet","gold","rose","blue","blue","blue","gold"]
+WORLD_TONE = ["rose","violet","gold","cyan","teal","violet","gold","rose","blue","blue","blue","gold"]
 def worlds(lang):
     out = []
     for i,(g,items) in enumerate(DEALS_T[_L(lang)]["tabs"]):
@@ -356,6 +356,7 @@ def card(p, lang):
 
 from v10 import hot_section, promise_band, overlays, imgbtn, V10_JS, CSS_V10, promo_bar, PROMO_JS, CSS_PROMO, CSS_GLOW
 from catcards import CARD
+from v11 import devices_band, ph_rotator, V11_JS, CSS_V11
 
 HOME_CATS = {
  "ar": ("كل أقسام التقنية 🧭","عروض حيّة من علي إكسبريس، تتحدّث تلقائياً كل ساعة.",[("📶","قارئ QR لاسلكي","qrscan"),("⚡","شاحن لاسلكي","wcharge"),("🎧","سماعات رأس لاسلكية","headphone"),("🔊","مكبر صوت بلوتوث","btspeaker"),("🖱️","فأرة لاسلكية","wmouse"),("🚗","CarPlay لاسلكي","carplay"),("📡","مقوّي واي فاي","extender"),("💍","ماسح الخاتم","ringscan"),("🏷️","قارئ الباركود","barcode"),("💾","أقراص SSD محمولة","ssd"),("🗄️","أقراص صلبة خارجية","hdd"),("🔌","شواحن سريعة","charger"),("🔋","بطاريات محمولة","powerbank"),("📱","حوامل الهاتف","phone"),("⌚","ساعات ذكية","watch"),("🎧","سماعات","audio"),("⌨️","لوحات مفاتيح","keyboard"),("✍️","ألواح الكتابة","board"),("🎥","كاميرات ويب","webcam"),("🎙️","ميكروفونات","mic"),("📽️","بروجكتور داتاشو","projector"),("🖥️","شاشات محمولة","monitor"),("🌐","أجهزة الترجمة","translator"),("🖊️","قلم الترجمة","scanpen"),("🎙️","مسجّل صوت","recorder"),("💡","إضاءة وحامل","ringlight"),("🎬","كاميرا أكشن","actioncam"),("💳","بطاقات الذاكرة","microsd"),("🧾","طابعات الفواتير","receiptprn"),("📄","كاميرا المستندات","doccam"),("✈️","محوّلات السفر","travel"),("🧳","ميزان الحقائب","luggage"),("🛡️","حماية RFID","rfid")],
@@ -366,13 +367,13 @@ HOME_CATS = {
 
 def hsearch(lang):
     ar = lang == "ar"
-    pop = [("qrscan","قارئ QR لاسلكي","Wireless QR scanner"),("wcharge","شاحن لاسلكي","Wireless charger"),("barcode","قارئ باركود","Barcode scanner"),("ssd","SSD محمول","Portable SSD"),("projector","داتاشو","Projector"),("translator","جهاز ترجمة","AI translator"),("powerbank","بطارية محمولة","Power bank")]
+    pop = [("tvbox","تي في بوكس","Android TV box"),("laptop","حاسوب محمول","Laptop"),("tablet","تابلت","Tablet"),("qrscan","قارئ QR لاسلكي","Wireless QR scanner"),("wcharge","شاحن لاسلكي","Wireless charger"),("barcode","قارئ باركود","Barcode scanner"),("ssd","SSD محمول","Portable SSD"),("projector","داتاشو","Projector")]
     chips = "".join(f'<a href="/{lang}/deals/#{k}">{e(a if ar else b)}</a>' for k,a,b in pop)
     return (f'<form class="hsearch" action="/{lang}/deals/" role="search">'
             f'<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M20 20l-4.2-4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>'
             f'<input type="search" name="q" id="hq" autocomplete="off" aria-label="{"ابحث عن منتج" if ar else "Search products"}" placeholder="{"ابحث عن أي منتج تقني: سماعة، SSD، داتاشو…" if ar else "Search any tech product: earbuds, SSD, projector…"}">'
             + imgbtn(lang) + f'<button type="submit">{"ابحث" if ar else "Search"}</button></form>'
-            f'<div class="hpop"><span>{"الأكثر بحثاً:" if ar else "Popular:"}</span>{chips}</div>')
+            f'<div class="hpop"><span>{"الأكثر بحثاً:" if ar else "Popular:"}</span>{chips}</div>' + ph_rotator(lang))
 
 def catcard(ic, n, k, lang):
     tone, bar, ben, har, hen = CARD.get(k, ("violet","","","",""))
@@ -494,6 +495,7 @@ def home(lang):
     return (head(lang, u["site_title"], u["site_desc"], "", jsonld=ld) + masthead(lang, "", hero) + f"""<main>
 <div class="wrap"><div class="trust">{trust}</div></div>
 {promo_bar(lang)}
+{devices_band(lang)}
 {hot_section(lang)}
 {promise_band(lang)}
 {stats_band(lang)}
@@ -595,6 +597,8 @@ def guides_index(lang):
 DEALS_T = {
  "ar": dict(title="عروض اليوم | DoniaNova", h="عروض اليوم 🔥", lead="منتجات رائجة في مجالاتنا، بأسعار محدّثة تلقائياً من علي إكسبريس. السعر النهائي قد يتغيّر، فتأكّد منه على صفحة المنتج.",
    tabs=[("🔥 الأكثر رواجاً",[("smartring","خاتم ذكي"),("dashcam","كاميرا السيارة"),("seccam","كاميرا مراقبة واي فاي"),("ledstrip","إضاءة LED ذكية"),("carvac","مكنسة السيارة"),("gamepad","يد تحكم للألعاب"),("massager","مسدس التدليك"),("trimmer","ماكينة الحلاقة"),("toothbrush","فرشاة أسنان كهربائية"),("neckfan","مروحة الرقبة")]),
+         ("💻 الأجهزة الذكية",[("smartphone","هواتف ذكية"),("rugged","هواتف متينة"),("tablet","أجهزة لوحية"),("kidstab","تابلت الأطفال"),("ereader","قارئ الكتب الإلكترونية"),("laptop","حواسيب محمولة"),("minipc","كمبيوتر مصغّر")]),
+         ("📺 التلفاز والطابعات",[("tvbox","أجهزة Android TV"),("tvstick","Android TV ستيك"),("airmouse","جهاز تحكم صوتي"),("inkjet","طابعات الحبر الملونة"),("a4print","طابعات A4 بلا حبر"),("photoprn","طابعات الصور"),("labelprn","طابعات الملصقات")]),
          ("📶 عالم اللاسلكي",[("qrscan","قارئ QR لاسلكي"),("ringscan","ماسح الخاتم"),("wmouse","فأرة لاسلكية"),("wcombo","لوحة وفأرة لاسلكية"),("wcharge","شاحن لاسلكي"),("headphone","سماعات رأس لاسلكية"),("btspeaker","مكبر صوت بلوتوث"),("btreceiver","مستقبل بلوتوث"),("carplay","CarPlay لاسلكي"),("wifi","محوّل واي فاي"),("extender","مقوّي واي فاي")]),
          ("📱 الهاتف والصوت",[("audio","سماعات"),("phone","حوامل الهاتف"),("charger","شواحن سريعة"),("powerbank","بطاريات محمولة"),("cable","كوابل الشحن"),("watch","ساعات ذكية")]),
          ("💾 التخزين والحاسوب",[("ssd","أقراص SSD محمولة"),("hdd","أقراص صلبة خارجية"),("microsd","بطاقات الذاكرة"),("cardreader","قارئ البطاقات"),("flash","فلاش USB"),("class","موزّعات USB"),("keyboard","لوحات مفاتيح")]),
@@ -610,6 +614,8 @@ DEALS_T = {
    S={"res":"نتائج البحث","for":"عن","hook":"نتائج حيّة من علي إكسبريس، مرتّبة حسب الأكثر مبيعاً، وأخفينا ما تقييمه ضعيف.","cats":"أقسام مطابقة:","none":"لم نجد نتائج. جرّب كلمة أبسط، أو اختر قسماً من الأقسام.","short":"اكتب حرفين على الأقل."}),
  "en": dict(title="Today's Deals | DoniaNova", h="Today's deals 🔥", lead="Trending products in our niches, with prices pulled live from AliExpress. Final prices can change, so check them on the product page.",
    tabs=[("🔥 Trending now",[("smartring","Smart rings"),("dashcam","Dash cams"),("seccam","Wi-Fi security cameras"),("ledstrip","Smart LED lights"),("carvac","Car vacuums"),("gamepad","Game controllers"),("massager","Massage guns"),("trimmer","Hair trimmers"),("toothbrush","Electric toothbrushes"),("neckfan","Neck fans")]),
+         ("💻 Smart devices",[("smartphone","Smartphones"),("rugged","Rugged phones"),("tablet","Tablets"),("kidstab","Kids tablets"),("ereader","E-book readers"),("laptop","Laptops"),("minipc","Mini PCs")]),
+         ("📺 TV & printers",[("tvbox","Android TV boxes"),("tvstick","Android TV sticks"),("airmouse","Voice remotes"),("inkjet","Colour inkjet printers"),("a4print","Ink-free A4 printers"),("photoprn","Photo printers"),("labelprn","Label printers")]),
          ("📶 Wireless world",[("qrscan","Wireless QR scanners"),("ringscan","Ring scanners"),("wmouse","Wireless mice"),("wcombo","Keyboard + mouse sets"),("wcharge","Wireless chargers"),("headphone","Wireless headphones"),("btspeaker","Bluetooth speakers"),("btreceiver","Bluetooth receivers"),("carplay","Wireless CarPlay"),("wifi","Wi-Fi adapters"),("extender","Wi-Fi extenders")]),
          ("📱 Phone & audio",[("audio","Earbuds"),("phone","Phone holders"),("charger","Fast chargers"),("powerbank","Power banks"),("cable","Charging cables"),("watch","Smart watches")]),
          ("💾 Storage & computer",[("ssd","Portable SSDs"),("hdd","External hard drives"),("microsd","Memory cards"),("cardreader","Card readers"),("flash","USB flash drives"),("class","USB hubs"),("keyboard","Keyboards")]),
@@ -635,7 +641,7 @@ def deals(lang):
     tones = {k:v[0] for k,v in CARD.items()}
     names = {k:n for _,items in d["tabs"] for k,n in items}
     icons = {k:ic for ic,_,k in HOME_CATS[_L(lang)][2]}
-    icons.update({"wcombo":"⌨️","btreceiver":"📻","wifi":"📶","smartring":"💍","dashcam":"📹","seccam":"🛡️","ledstrip":"🌈","carvac":"🧹","gamepad":"🎮","massager":"💆","trimmer":"✂️","toothbrush":"🪥","neckfan":"🌀"})
+    icons.update({"wcombo":"⌨️","btreceiver":"📻","wifi":"📶","smartring":"💍","dashcam":"📹","seccam":"🛡️","ledstrip":"🌈","carvac":"🧹","gamepad":"🎮","massager":"💆","trimmer":"✂️","toothbrush":"🪥","neckfan":"🌀","smartphone":"📱","rugged":"🛡️","tablet":"📲","kidstab":"🧸","ereader":"📖","laptop":"💻","minipc":"🖥️","tvbox":"📺","tvstick":"📡","airmouse":"🎛️","inkjet":"🖨️","a4print":"📄","photoprn":"🖼️","labelprn":"🏷️"})
     B = {"ar":{"off":"خصم","best":"⭐ الأكثر مبيعاً","top":"👍 تقييم","save":"وفّر","cdT":"تخفيضات 11.11 تبدأ خلال","cdS":"جهّز سلّتك الآن، الأسعار تنخفض في موعدها","liveT":"تخفيضات 11.11 جارية الآن 🎉","liveS":"حتى 18 نوفمبر، اغتنم الفرصة قبل انتهائها","d":"ي","h":"س","m":"د","s":"ث"},
          "en":{"off":"off","best":"⭐ Best seller","top":"👍 Rated","save":"Save","cdT":"11.11 sale starts in","cdS":"Fill your cart now, prices drop on time","liveT":"11.11 sale is live 🎉","liveS":"Until Nov 18, grab it before it ends","d":"d","h":"h","m":"m","s":"s"}}[_L(lang)]
     cfg = json.dumps({"lang":lang,"go":d["go"],"hooks":hooks,"tones":tones,"names":names,"icons":icons,"B":B,"sold":d["sold"],"fail":d["fail"],"empty":d["empty"],"loading":d["loading"],"updated":d["updated"],"home":url(lang),"S":d["S"]}, ensure_ascii=False)
@@ -1238,7 +1244,7 @@ def main():
     write("deals.js", DEALS_JS); shutil.copytree("api", os.path.join(OUT, "api"))
     cat = [{"slug":p["slug"],"cat":p["cat"],"ar":{"name":p["ar"][0],"why":p["ar"][1],"best":p["ar"][2]},"en":{"name":p["en"][0],"why":p["en"][1],"best":p["en"][2]}} for p in PRODUCTS]
     write("api/_catalog.js", "module.exports = " + json.dumps(cat, ensure_ascii=False, indent=1) + ";\n")
-    write("style.css", CSS + CSS_V4 + CSS_V5 + CSS_V6 + CSS_V7 + CSS_V8 + CSS_V9 + CSS_V10 + CSS_PROMO + CSS_GLOW + "\n@media (max-width:560px){.lang a{padding:4px 7px;font-size:12px}.lang{gap:0;padding:2px}.tright{gap:6px}}\n@media (max-width:380px){.lang a{padding:4px 6px}}\n"); write("site.js", JS + NOVA_JS + TILT_JS + NAV_JS + V10_JS + PROMO_JS); shutil.copy("promos.json", os.path.join(OUT, "promos.json")); shutil.copy("labels.json", os.path.join(OUT, "img", "labels.json")); write("favicon.svg", FAVICON); write("index.html", ROOT)
+    write("style.css", CSS + CSS_V4 + CSS_V5 + CSS_V6 + CSS_V7 + CSS_V8 + CSS_V9 + CSS_V10 + CSS_PROMO + CSS_GLOW + CSS_V11 + "\n@media (max-width:560px){.lang a{padding:4px 7px;font-size:12px}.lang{gap:0;padding:2px}.tright{gap:6px}}\n@media (max-width:380px){.lang a{padding:4px 6px}}\n"); write("site.js", JS + NOVA_JS + TILT_JS + NAV_JS + V10_JS + PROMO_JS + V11_JS); shutil.copy("promos.json", os.path.join(OUT, "promos.json")); shutil.copy("labels.json", os.path.join(OUT, "img", "labels.json")); write("favicon.svg", FAVICON); write("index.html", ROOT)
     for g in os.listdir("."):
         if g.startswith("google") and g.endswith(".html"): shutil.copy(g, os.path.join(OUT, g))
     urls = []

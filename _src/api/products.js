@@ -72,7 +72,22 @@ const NICHES = {
   massager:  'massage gun deep tissue portable',
   trimmer:   'hair trimmer men cordless professional',
   toothbrush:'sonic electric toothbrush rechargeable',
-  neckfan:   'portable neck fan rechargeable bladeless'
+  neckfan:   'portable neck fan rechargeable bladeless',
+  // 📱💻 smart devices
+  smartphone:'smartphone global version',
+  rugged:    'rugged smartphone global version',
+  tablet:    'android tablet 11 inch wifi',
+  kidstab:   'kids tablet 8 inch',
+  ereader:   'ebook reader e-ink',
+  laptop:    'laptop 15.6 inch intel SSD',
+  minipc:    'mini PC intel N100',
+  // 📺🖨️ TV & printers
+  tvbox:     'android tv box 4K',
+  tvstick:   'android tv stick 4K',
+  airmouse:  'air mouse voice remote control',
+  inkjet:    'wifi color inkjet printer',
+  a4print:   'portable A4 thermal printer',
+  photoprn:  'mini photo printer bluetooth'
 };
 
 // Never list spy / covert-surveillance gear (illegal in many countries, against our values)
@@ -80,7 +95,13 @@ const BANNED = /\bspy\b|hidden (camera|recorder)|covert|eavesdrop|wiretap|bug de
 
 // Per-niche guards: drop accessories that match the keywords but are not the product itself
 const ACCESSORY = /enclosure|case|adapter|caddy|حافظة|علبة|الضميمة|محول|صندوق|غلاف|حاوية/i;
-const WIRED = /\bwired\b|(?<!لا)سلكي/i;
+const PHONE_KEEP = /phone|smartphone|mobile|هاتف|جوال|موبايل/i;
+const PHONE_DROP = /\bcase\b|cover|protector|film|glass|tempered|holder|stand|lens|cable|charger|battery|housing|lcd|display assembly|replacement|parts|dummy|model toy|غلاف|واقي|زجاج|حامل|كابل|شاحن|بطارية|شاشة بديلة/i;
+const TAB_KEEP = /tablet|\bpad\b|tab\b|لوح|تابلت/i;
+const TAB_DROP = /\bcase\b|cover|protector|film|glass|stylus only|pen only|\bstand\b|holder|\bbag\b|sleeve|lcd writing|writing (tablet|board)|drawing tablet|graphics tablet|replacement|غلاف|واقي|حامل|حقيبة|كتابة/i;
+const TV_DROP = /replacement|remote control for|bracket|mount|holder|\bcase\b|cover|cable only|antenna|حامل|غطاء/i;
+const PRN_DROP = /\bfor (hp|epson|canon|brother)\b|compatible (with|for)|(cartridge|ink|paper|toner) for|refill|toner|ribbon|print ?head|nozzle|spare|parts|^\d+ ?(rolls?|pcs|pack)|خرطوشة|إعادة تعبئة|رأس الطباعة/i;
+const WIRED =/\bwired\b|(?<!لا)سلكي/i;
 const RULES = {
   smartring:{ min: 15, keep: /ring|خاتم/i, drop: /sizer|charger only|case|box|مقاس/i },
   dashcam:  { min: 15, drop: /mount|holder|cable|card only|حامل|كابل/i },
@@ -127,7 +148,20 @@ const RULES = {
   monitor:  { min: 40, drop: /stand|case|bag|حامل|حقيبة|غطاء/i },
   doccam:   { min: 20 },
   labelprn: { min: 18, drop: /paper|sticker|label roll|ribbon|ورق|ملصق|شريط/i },
-  receiptprn:{ min: 18, drop: /paper|roll|ورق|لفة/i }
+  receiptprn:{ min: 18, drop: /paper|roll|ورق|لفة/i },
+  smartphone:{ min: 60, keep: PHONE_KEEP, drop: PHONE_DROP },
+  rugged:   { min: 80, keep: PHONE_KEEP, drop: PHONE_DROP },
+  tablet:   { min: 60, keep: TAB_KEEP, drop: TAB_DROP },
+  kidstab:  { min: 35, keep: TAB_KEEP, drop: TAB_DROP },
+  ereader:  { min: 50, keep: /e-?ink|e-?book|e-?reader|reader|قارئ|كتب|حبر/i, drop: /case|cover|sleeve|protector|film|غلاف|واقي/i },
+  laptop:   { min: 150, keep: /laptop|notebook|ultrabook|لابتوب|حاسوب|كمبيوتر محمول/i, drop: /\bfor (laptop|notebook|macbook)|stand|bag|sleeve|\bcase\b|cooling pad|cooler|skin|sticker|replacement|adapter|charger|keyboard cover|حامل|حقيبة|غلاف|تبريد|شاحن/i },
+  minipc:   { min: 90, keep: /mini ?pc|computer|كمبيوتر|حاسوب/i, drop: /\bcase\b|bracket|mount|stand|cable|حامل|كابل/i },
+  tvbox:    { min: 15, keep: /tv ?box|box|android tv|تلفاز|تلفزيون|بوكس/i, drop: TV_DROP },
+  tvstick:  { min: 15, keep: /stick|dongle|ستيك|عصا/i, drop: TV_DROP },
+  airmouse: { min: 4, keep: /remote|air ?mouse|تحكم/i, drop: /cover|\bcase\b|silicone|sleeve|غطاء|حافظة/i },
+  inkjet:   { min: 50, keep: /printer|طابعة/i, drop: PRN_DROP },
+  a4print:  { min: 30, keep: /printer|طابعة/i, drop: PRN_DROP },
+  photoprn: { min: 15, keep: /printer|طابعة/i, drop: PRN_DROP }
 };
 
 // Free-text search: Arabic (or mixed) queries are turned into short English keywords,
@@ -183,14 +217,31 @@ module.exports = async (req, res) => {
   const text = String(q.q || '').replace(/[<>"'`]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 60);
   if (text.length >= 2) {
     const lang = q.lang === 'ar' || q.lang === 'fr' ? q.lang : 'en';
+    // Device advisor: optional product-type rules (kind) and a budget window (min/max, USD)
+    const rule = RULES[q.kind] || null;
+    const lo = Math.max(0, Number(q.min) || 0), hi = Math.max(0, Number(q.max) || 0);
     try {
       const kw = await toKeywords(text);
-      const items = await frOverlay((await ali.search(kw, { lang: lang === 'ar' ? 'ar' : 'en', size: 50 }))
+      let items = (await ali.search(kw, { lang: lang === 'ar' ? 'ar' : 'en', size: 50 }))
         .filter(p => !BANNED.test(p.title))
-        .filter(p => { const r = parseFloat(p.rating); return !(r > 0 && r < 85); })
-        .slice(0, 24), kw, lang);
+        .filter(p => { const r = parseFloat(p.rating); return !(r > 0 && r < 85); });
+      if (rule) items = items
+        .filter(p => !(rule.min && Number(p.price) < rule.min))
+        .filter(p => !(rule.drop && rule.drop.test(p.title)))
+        .filter(p => !(rule.keep && !rule.keep.test(p.title)));
+      let relaxed = false;
+      if (lo || hi) {
+        const inRange = items.filter(p => { const v = Number(p.price); return v >= lo && (!hi || v <= hi); });
+        if (inRange.length >= 4) items = inRange;
+        else {
+          relaxed = true;
+          const dist = v => v < lo ? lo - v : (hi && v > hi ? v - hi : 0);
+          items = items.slice().sort((a, b) => dist(Number(a.price)) - dist(Number(b.price))).slice(0, 8);
+        }
+      }
+      items = await frOverlay(items.slice(0, 24), kw, lang);
       res.setHeader('Cache-Control', 's-maxage=3600, stale-while-revalidate=86400');
-      return res.status(200).json({ q: text, kw, lang, updated: new Date().toISOString(), items });
+      return res.status(200).json({ q: text, kw, lang, updated: new Date().toISOString(), relaxed, items });
     } catch (e) {
       return res.status(502).json({ error: e.message === 'upstream' ? 'upstream' : 'fetch_failed' });
     }
