@@ -379,7 +379,7 @@
     var u='/api/products?q='+encodeURIComponent(S.kw)+'&kind='+S.kind+'&min='+S.min+'&max='+S.max+'&lang='+LGA;
     fetch(u).then(function(r){return r.json()}).then(function(j){
       var it=((j&&j.items)||[]).slice(0,8);
-      if(!it.length){st.textContent=tx('fail');grid.innerHTML='';return;}
+      if(!it.length){st.textContent=tx(j&&j.error?'fail':'none');grid.innerHTML='';return;}
       st.textContent=j.relaxed?tx('near'):tx('found');
       grid.innerHTML=it.map(card).join('');
     }).catch(function(){st.textContent=tx('fail');grid.innerHTML='';});

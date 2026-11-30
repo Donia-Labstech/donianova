@@ -134,7 +134,7 @@ def devices_band(lang):
 <div class="grid dv-cards" id="dvGrid"></div>
 <div class="dv-acts"><button type="button" class="btn btn-ghost" id="dvAgain">{e(L('↺ ابدأ من جديد','↺ Start again'))}</button><a class="btn btn-gold" id="dvAll" href="/{lang}/deals/">{e(L('كل عروض هذا القسم','All deals in this section'))} {arrow}</a></div>
 </div>
-<span hidden id="dvTxt" data-x="1"><span class="t-load">{e(L('نبحث لك في علي إكسبريس…','Searching AliExpress for you…'))}</span><span class="t-found">{e(L('أفضل النتائج لك، مرتّبة حسب الأكثر مبيعاً:','Your best matches, best sellers first:'))}</span><span class="t-near">{e(L('لم نجد ما يكفي ضمن ميزانيتك، فهذه أقرب الخيارات لها:','Not enough within your budget, so here are the closest options:'))}</span><span class="t-fail">{e(L('تعذّر التحميل الآن. جرّب بعد قليل.','Could not load right now. Try again shortly.'))}</span><span class="t-go">{e(L('🛒 اشترِ الآن','🛒 Buy now'))}</span><span class="t-sold">{e(L('مبيع','sold'))}</span></span>
+<span hidden id="dvTxt" data-x="1"><span class="t-load">{e(L('نبحث لك في علي إكسبريس…','Searching AliExpress for you…'))}</span><span class="t-found">{e(L('أفضل النتائج لك، مرتّبة حسب الأكثر مبيعاً:','Your best matches, best sellers first:'))}</span><span class="t-near">{e(L('لم نجد ما يكفي ضمن ميزانيتك، فهذه أقرب الخيارات لها:','Not enough within your budget, so here are the closest options:'))}</span><span class="t-none">{e(L('لا توجد نتائج مناسبة الآن لهذا الاختيار. جرّب ميزانية أخرى أو استعمالاً آخر.','No good matches right now for this choice. Try another budget or use.'))}</span><span class="t-fail">{e(L('تعذّر التحميل الآن. جرّب بعد قليل.','Could not load right now. Try again shortly.'))}</span><span class="t-go">{e(L('🛒 اشترِ الآن','🛒 Buy now'))}</span><span class="t-sold">{e(L('مبيع','sold'))}</span></span>
 </div></div></div></section>"""
 
 
@@ -200,7 +200,7 @@ V11_JS = r"""
     var u='/api/products?q='+encodeURIComponent(S.kw)+'&kind='+S.kind+'&min='+S.min+'&max='+S.max+'&lang='+LGA;
     fetch(u).then(function(r){return r.json()}).then(function(j){
       var it=((j&&j.items)||[]).slice(0,8);
-      if(!it.length){st.textContent=tx('fail');grid.innerHTML='';return;}
+      if(!it.length){st.textContent=tx(j&&j.error?'fail':'none');grid.innerHTML='';return;}
       st.textContent=j.relaxed?tx('near'):tx('found');
       grid.innerHTML=it.map(card).join('');
     }).catch(function(){st.textContent=tx('fail');grid.innerHTML='';});

@@ -147,7 +147,7 @@ const RULES = {
   hdmiwifi: { min: 8 },
   monitor:  { min: 40, drop: /stand|case|bag|حامل|حقيبة|غطاء/i },
   doccam:   { min: 20 },
-  labelprn: { min: 18, drop: /paper|sticker|label roll|ribbon|ورق|ملصق|شريط/i },
+  labelprn: { min: 18, keep: /printer|maker|طابعة/i, drop: /^\d+ ?(rolls?|pcs|pack)|(paper|stickers?|labels?|rolls?|tape|ribbon) (for|only|compatible)|compatible (with|for)|refill|ribbon|cartridge|ورق ل|لفات/i },
   receiptprn:{ min: 18, drop: /paper|roll|ورق|لفة/i },
   smartphone:{ min: 60, keep: PHONE_KEEP, drop: PHONE_DROP },
   rugged:   { min: 80, keep: PHONE_KEEP, drop: PHONE_DROP },
@@ -161,7 +161,7 @@ const RULES = {
   airmouse: { min: 4, keep: /remote|air ?mouse|تحكم/i, drop: /cover|\bcase\b|silicone|sleeve|غطاء|حافظة/i },
   inkjet:   { min: 50, keep: /printer|طابعة/i, drop: PRN_DROP },
   a4print:  { min: 30, keep: /printer|طابعة/i, drop: PRN_DROP },
-  photoprn: { min: 15, keep: /printer|طابعة/i, drop: PRN_DROP }
+  photoprn: { min: 15, keep: /(photo|picture|صور).*(printer|طابعة)|(printer|طابعة).*(photo|picture|صور)/i, drop: /\bA4\b|shipping label|zink paper|photo paper(?! printer)|cartridge|refill|ribbon|^\d+ ?(sheets?|pcs|packs?)/i }
 };
 
 // Free-text search: Arabic (or mixed) queries are turned into short English keywords,
