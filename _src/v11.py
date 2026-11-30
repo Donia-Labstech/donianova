@@ -221,8 +221,8 @@ V11_JS = r"""
 
 def ph_rotator(lang):
     ar = lang == "ar"
-    items = (["🔍 تي في بوكس أندرويد 4K…", "🔍 حاسوب محمول للدراسة…", "🔍 تابلت للأطفال…", "🔍 هاتف Global Version…", "🔍 طابعة بلا حبر…", "🔍 قارئ باركود لاسلكي…"] if ar else
-             ["🔍 Android TV box 4K…", "🔍 Laptop for study…", "🔍 Kids tablet…", "🔍 Global version phone…", "🔍 Printer with no ink…", "🔍 Wireless barcode scanner…"])
+    items = (["تي في بوكس أندرويد 4K…", "حاسوب محمول للدراسة…", "تابلت للأطفال…", "هاتف Global Version…", "طابعة بلا حبر…", "قارئ باركود لاسلكي…"] if ar else
+             ["Android TV box 4K…", "Laptop for study…", "Kids tablet…", "Global version phone…", "Printer with no ink…", "Wireless barcode scanner…"])
     return '<span hidden id="phRot">' + "".join(f"<span>{e(x)}</span>" for x in items) + '</span>'
 
 

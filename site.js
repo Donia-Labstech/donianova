@@ -396,3 +396,24 @@
   setInterval(function(){if(document.activeElement===f||f.value)return;f.placeholder=list[i++%list.length];},2600);
   f.addEventListener('blur',function(){if(!f.value)f.placeholder=base;});
 })();
+
+/* ---------- v13 hero: live pick of the day ---------- */
+(function(){
+  var main=document.getElementById('hxMain'); if(!main)return;
+  var LG=document.documentElement.lang||'en', K=LG==='ar'?'ar':LG==='fr'?'fr':'en';
+  var sold=(document.querySelector('#hxTxt .t-sold')||{}).textContent||'';
+  function set(id,v){var n=document.getElementById(id);if(n)n.textContent=v;}
+  fetch('/api/today/').then(function(r){return r.ok?r.json():null}).then(function(t){
+    if(!t||!t.winner)return;
+    var w=t.winner, names=(t.names&&t.names[K])||[], wi=+t.wi||0, top=t.top||[];
+    var img=document.getElementById('hxImg'); img.src=w.img; img.alt=names[wi]||'';
+    set('hxName',names[wi]||'');
+    set('hxPrice','$'+w.price); set('hxRate',w.rating?'★ '+w.rating:''); set('hxSold',w.sold?w.sold+' '+sold:'');
+    document.getElementById('hxBuy').href=w.link;
+    document.getElementById('hxCmp').href='/'+LG+'/c/'+t.niche+'/';
+    var others=top.map(function(p,i){return {p:p,n:names[i]||''}}).filter(function(x,i){return i!==wi});
+    ['hx-m1','hx-m2'].forEach(function(c,i){var m=document.querySelector('.'+c),o=others[i];if(!m||!o)return;
+      m.querySelector('img').src=o.p.img; m.querySelector('b').textContent=(o.n||'').slice(0,28); m.querySelector('.hx-mp').textContent='$'+o.p.price;});
+    main.classList.add('ready');
+  }).catch(function(){});
+})();

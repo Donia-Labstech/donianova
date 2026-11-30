@@ -358,6 +358,7 @@ from v10 import hot_section, promise_band, overlays, imgbtn, V10_JS, CSS_V10, pr
 from catcards import CARD
 from v11 import devices_band, ph_rotator, V11_JS, CSS_V11
 from v12 import footer_v12, CSS_FOOT
+from v13 import hero_v13, HERO_JS, CSS_HERO
 
 HOME_CATS = {
  "ar": ("كل أقسام التقنية 🧭","عروض حيّة من علي إكسبريس، تتحدّث تلقائياً كل ساعة.",[("📶","قارئ QR لاسلكي","qrscan"),("⚡","شاحن لاسلكي","wcharge"),("🎧","سماعات رأس لاسلكية","headphone"),("🔊","مكبر صوت بلوتوث","btspeaker"),("🖱️","فأرة لاسلكية","wmouse"),("🚗","CarPlay لاسلكي","carplay"),("📡","مقوّي واي فاي","extender"),("💍","ماسح الخاتم","ringscan"),("🏷️","قارئ الباركود","barcode"),("💾","أقراص SSD محمولة","ssd"),("🗄️","أقراص صلبة خارجية","hdd"),("🔌","شواحن سريعة","charger"),("🔋","بطاريات محمولة","powerbank"),("📱","حوامل الهاتف","phone"),("⌚","ساعات ذكية","watch"),("🎧","سماعات","audio"),("⌨️","لوحات مفاتيح","keyboard"),("✍️","ألواح الكتابة","board"),("🎥","كاميرات ويب","webcam"),("🎙️","ميكروفونات","mic"),("📽️","بروجكتور داتاشو","projector"),("🖥️","شاشات محمولة","monitor"),("🌐","أجهزة الترجمة","translator"),("🖊️","قلم الترجمة","scanpen"),("🎙️","مسجّل صوت","recorder"),("💡","إضاءة وحامل","ringlight"),("🎬","كاميرا أكشن","actioncam"),("💳","بطاقات الذاكرة","microsd"),("🧾","طابعات الفواتير","receiptprn"),("📄","كاميرا المستندات","doccam"),("✈️","محوّلات السفر","travel"),("🧳","ميزان الحقائب","luggage"),("🛡️","حماية RFID","rfid")],
@@ -477,10 +478,8 @@ def home(lang):
     art = '<div class="h-art" aria-hidden="true"><span class="h-live">⚡ ' + e(live) + '</span>' + "".join(
         f'<div class="fc fc{i+1}"><img src="/{p["img"]}" alt="" width="220" height="220"><b>{e(p[_L(lang)][0][:34])}</b><span>{e(CATS[p["cat"]][_L(lang)])}</span></div>'
         for i, p in enumerate(art_items)) + '<div class="h-orb"></div></div>'
-    hero = f"""<div class="hero hero2"><div class="h-txt"><div class="eyebrow">{e(t['eyebrow'])}</div><h1><span class="glow">{e(t['title'])}</span></h1><p>{e(t['lead'])}</p>
-    <div class="pillars"><span>{e(t['p1'])}</span><span>{e(t['p2'])}</span><span>{e(t['p3'])}</span><span>{e(t['p4'])}</span></div>
-    {hsearch(lang)}
-    <div class="cta-row"><a class="btn btn-gold" href="#picks">{e(cta[0])} ↓</a><a class="btn btn-ghost" href="/{lang}/deals/">{e(cta[1])}</a></div></div>{art}</div>"""
+    fb = [dict(img="/"+p["img"], name=p[_L(lang)][0], cat=CATS[p["cat"]][_L(lang)]) for p in art_items]
+    hero = hero_v13(lang, hsearch(lang), url, fb)
     TR = {"ar":[("✓","مختارة يدوياً","كل منتج نراجع مواصفاته"),("⚠","عيوب بصراحة","نذكر ما لا يناسبك أيضاً"),("🌍","3 لغات","عربي، إنجليزي، فرنسي"),("↻","تحديث أسبوعي","عروض وحملات جديدة")],
           "en":[("✓","Hand-picked","Every spec checked"),("⚠","Honest downsides","We say who it is not for"),("🌍","3 languages","Arabic, English, French"),("↻","Updated weekly","New deals and campaigns")]}[_L(lang)]
     trust = "".join(f'<div><i aria-hidden="true">{a}</i><p style="margin:0"><b>{e(b)}</b><span>{e(c)}</span></p></div>' for a,b,c in TR)
@@ -1344,7 +1343,7 @@ def main():
     write("deals.js", DEALS_JS); shutil.copytree("api", os.path.join(OUT, "api"))
     cat = [{"slug":p["slug"],"cat":p["cat"],"ar":{"name":p["ar"][0],"why":p["ar"][1],"best":p["ar"][2]},"en":{"name":p["en"][0],"why":p["en"][1],"best":p["en"][2]}} for p in PRODUCTS]
     write("api/_catalog.js", "module.exports = " + json.dumps(cat, ensure_ascii=False, indent=1) + ";\n")
-    write("style.css", CSS + CSS_V4 + CSS_V5 + CSS_V6 + CSS_V7 + CSS_V8 + CSS_V9 + CSS_V10 + CSS_PROMO + CSS_GLOW + CSS_V11 + CSS_CAT + CSS_FOOT + "\n@media (max-width:560px){.lang a{padding:4px 7px;font-size:12px}.lang{gap:0;padding:2px}.tright{gap:6px}}\n@media (max-width:380px){.lang a{padding:4px 6px}}\n"); write("site.js", JS + NOVA_JS + TILT_JS + NAV_JS + V10_JS + PROMO_JS + V11_JS); shutil.copy("promos.json", os.path.join(OUT, "promos.json")); shutil.copy("labels.json", os.path.join(OUT, "img", "labels.json")); write("favicon.svg", FAVICON); write("index.html", ROOT)
+    write("style.css", CSS + CSS_V4 + CSS_V5 + CSS_V6 + CSS_V7 + CSS_V8 + CSS_V9 + CSS_V10 + CSS_PROMO + CSS_GLOW + CSS_V11 + CSS_CAT + CSS_FOOT + CSS_HERO + "\n@media (max-width:560px){.lang a{padding:4px 7px;font-size:12px}.lang{gap:0;padding:2px}.tright{gap:6px}}\n@media (max-width:380px){.lang a{padding:4px 6px}}\n"); write("site.js", JS + NOVA_JS + TILT_JS + NAV_JS + V10_JS + PROMO_JS + V11_JS + HERO_JS); shutil.copy("promos.json", os.path.join(OUT, "promos.json")); shutil.copy("labels.json", os.path.join(OUT, "img", "labels.json")); write("favicon.svg", FAVICON); write("index.html", ROOT)
     for g in os.listdir("."):
         if g.startswith("google") and g.endswith(".html"): shutil.copy(g, os.path.join(OUT, g))
     urls = []
