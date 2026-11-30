@@ -14,7 +14,7 @@ DEVICES = [
 
 # device -> list of (ar label, en label, english keywords, niche rules key, deals niche)
 USES = {
- "tv": [("نتفليكس والتطبيقات الرسمية","Netflix and official apps","google certified android tv box 4K","tvbox"),
+ "tv": [("نتفليكس والتطبيقات الرسمية","Netflix and official apps","android tv box netflix 4K","tvbox"),
         ("مشاهدة يومية وتطبيقات","Everyday TV and apps","android tv box 4K wifi 6","tvbox"),
         ("صغير يدخل في منفذ HDMI","Small HDMI stick","android tv stick 4K","tvstick"),
         ("جهاز تحكم صوتي / ماوس هوائي","Voice remote / air mouse","air mouse voice remote control","airmouse")],

@@ -96,11 +96,11 @@ const BANNED = /\bspy\b|hidden (camera|recorder)|covert|eavesdrop|wiretap|bug de
 // Per-niche guards: drop accessories that match the keywords but are not the product itself
 const ACCESSORY = /enclosure|case|adapter|caddy|حافظة|علبة|الضميمة|محول|صندوق|غلاف|حاوية/i;
 const PHONE_KEEP = /phone|smartphone|mobile|هاتف|جوال|موبايل/i;
-const PHONE_DROP = /\bcase\b|cover|protector|film|glass|tempered|holder|stand|lens|cable|charger|battery|housing|lcd|display assembly|replacement|parts|dummy|model toy|غلاف|واقي|زجاج|حامل|كابل|شاحن|بطارية|شاشة بديلة/i;
+const PHONE_DROP = /\bivmi\b|1[5-9] ?pro ?max|s ?2\d ultra|\bcase\b|cover|protector|film|glass|tempered|holder|stand|lens|cable|charger|battery|housing|lcd|display assembly|replacement|parts|dummy|model toy|غلاف|واقي|زجاج|حامل|كابل|شاحن|بطارية|شاشة بديلة/i;
 const TAB_KEEP = /tablet|\bpad\b|tab\b|لوح|تابلت/i;
-const TAB_DROP = /\bcase\b|cover|protector|film|glass|stylus only|pen only|\bstand\b|holder|\bbag\b|sleeve|lcd writing|writing (tablet|board)|drawing tablet|graphics tablet|replacement|غلاف|واقي|حامل|حقيبة|كتابة/i;
-const TV_DROP = /replacement|remote control for|bracket|mount|holder|\bcase\b|cover|cable only|antenna|حامل|غطاء/i;
-const PRN_DROP = /\bfor (hp|epson|canon|brother)\b|compatible (with|for)|(cartridge|ink|paper|toner) for|refill|toner|ribbon|print ?head|nozzle|spare|parts|^\d+ ?(rolls?|pcs|pack)|خرطوشة|إعادة تعبئة|رأس الطباعة/i;
+const TAB_DROP = /headrest|car monitor|car tablet|\bcase\b|cover|protector|film|glass|stylus only|pen only|\bstand\b|holder|\bbag\b|sleeve|lcd writing|writing (tablet|board)|drawing tablet|graphics tablet|replacement|غلاف|واقي|حامل|حقيبة|كتابة/i;
+const TV_DROP = /ambient|backlight|led strip|sync box|ws2812|replacement|remote control for|bracket|mount|holder|\bcase\b|cover|cable only|antenna|حامل|غطاء/i;
+const PRN_DROP = /edible|food|coffee|latte|cake|sublimation|\bdtf\b|\bfor (hp|epson|canon|brother)\b|compatible (with|for)|(cartridge|ink|paper|toner) for|refill|toner|ribbon|print ?head|nozzle|spare|parts|^\d+ ?(rolls?|pcs|pack)|خرطوشة|إعادة تعبئة|رأس الطباعة/i;
 const WIRED =/\bwired\b|(?<!لا)سلكي/i;
 const RULES = {
   smartring:{ min: 15, keep: /ring|خاتم/i, drop: /sizer|charger only|case|box|مقاس/i },
@@ -154,10 +154,10 @@ const RULES = {
   tablet:   { min: 60, keep: TAB_KEEP, drop: TAB_DROP },
   kidstab:  { min: 35, keep: TAB_KEEP, drop: TAB_DROP },
   ereader:  { min: 50, keep: /e-?ink|e-?book|e-?reader|reader|قارئ|كتب|حبر/i, drop: /case|cover|sleeve|protector|film|غلاف|واقي/i },
-  laptop:   { min: 150, keep: /laptop|notebook|ultrabook|لابتوب|حاسوب|كمبيوتر محمول/i, drop: /\bfor (laptop|notebook|macbook)|stand|bag|sleeve|\bcase\b|cooling pad|cooler|skin|sticker|replacement|adapter|charger|keyboard cover|حامل|حقيبة|غلاف|تبريد|شاحن/i },
+  laptop:   { min: 150, keep: /laptop|notebook|ultrabook|لابتوب|حاسوب|كمبيوتر محمول/i, drop: /dual-?screen|foldable display|portable monitor|ps[45]\b|\bfor (laptop|notebook|macbook)|stand|bag|sleeve|\bcase\b|cooling pad|cooler|skin|sticker|replacement|adapter|charger|keyboard cover|حامل|حقيبة|غلاف|تبريد|شاحن/i },
   minipc:   { min: 90, keep: /mini ?pc|computer|كمبيوتر|حاسوب/i, drop: /\bcase\b|bracket|mount|stand|cable|حامل|كابل/i },
-  tvbox:    { min: 15, keep: /tv ?box|box|android tv|تلفاز|تلفزيون|بوكس/i, drop: TV_DROP },
-  tvstick:  { min: 15, keep: /stick|dongle|ستيك|عصا/i, drop: TV_DROP },
+  tvbox:    { min: 15, max: 150, keep: /tv ?box|box|android tv|تلفاز|تلفزيون|بوكس/i, drop: TV_DROP },
+  tvstick:  { min: 15, max: 150, keep: /stick|dongle|ستيك|عصا/i, drop: TV_DROP },
   airmouse: { min: 4, keep: /remote|air ?mouse|تحكم/i, drop: /cover|\bcase\b|silicone|sleeve|غطاء|حافظة/i },
   inkjet:   { min: 50, keep: /printer|طابعة/i, drop: PRN_DROP },
   a4print:  { min: 30, keep: /printer|طابعة/i, drop: PRN_DROP },
@@ -202,6 +202,7 @@ async function nicheItemsEn(niche, lang, trace) {
   return (await ali.search(NICHES[niche], { lang, size: 50, trace }))
     .filter(p => !BANNED.test(p.title))
     .filter(p => !(rule.min && Number(p.price) < rule.min))
+    .filter(p => !(rule.max && Number(p.price) > rule.max))
     .filter(p => !(rule.drop && rule.drop.test(p.title)))
     .filter(p => !(rule.keep && !rule.keep.test(p.title)))
     // quality guard: hide poorly rated listings (keeps new items that have no rating yet)
@@ -221,12 +222,16 @@ module.exports = async (req, res) => {
     const rule = RULES[q.kind] || null;
     const lo = Math.max(0, Number(q.min) || 0), hi = Math.max(0, Number(q.max) || 0);
     try {
-      const kw = await toKeywords(text);
-      let items = (await ali.search(kw, { lang: lang === 'ar' ? 'ar' : 'en', size: 50 }))
+      let kw = await toKeywords(text), raw;
+      try { raw = await ali.search(kw, { lang: lang === 'ar' ? 'ar' : 'en', size: 50 }); }
+      catch (e) { if (!rule || !NICHES[q.kind]) throw e; raw = []; }
+      if (rule && NICHES[q.kind] && raw.length < 8) { kw = NICHES[q.kind]; raw = await ali.search(kw, { lang: lang === 'ar' ? 'ar' : 'en', size: 50 }); }
+      let items = raw
         .filter(p => !BANNED.test(p.title))
         .filter(p => { const r = parseFloat(p.rating); return !(r > 0 && r < 85); });
       if (rule) items = items
         .filter(p => !(rule.min && Number(p.price) < rule.min))
+        .filter(p => !(rule.max && Number(p.price) > rule.max))
         .filter(p => !(rule.drop && rule.drop.test(p.title)))
         .filter(p => !(rule.keep && !rule.keep.test(p.title)));
       let relaxed = false;
