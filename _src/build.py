@@ -254,7 +254,7 @@ def masthead(lang, path, hero=""):
     L = (lambda a, b: a if ar else b)
     W = worlds(lang)
     mega = "".join(f'<div class="mg-col"><a class="mg-h" href="/{lang}/deals/#{w["items"][0][0]}"><i>{w["ic"]}</i>{e(w["name"])}</a>'
-                   + "".join(f'<a href="/{lang}/deals/#{k}">{e(n)}</a>' for k,n in w["items"][:6]) + '</div>' for w in W)
+                   + "".join(f'<a href="/{lang}/c/{k}/">{e(n)}</a>' for k,n in w["items"][:6]) + '</div>' for w in W)
     cur = "home" if path == "" else "deals" if path.startswith("deals") else "guides" if path.startswith("guides") else "page"
     def nl(key, href, label):
         return f'<a href="{href}"{" aria-current=\"page\"" if cur==key else ""}>{label}</a>'
@@ -266,7 +266,7 @@ def masthead(lang, path, hero=""):
           f'<a href="https://t.me/donianova_deals" target="_blank" rel="noopener"><img src="/img/tg-channel.jpg" alt="" width="40" height="40"><span><b>{L("قناة العروض","Deals channel")}</b><small>{L("مقارنة جديدة كل صباح","A new comparison every morning")}</small></span></a></div></div>')
     back = ""
     if path:
-        here = L("العروض","Deals") if cur == "deals" else L("أدلة الشراء","Guides") if cur == "guides" else L("المنتج","Product") if path.startswith("p/") else L("الصفحة","Page")
+        here = L("العروض","Deals") if cur == "deals" else L("أدلة الشراء","Guides") if cur == "guides" else L("المنتج","Product") if path.startswith("p/") else L("الأقسام","Sections") if path.startswith("c/") else L("الصفحة","Page")
         back = (f'<div class="crumbs"><button type="button" class="backbtn" data-home="{url(lang)}">{L("→ رجوع","← Back")}</button>'
                 + ('' if path.startswith("p/") else f'<nav aria-label="breadcrumb"><a href="{url(lang)}">{L("الرئيسية","Home")}</a><span aria-hidden="true">{L("‹","›")}</span><b>{e(here)}</b></nav>') + '</div>')
     return f"""  <div class="topbar" id="topbar"><div class="wrap top">
@@ -368,7 +368,7 @@ HOME_CATS = {
 def hsearch(lang):
     ar = lang == "ar"
     pop = [("tvbox","تي في بوكس","Android TV box"),("laptop","حاسوب محمول","Laptop"),("tablet","تابلت","Tablet"),("qrscan","قارئ QR لاسلكي","Wireless QR scanner"),("wcharge","شاحن لاسلكي","Wireless charger"),("barcode","قارئ باركود","Barcode scanner"),("ssd","SSD محمول","Portable SSD"),("projector","داتاشو","Projector")]
-    chips = "".join(f'<a href="/{lang}/deals/#{k}">{e(a if ar else b)}</a>' for k,a,b in pop)
+    chips = "".join(f'<a href="/{lang}/c/{k}/">{e(a if ar else b)}</a>' for k,a,b in pop)
     return (f'<form class="hsearch" action="/{lang}/deals/" role="search">'
             f'<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M20 20l-4.2-4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>'
             f'<input type="search" name="q" id="hq" autocomplete="off" aria-label="{"ابحث عن منتج" if ar else "Search products"}" placeholder="{"ابحث عن أي منتج تقني: سماعة، SSD، داتاشو…" if ar else "Search any tech product: earbuds, SSD, projector…"}">'
@@ -562,7 +562,7 @@ def guide_page(g, lang):
     picks_h = "منتجات راجعناها لهذا الدليل" if lang == "ar" else "Products we reviewed for this guide"
     deals_l = "🔥 شاهد عروض اليوم في هذا القسم" if lang == "ar" else "🔥 See today's deals in this category"
     upd = ("آخر تحديث: " if lang == "ar" else "Last updated: ") + g.get("date", TODAY)
-    ld = [{"@context":"https://schema.org","@type":"Article","headline":G["title"],"description":G["lead"],"inLanguage":lang,"dateModified":TODAY,
+    ld = [{"@context":"https://schema.org","@type":"Article","headline":G["title"],"description":G["lead"],"inLanguage":lang,"dateModified":g.get("date", TODAY),
            "author":{"@type":"Organization","name":"DoniaNova"},"publisher":{"@type":"Organization","name":"DONIA LABS TECH"},"mainEntityOfPage":BASE+url(lang,path)},
           {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in G["faq"]]}]
     hero = f'<div class="hero" style="padding-block:28px 56px"><div class="eyebrow">{e("دليل شراء" if lang=="ar" else "Buying guide")}</div><h1><span class="glow">{e(G["title"])}</span></h1><p>{e(G["lead"])}</p></div>'
@@ -661,6 +661,94 @@ def deals(lang):
 <script>window.DEALS={cfg};</script>
 <script src="/deals.js" defer></script>
 """ + footer(lang))
+
+CATP = json.load(open("catpages.json", encoding="utf-8"))
+CAT_UI = {
+ "ar": dict(hub="كل الأقسام", hubT="كل أقسام التقنية بأسعار اليوم", hubL="تصفّح أقسام DoniaNova: لكل قسم صفحة فيها أفضل العروض الحيّة من علي إكسبريس، ونصائح صادقة قبل الشراء، وأسئلة شائعة.",
+            deals="أفضل العروض الآن", dealsP="مرتّبة حسب الأكثر مبيعاً، بتقييم 85% فأكثر. الأسعار تتحدث تلقائياً، فتأكّد من السعر النهائي على صفحة المنتج.",
+            tips="ما الذي تتحقق منه قبل الشراء", faq="أسئلة شائعة", rel="أقسام قريبة", all="🔎 قارن كل عروض القسم", guide="📘 اقرأ دليل الشراء", adv="🧠 جرّب المستشار الذكي",
+            disc="روابط عمولة: قد نحصل على عمولة صغيرة دون أي تكلفة إضافية عليك.", load="جارٍ تحميل العروض…", n="قسماً"),
+ "en": dict(hub="All sections", hubT="All tech sections at today's prices", hubL="Browse every DoniaNova section: each one has the best live AliExpress deals, honest tips before you buy, and common questions.",
+            deals="Best deals right now", dealsP="Best sellers first, rated 85%+ only. Prices update automatically, so check the final price on the product page.",
+            tips="What to check before you buy", faq="Frequently asked questions", rel="Related sections", all="🔎 Compare all deals in this section", guide="📘 Read the buying guide", adv="🧠 Try the smart advisor",
+            disc="Affiliate links: we may earn a small commission at no extra cost to you.", load="Loading deals…", n="sections"),
+}
+ADV_N = {"tvbox":"tv","tvstick":"tv","airmouse":"tv","smartphone":"phone","rugged":"phone","tablet":"tablet","kidstab":"tablet","ereader":"tablet","laptop":"laptop","minipc":"laptop","inkjet":"printer","a4print":"printer","photoprn":"printer","labelprn":"printer"}
+
+def cat_worlds(lang):
+    seen = set(); out = []
+    for w in worlds(lang):
+        items = [(k, n) for k, n in w["items"] if k not in seen and k in CATP]
+        seen.update(k for k, _ in items)
+        if items: out.append(dict(w, items=items))
+    return out
+
+def cat_page(k, lang):
+    L_ = _L(lang); C = CATP[k][L_]; U = CAT_UI[L_]; u = UI[L_]; path = f"c/{k}/"
+    W = cat_worlds(lang); w = next(x for x in W if any(kk == k for kk, _ in x["items"]))
+    name = dict(w["items"])[k]
+    ld = [{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+            {"@type":"ListItem","position":1,"name":u["home"],"item":BASE+url(lang)},
+            {"@type":"ListItem","position":2,"name":U["hub"],"item":BASE+url(lang,"c/")},
+            {"@type":"ListItem","position":3,"name":name,"item":BASE+url(lang,path)}]},
+          {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in C["faq"]]}]
+    hero = (f'<div class="hero" style="padding-block:28px 56px"><div class="eyebrow"><span aria-hidden="true">{w["ic"]}</span> {e(w["name"])}</div>'
+            f'<h1><span class="glow">{e(C["title"])}</span></h1><p>{e(C["intro"])}</p></div>')
+    rel = "".join(f'<a href="{url(lang,"c/"+kk+"/")}">{e(nn)}</a>' for kk, nn in w["items"] if kk != k)
+    g = next((g for g in GUIDES if g.get("deals") == k), None)
+    btns = f'<a class="btn btn-gold" href="{url(lang,"deals/")}#{k}">{e(U["all"])}</a>'
+    if g: btns += f'<a class="btn btn-ghost" href="{url(lang,"guides/"+g["slug"]+"/")}">{e(U["guide"])}</a>'
+    if k in ADV_N: btns += f'<a class="btn btn-ghost" href="{url(lang)}#devices-{ADV_N[k]}">{e(U["adv"])}</a>'
+    tips = "".join(f"<li>{e(t)}</li>" for t in C["tips"])
+    faq = "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in C["faq"])
+    page = (head(lang, C["title"] + " | DoniaNova", C["desc"], path, jsonld=ld) + masthead(lang, path, hero) + f"""<main>
+<div class="wrap"><nav class="crumbs" aria-label="breadcrumb"><a href="{url(lang)}">{e(u['home'])}</a><span>/</span><a href="{url(lang,'c/')}">{e(U['hub'])}</a><span>/</span><span>{e(name)}</span></nav></div>
+<section class="cp-deals"><div class="wrap"><div class="head"><div><h2>{e(U['deals'])}</h2><p>{e(U['dealsP'])}</p></div></div>
+<div class="grid" id="cpGrid" data-n="{k}"><!--DN-PRODUCTS--></div>
+<p class="status" id="cpSt" hidden>{e(U['load'])}</p>
+<div class="cp-btns">{btns}</div></div></section>
+<section class="cp-info"><div class="wrap"><div class="cp-cols">
+<div class="cp-tips"><h2>{e(U['tips'])}</h2><ul>{tips}</ul><p class="cp-avoid"><span aria-hidden="true">⚠️</span> {e(C['avoid'])}</p></div>
+<div class="cp-faq"><h2>{e(U['faq'])}</h2><div class="faq">{faq}</div></div></div>
+<div class="cp-rel"><h2>{e(U['rel'])}</h2><div class="cp-chips">{rel}</div></div>
+<p class="cp-disc">{e(U['disc'])}</p>
+</div></section>
+<script>(function(){{var g=document.getElementById('cpGrid');if(!g||g.children.length)return;var s=document.getElementById('cpSt');s.hidden=false;
+var L=document.documentElement.lang,T={{ar:['🛒 اشترِ الآن','مبيع'],en:['🛒 Buy now','sold'],fr:['🛒 Acheter','vendus']}}[L]||['Buy','sold'];
+function x(v){{return String(v==null?'':v).replace(/[&<>"]/g,function(c){{return{{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c]}})}}
+fetch('/api/products?niche='+g.dataset.n+'&lang='+L).then(function(r){{return r.json()}}).then(function(j){{var it=(j&&j.items)||[];s.hidden=!!it.length;
+g.innerHTML=it.slice(0,12).map(function(p){{return '<article class="card deal"><a href="'+x(p.link)+'" target="_blank" rel="sponsored nofollow noopener"><img class="shot" src="'+x(p.img)+'" alt="" loading="lazy" width="350" height="350"></a><h3>'+x(p.title)+'</h3><div class="priceRow"><b>$'+x(p.price)+'</b></div><div class="meta">'+(p.sold?x(p.sold)+' '+T[1]:'')+(p.rating?' · ★ '+x(p.rating):'')+'</div><div style="margin-top:auto"><a class="go buy" href="'+x(p.link)+'" target="_blank" rel="sponsored nofollow noopener">'+T[0]+'</a></div></article>'}}).join('')}}).catch(function(){{}})}})();</script>
+""" + footer(lang))
+    return page
+
+def cat_hub(lang):
+    L_ = _L(lang); U = CAT_UI[L_]; u = UI[L_]; path = "c/"
+    W = cat_worlds(lang); n = sum(len(w["items"]) for w in W)
+    hero = f'<div class="hero" style="padding-block:28px 56px"><div class="eyebrow"><span aria-hidden="true">🧭</span> <span>{n}</span> {e(U["n"])}</div><h1><span class="glow">{e(U["hubT"])}</span></h1><p>{e(U["hubL"])}</p></div>'
+    cols = "".join(f'<div class="cp-world tone-{w["tone"]}"><h2><i aria-hidden="true">{w["ic"]}</i> {e(w["name"])}</h2><div class="cp-chips">'
+                   + "".join(f'<a href="{url(lang,"c/"+k+"/")}">{e(nm)}</a>' for k, nm in w["items"]) + '</div></div>' for w in W)
+    ld = [{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+            {"@type":"ListItem","position":1,"name":u["home"],"item":BASE+url(lang)},
+            {"@type":"ListItem","position":2,"name":U["hub"],"item":BASE+url(lang,path)}]}]
+    return (head(lang, U["hubT"] + " | DoniaNova", U["hubL"][:155], path, jsonld=ld) + masthead(lang, path, hero) + f"""<main>
+<section style="padding-top:20px"><div class="wrap"><div class="cp-hub">{cols}</div></div></section>
+""" + footer(lang))
+
+CSS_CAT = r"""
+.cp-deals{padding-top:18px}.cp-btns .btn-ghost{color:var(--ink,#101634)!important;background:var(--surface)!important;border:1px solid var(--line)!important}[data-theme="dark"] .cp-btns .btn-ghost{color:#fff!important}.cp-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.cp-info{padding-top:8px}.cp-cols{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+.cp-tips,.cp-faq,.cp-rel,.cp-world{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px 22px}
+.cp-tips h2,.cp-faq h2,.cp-rel h2,.cp-world h2{font-size:20px;margin:0 0 12px}
+.cp-tips ul{margin:0;padding-inline-start:20px;display:grid;gap:10px;line-height:1.75}
+.cp-avoid{margin:14px 0 0;padding:10px 14px;border-radius:12px;background:rgba(242,194,102,.14);line-height:1.7}
+.cp-rel{margin-top:22px}.cp-disc{color:var(--muted);font-size:13px;margin-top:16px}
+.cp-chips{display:flex;flex-wrap:wrap;gap:8px}
+.cp-chips a{padding:8px 14px;border-radius:999px;border:1px solid var(--line);text-decoration:none;color:inherit;font-weight:600;font-size:14px;transition:.2s}
+.cp-chips a:hover{border-color:#E6B95B;transform:translateY(-2px)}
+.cp-hub{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.cp-world h2 i{font-style:normal}
+@media (max-width:760px){.cp-cols{grid-template-columns:1fr}}
+"""
 
 PRIVACY = """<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>سياسة الخصوصية · DoniaNova</title><link rel="stylesheet" href="/style.css"><link rel="icon" href="/favicon.svg"><script defer src="/_vercel/insights/script.js"></script></head>
@@ -1244,7 +1332,7 @@ def main():
     write("deals.js", DEALS_JS); shutil.copytree("api", os.path.join(OUT, "api"))
     cat = [{"slug":p["slug"],"cat":p["cat"],"ar":{"name":p["ar"][0],"why":p["ar"][1],"best":p["ar"][2]},"en":{"name":p["en"][0],"why":p["en"][1],"best":p["en"][2]}} for p in PRODUCTS]
     write("api/_catalog.js", "module.exports = " + json.dumps(cat, ensure_ascii=False, indent=1) + ";\n")
-    write("style.css", CSS + CSS_V4 + CSS_V5 + CSS_V6 + CSS_V7 + CSS_V8 + CSS_V9 + CSS_V10 + CSS_PROMO + CSS_GLOW + CSS_V11 + "\n@media (max-width:560px){.lang a{padding:4px 7px;font-size:12px}.lang{gap:0;padding:2px}.tright{gap:6px}}\n@media (max-width:380px){.lang a{padding:4px 6px}}\n"); write("site.js", JS + NOVA_JS + TILT_JS + NAV_JS + V10_JS + PROMO_JS + V11_JS); shutil.copy("promos.json", os.path.join(OUT, "promos.json")); shutil.copy("labels.json", os.path.join(OUT, "img", "labels.json")); write("favicon.svg", FAVICON); write("index.html", ROOT)
+    write("style.css", CSS + CSS_V4 + CSS_V5 + CSS_V6 + CSS_V7 + CSS_V8 + CSS_V9 + CSS_V10 + CSS_PROMO + CSS_GLOW + CSS_V11 + CSS_CAT + "\n@media (max-width:560px){.lang a{padding:4px 7px;font-size:12px}.lang{gap:0;padding:2px}.tright{gap:6px}}\n@media (max-width:380px){.lang a{padding:4px 6px}}\n"); write("site.js", JS + NOVA_JS + TILT_JS + NAV_JS + V10_JS + PROMO_JS + V11_JS); shutil.copy("promos.json", os.path.join(OUT, "promos.json")); shutil.copy("labels.json", os.path.join(OUT, "img", "labels.json")); write("favicon.svg", FAVICON); write("index.html", ROOT)
     for g in os.listdir("."):
         if g.startswith("google") and g.endswith(".html"): shutil.copy(g, os.path.join(OUT, g))
     urls = []
@@ -1258,10 +1346,14 @@ def main():
             W(f"{lang}/guides/{g['slug']}/index.html", guide_page(g, lang)); urls.append(url(lang, "guides/"+g["slug"]+"/"))
         for p in PRODUCTS:
             W(f"{lang}/p/{p['slug']}/index.html", product(p, lang)); urls.append(url(lang, "p/"+p["slug"]+"/"))
+        W(f"{lang}/c/index.html", cat_hub(lang)); urls.append(url(lang, "c/"))
+        for k in CATP:   # templates rendered at request time by /api/cat (live products in the HTML)
+            W(f"_cat/{lang}/{k}.html", cat_page(k, lang)); urls.append(url(lang, "c/"+k+"/"))
     sm = ['<?xml version="1.0" encoding="UTF-8"?>','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
     for u_ in urls:
         lang = u_.split("/")[1]; rest = u_[len(lang)+2:]
-        sm.append(f'<url><loc>{BASE}{u_}</loc><lastmod>{TODAY}</lastmod>'
+        gd = next((g.get("date") for g in GUIDES if rest == "guides/"+g["slug"]+"/"), None)
+        sm.append(f'<url><loc>{BASE}{u_}</loc>' + (f'<lastmod>{gd}</lastmod>' if gd else '')
                   + "".join(f'<xhtml:link rel="alternate" hreflang="{L_}" href="{BASE}/{L_}/{rest}"/>' for L_ in LANGS) + '</url>')
     sm.append("</urlset>")
     write("sitemap.xml", "\n".join(sm))
@@ -1272,9 +1364,9 @@ def main():
     names["fr"] = {k: tr_text(v) for k, v in names["en"].items()}
     dump_missing()
     with open(os.path.join(OUT,"api","_names.js"),"w",encoding="utf-8") as f: f.write("module.exports = "+json.dumps(names,ensure_ascii=False)+";\n")
-    write("vercel.json", json.dumps({"cleanUrls": False, "trailingSlash": True, "redirects": [{"source": "/_src/:path*", "destination": "/", "permanent": False}, {"source": "/_build/:path*", "destination": "/", "permanent": False}],
-        "rewrites":[{"source":"/daily.xml","destination":"/api/feed"}],
-        "functions":{"api/telegram.js":{"maxDuration":60}},
+    write("vercel.json", json.dumps({"cleanUrls": False, "trailingSlash": True, "redirects": [{"source": "/_src/:path*", "destination": "/", "permanent": False}, {"source": "/_build/:path*", "destination": "/", "permanent": False}, {"source": "/_cat/:path*", "destination": "/", "permanent": False}],
+        "rewrites":[{"source":"/daily.xml","destination":"/api/feed"},{"source":"/:lang(ar|en|fr)/c/:niche([a-z0-9]+)/","destination":"/api/cat?lang=:lang&niche=:niche"}],
+        "functions":{"api/telegram.js":{"maxDuration":60},"api/cat.js":{"includeFiles":"_cat/**","maxDuration":30}},
         "crons":[{"path":"/api/telegram?daily=1","schedule":"30 7 * * *"},{"path":"/api/indexnow","schedule":"0 6 * * 1"}],
         "headers":[{"source":"/img/(.*)","headers":[{"key":"Cache-Control","value":"public, max-age=604800"}]}]}, indent=1))
     print(f"{len(PRODUCTS)} products, {len(urls)} pages -> {OUT}/ (base {BASE})")

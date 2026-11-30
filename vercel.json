@@ -11,17 +11,30 @@
    "source": "/_build/:path*",
    "destination": "/",
    "permanent": false
+  },
+  {
+   "source": "/_cat/:path*",
+   "destination": "/",
+   "permanent": false
   }
  ],
  "rewrites": [
   {
    "source": "/daily.xml",
    "destination": "/api/feed"
+  },
+  {
+   "source": "/:lang(ar|en|fr)/c/:niche([a-z0-9]+)/",
+   "destination": "/api/cat?lang=:lang&niche=:niche"
   }
  ],
  "functions": {
   "api/telegram.js": {
    "maxDuration": 60
+  },
+  "api/cat.js": {
+   "includeFiles": "_cat/**",
+   "maxDuration": 30
   }
  },
  "crons": [
