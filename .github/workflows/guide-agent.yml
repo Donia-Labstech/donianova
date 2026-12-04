@@ -17,6 +17,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: main          # latest main, not the commit at dispatch time (queued runs)
           fetch-depth: 1
       - uses: actions/setup-python@v5
         with:
