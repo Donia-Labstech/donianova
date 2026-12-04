@@ -8,12 +8,15 @@ USED = []  # which provider answered each call, for the run summary
 
 def _post(url, headers, body, timeout=240):
     req = urllib.request.Request(url, data=json.dumps(body).encode(), headers=headers, method="POST")
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        return json.loads(r.read().decode())
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return json.loads(r.read().decode())
+    except urllib.error.HTTPError as e:
+        raise RuntimeError(f"HTTP {e.code}: {e.read().decode(errors='replace')[:400]}")
 
 
 def _deepseek(system, user, max_tokens):
-    key = os.environ.get("DEEPSEEK_API_KEY")
+    key = (os.environ.get("DEEPSEEK_API_KEY") or "").strip().strip('"').strip()
     if not key:
         raise RuntimeError("no DEEPSEEK_API_KEY")
     j = _post("https://api.deepseek.com/chat/completions",
@@ -25,12 +28,12 @@ def _deepseek(system, user, max_tokens):
 
 
 def _claude(system, user, max_tokens):
-    key = os.environ.get("ANTHROPIC_API_KEY")
+    key = (os.environ.get("ANTHROPIC_API_KEY") or "").strip().strip('"').strip()
     if not key:
         raise RuntimeError("no ANTHROPIC_API_KEY")
     j = _post("https://api.anthropic.com/v1/messages",
               {"Content-Type": "application/json", "x-api-key": key, "anthropic-version": "2023-06-01"},
-              {"model": ANTHROPIC_MODEL, "max_tokens": max_tokens, "temperature": 0.3, "system": system,
+              {"model": ANTHROPIC_MODEL, "max_tokens": max_tokens, "system": system,
                "messages": [{"role": "user", "content": user + "\n\nReturn ONLY the JSON object, no prose."}]})
     return "".join(b.get("text", "") for b in j.get("content", []))
 
