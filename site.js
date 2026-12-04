@@ -284,17 +284,20 @@
   var OUT=/^(Europe|America|Australia|Pacific|Asia\/(Tokyo|Seoul|Jerusalem|Tel_Aviv|Tunis|Amman|Karachi|Kolkata|Calcutta|Dhaka|Manila|Bangkok|Singapore|Kuala_Lumpur|Ho_Chi_Minh|Hong_Kong|Taipei|Kathmandu|Colombo)|Africa\/(Tunis|Dakar|Abidjan|Kampala|Kigali|Lusaka|Maputo|Luanda|Dar_es_Salaam))/;
   var reg=GCC.test(tz)?'gcc':FR.test(tz)?'fr':GLOBAL.test(tz)?'global':OUT.test(tz)?(LG==='fr'?'fr':null):'global';
   fetch('/promos.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(P){
-    var now=Date.now(), c=(P.campaigns||[]).filter(function(c){return now>=Date.parse(c.start)&&now<=Date.parse(c.end)})[0];
+    var now=Date.now(), SOON=4*864e5;
+    var c=(P.campaigns||[]).filter(function(c){return now<=Date.parse(c.end)&&Date.parse(c.start)-now<=SOON})
+      .sort(function(a,b){return Date.parse(a.start)-Date.parse(b.start)})[0];
     if(!c)return;
     var R=reg&&c.regions&&c.regions[reg], start=Date.parse((R&&R.start)||c.start), end=Date.parse((R&&R.end)||c.end);
-    if(R&&(now<start||now>end))R=null;
-    if(!R)end=Date.parse(c.end);
-    var name=(R&&R.name&&R.name[LG])||(c.name&&c.name[LG])||'', ben=(c.benefit&&c.benefit[LG])||'';
+    if(R&&now>end)R=null;
+    if(!R){start=Date.parse(c.start);end=Date.parse(c.end);}
+    var soon=now<start; if(soon){end=start;box.classList.add('pm-soon');}
+    var name=(R&&R.name&&R.name[LG])||(c.name&&c.name[LG])||'', ben=soon?document.getElementById('pm-soon').textContent:((c.benefit&&c.benefit[LG])||'');
     document.getElementById('pm-name').textContent=name;
     document.getElementById('pm-ben').textContent=ben;
     var dd=document.getElementById('pm-d').textContent, sv=document.getElementById('pm-save').textContent;
     function pad(x){return (x<10?'0':'')+x}
-    function tick(){var t=Math.max(0,Math.floor((end-Date.now())/1000));if(!t){box.hidden=true;return;}
+    function tick(){var t=Math.max(0,Math.floor((end-Date.now())/1000));if(!t){if(soon){location.reload();return;}box.hidden=true;return;}
       var D=Math.floor(t/86400),H=Math.floor(t%86400/3600),M=Math.floor(t%3600/60),S=t%60;
       document.getElementById('pm-clock').innerHTML=(D?'<span><b>'+D+'</b><i>'+dd+'</i></span>':'')+'<span><b>'+pad(H)+'</b><i>:</i></span><span><b>'+pad(M)+'</b><i>:</i></span><span><b>'+pad(S)+'</b></span>';}
     tick();setInterval(tick,1000);

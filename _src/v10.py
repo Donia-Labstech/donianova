@@ -289,7 +289,7 @@ def promo_bar(lang):
 <small class="pm-note">{e(L('صالحة لمنتجات مختارة، وكود واحد لكل طلب. تأكّد من الشروط في صفحة الدفع.','Valid on selected items, one code per order. Check the terms at checkout.'))}</small></div>
 <a class="btn btn-gold pm-cta" href="/{lang}/#hot">{e(L('🔥 تسوّق الأكثر طلباً الآن','🔥 Shop the most wanted now'))}</a>
 <template id="pm-tpl"><button type="button" class="pm-code"><b class="pm-c"></b><span><span class="pm-off"></span> <span>{e(L('عند الشراء بـ','on orders over'))}</span> <span class="pm-min"></span></span><em class="pm-cp">{e(L('انسخ','Copy'))}</em><em class="pm-ok">{e(L('تم النسخ ✓','Copied ✓'))}</em></button></template>
-<span hidden id="pm-d">{e(L('ي','d'))}</span><span hidden id="pm-save">{e(L('وفّر','Save'))}</span>
+<span hidden id="pm-d">{e(L('ي','d'))}</span><span hidden id="pm-soon">{e(L('⏳ تبدأ التخفيضات بعد العدّاد. جهّز سلّتك وأكوادك من الآن','⏳ The sale starts when the countdown ends. Fill your cart and keep these codes ready'))}</span><span hidden id="pm-save">{e(L('وفّر','Save'))}</span>
 </section></div>"""
 
 PROMO_JS = r"""
@@ -303,17 +303,20 @@ PROMO_JS = r"""
   var OUT=/^(Europe|America|Australia|Pacific|Asia\/(Tokyo|Seoul|Jerusalem|Tel_Aviv|Tunis|Amman|Karachi|Kolkata|Calcutta|Dhaka|Manila|Bangkok|Singapore|Kuala_Lumpur|Ho_Chi_Minh|Hong_Kong|Taipei|Kathmandu|Colombo)|Africa\/(Tunis|Dakar|Abidjan|Kampala|Kigali|Lusaka|Maputo|Luanda|Dar_es_Salaam))/;
   var reg=GCC.test(tz)?'gcc':FR.test(tz)?'fr':GLOBAL.test(tz)?'global':OUT.test(tz)?(LG==='fr'?'fr':null):'global';
   fetch('/promos.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(P){
-    var now=Date.now(), c=(P.campaigns||[]).filter(function(c){return now>=Date.parse(c.start)&&now<=Date.parse(c.end)})[0];
+    var now=Date.now(), SOON=4*864e5;
+    var c=(P.campaigns||[]).filter(function(c){return now<=Date.parse(c.end)&&Date.parse(c.start)-now<=SOON})
+      .sort(function(a,b){return Date.parse(a.start)-Date.parse(b.start)})[0];
     if(!c)return;
     var R=reg&&c.regions&&c.regions[reg], start=Date.parse((R&&R.start)||c.start), end=Date.parse((R&&R.end)||c.end);
-    if(R&&(now<start||now>end))R=null;
-    if(!R)end=Date.parse(c.end);
-    var name=(R&&R.name&&R.name[LG])||(c.name&&c.name[LG])||'', ben=(c.benefit&&c.benefit[LG])||'';
+    if(R&&now>end)R=null;
+    if(!R){start=Date.parse(c.start);end=Date.parse(c.end);}
+    var soon=now<start; if(soon){end=start;box.classList.add('pm-soon');}
+    var name=(R&&R.name&&R.name[LG])||(c.name&&c.name[LG])||'', ben=soon?document.getElementById('pm-soon').textContent:((c.benefit&&c.benefit[LG])||'');
     document.getElementById('pm-name').textContent=name;
     document.getElementById('pm-ben').textContent=ben;
     var dd=document.getElementById('pm-d').textContent, sv=document.getElementById('pm-save').textContent;
     function pad(x){return (x<10?'0':'')+x}
-    function tick(){var t=Math.max(0,Math.floor((end-Date.now())/1000));if(!t){box.hidden=true;return;}
+    function tick(){var t=Math.max(0,Math.floor((end-Date.now())/1000));if(!t){if(soon){location.reload();return;}box.hidden=true;return;}
       var D=Math.floor(t/86400),H=Math.floor(t%86400/3600),M=Math.floor(t%3600/60),S=t%60;
       document.getElementById('pm-clock').innerHTML=(D?'<span><b>'+D+'</b><i>'+dd+'</i></span>':'')+'<span><b>'+pad(H)+'</b><i>:</i></span><span><b>'+pad(M)+'</b><i>:</i></span><span><b>'+pad(S)+'</b></span>';}
     tick();setInterval(tick,1000);
@@ -360,6 +363,7 @@ CSS_PROMO = r"""
 .pm-code>span{font-size:12.5px;color:#DCD7F7}
 .pm-code em{position:absolute;top:8px;inset-inline-end:10px;font-style:normal;font-size:11px;font-weight:700;color:#140D42;background:#F2CF7E;border-radius:999px;padding:2px 8px}
 .pm-code .pm-ok{display:none;background:#3DDC97}.pm-code.ok .pm-ok{display:inline}.pm-code.ok .pm-cp{display:none}
+.promo.pm-soon .pm-clock b{color:#9FE7FF}
 .pm-note{display:block;margin-top:8px;color:#B9B2E3;font-size:12px}
 .pm-cta{position:relative;margin-top:12px}
 @media (max-width:560px){.pm-clock b{font-size:17px;min-width:32px;padding:7px}.pm-list{grid-template-columns:1fr 1fr}}
