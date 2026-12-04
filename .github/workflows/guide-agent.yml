@@ -1,0 +1,48 @@
+name: Guides agent (weekly)
+on:
+  schedule:
+    - cron: "23 10 * * 3"   # Wednesday 11:23 Algeria time
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency:
+  group: site-agents
+  cancel-in-progress: false
+jobs:
+  guide:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Write one new guide (DeepSeek, Claude as backup)
+        id: agent
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          set +e
+          python3 _src/agents/guide_agent.py
+          code=$?
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          if [ $code -eq 1 ]; then exit 1; fi
+          exit 0
+      - name: Commit and push
+        if: steps.agent.outputs.code == '0'
+        run: |
+          git config user.name "DoniaNova agent"
+          git config user.email "agent@users.noreply.github.com"
+          git checkout -- promos.json api vercel.json 2>/dev/null || true
+          git add -A
+          git reset -q _src/__pycache__ 2>/dev/null || true
+          git commit -q -F .agent_commit_msg -- . ':!.agent_commit_msg' || git commit -q -m "guide (auto)"
+          git pull --rebase -q origin main
+          git push origin HEAD:main
+          sleep 90
+          curl -s -o /dev/null "https://donianova.vercel.app/api/indexnow" || true
