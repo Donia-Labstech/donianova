@@ -99,7 +99,12 @@ def main():
         sys.exit(3)
     # merge: keep still-running campaigns from the current file that the email does not replace
     ids = {c["id"] for c in new["campaigns"]}
-    keep = [c for c in current.get("campaigns", []) if c.get("id") not in ids and P(c["end"]) > NOW]
+    def codes(c):
+        return {k[0] for r in c.get("regions", {}).values() for k in r.get("codes", [])}
+    new_codes = set().union(*(codes(c) for c in new["campaigns"]))
+    # drop expired ones, same id, or any campaign sharing a code with the email (same campaign under another id)
+    keep = [c for c in current.get("campaigns", [])
+            if c.get("id") not in ids and P(c["end"]) > NOW and not (codes(c) & new_codes)]
     camps = sorted(keep + new["campaigns"], key=lambda c: c["start"])
     if json.dumps(camps, sort_keys=True) == json.dumps(current.get("campaigns", []), sort_keys=True):
         report("🛍️ وكيل الحملات: لا جديد، الحملات على الموقع مطابقة للرسالة.")
