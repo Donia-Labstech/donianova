@@ -11,6 +11,8 @@ concurrency:
 jobs:
   guide:
     runs-on: ubuntu-latest
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
@@ -42,7 +44,7 @@ jobs:
           git add -A
           git reset -q _src/__pycache__ 2>/dev/null || true
           git commit -q -F /tmp/agent_commit_msg
-          git pull --rebase -q origin main
+          git pull --rebase --autostash -q origin main
           git push origin HEAD:main
           sleep 90
           curl -s -o /dev/null "https://donianova.vercel.app/api/indexnow" || true
