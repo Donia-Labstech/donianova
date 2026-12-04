@@ -10,18 +10,72 @@
    "cardp": "الدقة الحقيقية، الكاميرا الخلفية، التخزين والحرارة: ما يهم فعلاً قبل الشراء.",
    "lead": "كاميرا السيارة شاهدك الصامت على الطريق: في حادث أو خلاف مع سائق آخر تصبح لقطاتها دليلك. لكن السوق مليء بأرقام مبالغ فيها. هذا الدليل يشرح ما يهم فعلاً، وما نتجنّبه، ولمن تناسب كل فئة.",
    "sections": [
-    ["لماذا تحتاج كاميرا سيارة؟", ["تسجّل الطريق باستمرار، وعند وقوع حادث تحفظ المقطع تلقائياً بفضل حساس الصدمات (G-sensor).", "تفيدك في إثبات المسؤولية، وفي تذكّر ما حدث بدقة، وأحياناً في مراقبة السيارة وهي متوقفة.", "تنبيه: قوانين التصوير ونشر المقاطع تختلف من بلد لآخر، فتأكّد منها قبل نشر أي فيديو يظهر فيه أشخاص أو لوحات سيارات."]],
-    ["الدقة: لا تنخدع بالرقم وحده", ["• 1080p تكفي أغلب الناس، و2K أو 4K تساعد على قراءة لوحات السيارات من مسافة أبعد.", "• الأهم من الرقم هو جودة المستشعر والعدسة: ابحث عن اسم المستشعر في الوصف (مثل Sony STARVIS) وعن مقاطع ليلية حقيقية في التقييمات.", "• كثير من الكاميرات الرخيصة تكتب «4K» وتسجّل فعلياً بدقة أقل بعد التكبير البرمجي، لذلك نعتمد على مقاطع المشترين لا على العنوان."]],
-    ["أمامية فقط أم أمامية وخلفية؟", ["• الأمامية وحدها: أرخص وأسهل تركيباً، وتكفي للتنقل اليومي.", "• أمامية وخلفية: تحميك أيضاً عند الاصطدام من الخلف، وهو من أكثر الحوادث شيوعاً في الزحام.", "• للسائقين المحترفين وسيارات الأجرة توجد طرازات بكاميرا داخلية ثالثة."]],
-    ["التخزين والحرارة: سبب أغلب الأعطال", ["• استعمل بطاقة ذاكرة من نوع High Endurance مصمّمة للتسجيل المستمر، فالبطاقات العادية تتلف بسرعة.", "• السعة المناسبة 64 إلى 128 جيغابايت، والكاميرا تمسح الأقدم تلقائياً (تسجيل حلقي).", "• في الصيف الحار تحت الزجاج، المكثّف الفائق (Supercapacitor) يتحمّل الحرارة أفضل من البطارية الصغيرة، فابحث عنه في المواصفات."]],
-    ["مواصفات مفيدة ولكن ليست ضرورية", ["• واي فاي وتطبيق هاتف: لتنزيل المقاطع بسهولة دون نزع البطاقة.", "• GPS: يسجّل السرعة والموقع مع الفيديو.", "• وضع المراقبة أثناء الوقوف: يحتاج غالباً سلك توصيل مباشر بنظام الكهرباء، فكلّف به فنياً إن لم تكن متأكداً."]],
-    ["ما الذي نتجنّبه عند الاختيار؟", ["• عناوين مليئة بالمواصفات المتناقضة أو بدقة «8K» في كاميرا رخيصة جداً.", "• المنتجات دون مقاطع حقيقية في التقييمات، أو بتقييم أقل من 85%.", "• الكاميرات التي تُسوَّق للتصوير الخفي للأشخاص: لا نعرضها إطلاقاً."]]
+    [
+     "لماذا تحتاج كاميرا سيارة؟",
+     [
+      "تسجّل الطريق باستمرار، وعند وقوع حادث تحفظ المقطع تلقائياً بفضل حساس الصدمات (G-sensor).",
+      "تفيدك في إثبات المسؤولية، وفي تذكّر ما حدث بدقة، وأحياناً في مراقبة السيارة وهي متوقفة.",
+      "تنبيه: قوانين التصوير ونشر المقاطع تختلف من بلد لآخر، فتأكّد منها قبل نشر أي فيديو يظهر فيه أشخاص أو لوحات سيارات."
+     ]
+    ],
+    [
+     "الدقة: لا تنخدع بالرقم وحده",
+     [
+      "• 1080p تكفي أغلب الناس، و2K أو 4K تساعد على قراءة لوحات السيارات من مسافة أبعد.",
+      "• الأهم من الرقم هو جودة المستشعر والعدسة: ابحث عن اسم المستشعر في الوصف (مثل Sony STARVIS) وعن مقاطع ليلية حقيقية في التقييمات.",
+      "• كثير من الكاميرات الرخيصة تكتب «4K» وتسجّل فعلياً بدقة أقل بعد التكبير البرمجي، لذلك نعتمد على مقاطع المشترين لا على العنوان."
+     ]
+    ],
+    [
+     "أمامية فقط أم أمامية وخلفية؟",
+     [
+      "• الأمامية وحدها: أرخص وأسهل تركيباً، وتكفي للتنقل اليومي.",
+      "• أمامية وخلفية: تحميك أيضاً عند الاصطدام من الخلف، وهو من أكثر الحوادث شيوعاً في الزحام.",
+      "• للسائقين المحترفين وسيارات الأجرة توجد طرازات بكاميرا داخلية ثالثة."
+     ]
+    ],
+    [
+     "التخزين والحرارة: سبب أغلب الأعطال",
+     [
+      "• استعمل بطاقة ذاكرة من نوع High Endurance مصمّمة للتسجيل المستمر، فالبطاقات العادية تتلف بسرعة.",
+      "• السعة المناسبة 64 إلى 128 جيغابايت، والكاميرا تمسح الأقدم تلقائياً (تسجيل حلقي).",
+      "• في الصيف الحار تحت الزجاج، المكثّف الفائق (Supercapacitor) يتحمّل الحرارة أفضل من البطارية الصغيرة، فابحث عنه في المواصفات."
+     ]
+    ],
+    [
+     "مواصفات مفيدة ولكن ليست ضرورية",
+     [
+      "• واي فاي وتطبيق هاتف: لتنزيل المقاطع بسهولة دون نزع البطاقة.",
+      "• GPS: يسجّل السرعة والموقع مع الفيديو.",
+      "• وضع المراقبة أثناء الوقوف: يحتاج غالباً سلك توصيل مباشر بنظام الكهرباء، فكلّف به فنياً إن لم تكن متأكداً."
+     ]
+    ],
+    [
+     "ما الذي نتجنّبه عند الاختيار؟",
+     [
+      "• عناوين مليئة بالمواصفات المتناقضة أو بدقة «8K» في كاميرا رخيصة جداً.",
+      "• المنتجات دون مقاطع حقيقية في التقييمات، أو بتقييم أقل من 85%.",
+      "• الكاميرات التي تُسوَّق للتصوير الخفي للأشخاص: لا نعرضها إطلاقاً."
+     ]
+    ]
    ],
    "faq": [
-    ["هل تكفي دقة 1080p؟", "نعم لأغلب السائقين، خاصة مع مستشعر جيد. اختر 2K أو 4K إن كنت تريد قراءة اللوحات من بعيد أو تقود كثيراً في الليل."],
-    ["أي بطاقة ذاكرة أختار؟", "بطاقة High Endurance من ماركة معروفة بسعة 64 أو 128 جيغابايت، وتأكّد من الحد الأقصى الذي تدعمه الكاميرا."],
-    ["هل تستنزف الكاميرا بطارية السيارة؟", "في التشغيل العادي لا، لأنها تعمل مع تشغيل المحرك. وضع المراقبة أثناء الوقوف قد يستهلك البطارية إن لم يكن معه سلك يحمي من التفريغ."],
-    ["هل التركيب صعب؟", "التركيب الأساسي سهل: لاصق على الزجاج وكابل إلى ولاعة السيارة أو منفذ USB. التوصيل المباشر بالكهرباء يفضَّل تركه لفني."]
+    [
+     "هل تكفي دقة 1080p؟",
+     "نعم لأغلب السائقين، خاصة مع مستشعر جيد. اختر 2K أو 4K إن كنت تريد قراءة اللوحات من بعيد أو تقود كثيراً في الليل."
+    ],
+    [
+     "أي بطاقة ذاكرة أختار؟",
+     "بطاقة High Endurance من ماركة معروفة بسعة 64 أو 128 جيغابايت، وتأكّد من الحد الأقصى الذي تدعمه الكاميرا."
+    ],
+    [
+     "هل تستنزف الكاميرا بطارية السيارة؟",
+     "في التشغيل العادي لا، لأنها تعمل مع تشغيل المحرك. وضع المراقبة أثناء الوقوف قد يستهلك البطارية إن لم يكن معه سلك يحمي من التفريغ."
+    ],
+    [
+     "هل التركيب صعب؟",
+     "التركيب الأساسي سهل: لاصق على الزجاج وكابل إلى ولاعة السيارة أو منفذ USB. التوصيل المباشر بالكهرباء يفضَّل تركه لفني."
+    ]
    ]
   },
   "en": {
@@ -30,18 +84,270 @@
    "cardp": "Real resolution, rear camera, storage and heat: what actually matters before you buy.",
    "lead": "A dash cam is your silent witness on the road: after an accident or a dispute with another driver, its footage becomes your evidence. But the market is full of inflated numbers. This guide explains what really matters, what we avoid, and who each type suits.",
    "sections": [
-    ["Why get a dash cam?", ["It records the road continuously, and after a collision its G-sensor locks the clip automatically.", "It helps prove who was at fault, helps you remember exactly what happened, and some models can watch the car while it is parked.", "Note: rules on recording and sharing footage differ between countries, so check them before posting any video that shows people or number plates."]],
-    ["Resolution: do not trust the number alone", ["• 1080p is enough for most people; 2K or 4K helps read number plates from further away.", "• Sensor and lens quality matter more than the number: look for the sensor name in the listing (such as Sony STARVIS) and for real night clips in the reviews.", "• Many cheap cameras say \"4K\" but really record at a lower resolution that is upscaled, so we trust buyers' clips, not the title."]],
-    ["Front only, or front and rear?", ["• Front only: cheaper and easier to install, fine for daily driving.", "• Front and rear: also covers you when someone hits you from behind, one of the most common accidents in traffic.", "• For professional drivers and taxis there are models with a third, cabin-facing camera."]],
-    ["Storage and heat: the cause of most failures", ["• Use a High Endurance memory card made for continuous recording; ordinary cards wear out quickly.", "• 64 to 128 GB is the right size, and the camera overwrites the oldest clips automatically (loop recording).", "• In hot summers behind the windscreen, a supercapacitor copes with heat better than a small battery, so look for it in the specs."]],
-    ["Useful but not essential features", ["• Wi-Fi and a phone app: download clips easily without removing the card.", "• GPS: records speed and location with the video.", "• Parking mode: usually needs a hardwire kit to the car's electrics, so ask a technician if you are not sure."]],
-    ["What we avoid when choosing", ["• Titles full of contradictory specs, or \"8K\" on a very cheap camera.", "• Products with no real footage in the reviews, or rated under 85%.", "• Cameras marketed for secretly filming people: we never list them."]]
+    [
+     "Why get a dash cam?",
+     [
+      "It records the road continuously, and after a collision its G-sensor locks the clip automatically.",
+      "It helps prove who was at fault, helps you remember exactly what happened, and some models can watch the car while it is parked.",
+      "Note: rules on recording and sharing footage differ between countries, so check them before posting any video that shows people or number plates."
+     ]
+    ],
+    [
+     "Resolution: do not trust the number alone",
+     [
+      "• 1080p is enough for most people; 2K or 4K helps read number plates from further away.",
+      "• Sensor and lens quality matter more than the number: look for the sensor name in the listing (such as Sony STARVIS) and for real night clips in the reviews.",
+      "• Many cheap cameras say \"4K\" but really record at a lower resolution that is upscaled, so we trust buyers' clips, not the title."
+     ]
+    ],
+    [
+     "Front only, or front and rear?",
+     [
+      "• Front only: cheaper and easier to install, fine for daily driving.",
+      "• Front and rear: also covers you when someone hits you from behind, one of the most common accidents in traffic.",
+      "• For professional drivers and taxis there are models with a third, cabin-facing camera."
+     ]
+    ],
+    [
+     "Storage and heat: the cause of most failures",
+     [
+      "• Use a High Endurance memory card made for continuous recording; ordinary cards wear out quickly.",
+      "• 64 to 128 GB is the right size, and the camera overwrites the oldest clips automatically (loop recording).",
+      "• In hot summers behind the windscreen, a supercapacitor copes with heat better than a small battery, so look for it in the specs."
+     ]
+    ],
+    [
+     "Useful but not essential features",
+     [
+      "• Wi-Fi and a phone app: download clips easily without removing the card.",
+      "• GPS: records speed and location with the video.",
+      "• Parking mode: usually needs a hardwire kit to the car's electrics, so ask a technician if you are not sure."
+     ]
+    ],
+    [
+     "What we avoid when choosing",
+     [
+      "• Titles full of contradictory specs, or \"8K\" on a very cheap camera.",
+      "• Products with no real footage in the reviews, or rated under 85%.",
+      "• Cameras marketed for secretly filming people: we never list them."
+     ]
+    ]
    ],
    "faq": [
-    ["Is 1080p enough?", "Yes for most drivers, especially with a good sensor. Choose 2K or 4K if you want to read plates from far away or drive a lot at night."],
-    ["Which memory card should I pick?", "A High Endurance card from a known brand, 64 or 128 GB, and check the maximum size your camera supports."],
-    ["Will a dash cam drain my car battery?", "Not in normal use, because it runs only while the engine is on. Parking mode can drain the battery unless the hardwire kit has low-voltage protection."],
-    ["Is installation difficult?", "Basic installation is easy: an adhesive mount on the windscreen and a cable to the cigarette lighter or a USB port. Hardwiring is best left to a technician."]
+    [
+     "Is 1080p enough?",
+     "Yes for most drivers, especially with a good sensor. Choose 2K or 4K if you want to read plates from far away or drive a lot at night."
+    ],
+    [
+     "Which memory card should I pick?",
+     "A High Endurance card from a known brand, 64 or 128 GB, and check the maximum size your camera supports."
+    ],
+    [
+     "Will a dash cam drain my car battery?",
+     "Not in normal use, because it runs only while the engine is on. Parking mode can drain the battery unless the hardwire kit has low-voltage protection."
+    ],
+    [
+     "Is installation difficult?",
+     "Basic installation is easy: an adhesive mount on the windscreen and a cable to the cigarette lighter or a USB port. Hardwiring is best left to a technician."
+    ]
+   ]
+  }
+ },
+ {
+  "slug": "smart-ring-buying-guide",
+  "date": "2026-12-04",
+  "deals": "smartring",
+  "picks": [],
+  "ar": {
+   "title": "كيف تختار الخاتم الذكي؟ دليل 2026 الصادق",
+   "card": "كيف تختار الخاتم الذكي؟",
+   "cardp": "المقاس، البطارية، دقة التتبّع والماء: ما يهم فعلاً قبل شراء خاتم ذكي.",
+   "lead": "الخاتم الذكي جهاز صغير على إصبعك يرافقك طوال اليوم: يتابع نومك وحركتك ونبضك ويعرضها في تطبيق الهاتف. لكن السوق مليء بالأرقام المبالغ فيها والوعود الكبيرة. هذا الدليل يشرح ما يهم فعلاً، وما نتجنّبه، ولمن لا يناسب هذا الجهاز.",
+   "sections": [
+    [
+     "ما الذي يقدّمه الخاتم الذكي فعلاً؟",
+     [
+      "يتابع خطواتك وحركتك ونومك على مدار الساعة، وهو أخف من الساعة الذكية وأقل إزعاجاً أثناء النوم.",
+      "يعرض البيانات في تطبيق على الهاتف، وقد يهتزّ أو يضيء عند وصول إشعار أو مكالمة حسب الطراز.",
+      "تنبيه مهم: هذه أجهزة للمتابعة والاطّلاع العام فقط، وليست أدوات طبية، ولا تُستخدم لتشخيص أي حالة أو متابعتها."
+     ]
+    ],
+    [
+     "المقاس: أهم قرار قبل الشراء",
+     [
+      "• الخاتم لا يُضبط مثل الساعة، فالمقاس الخاطئ يعني إرجاعاً أو ضغطاً على الإصبع.",
+      "• قِس محيط إصبعك بشريط ورقي أو خيط في نهاية اليوم، فالإصبع يتغيّر حجمه قليلاً بين الصباح والمساء.",
+      "• راجع جدول المقاسات في صفحة المنتج بدقة، وتأكّد من سياسة الإرجاع إن كان المقاس غير مؤكد.",
+      "• إن كنت بين مقاسين، اسأل البائع عن الفرق بالمليمترات بدل التخمين."
+     ]
+    ],
+    [
+     "البطارية وعمر الاستخدام",
+     [
+      "• الخاتم صغير جداً، لذلك عمر البطارية أقصر عادة من الساعة الذكية، ويحتاج شحناً متكرراً.",
+      "• انظر إلى طريقة الشحن: علبة شحن أم قاعدة؟ وهل تحتاج نزع الخاتم كل مرة؟",
+      "• راجع تقييمات المشترين حول العمر الحقيقي للبطارية، فالأرقام في العنوان غالباً في أفضل الظروف."
+     ]
+    ],
+    [
+     "الماء والاستخدام اليومي",
+     [
+      "• ابحث عن تصنيف مقاومة الماء في المواصفات، مثل IP68 أو 5ATM، وافهم الفرق: IP68 يعني مقاومة الغبار والغمر القصير، و5ATM يعني مقاومة الضغط حتى عمق معيّن.",
+      "• حتى مع المقاومة، تجنّب الماء الساخن والدشّ الحار والسباحة في ماء مالح إن لم يذكر البائع أنها مدعومة.",
+      "• الخاتم المعدني قد ينزلق من الإصبع في الماء البارد، فانتبه لذلك."
+     ]
+    ],
+    [
+     "دقة التتبّع: توقّعات واقعية",
+     [
+      "• تتبّع الخطوات والنوم جيد نسبياً في الطرازات المعروفة، لكن قياس النبض من الإصبع يتأثر بالحركة وبرودة اليد.",
+      "• لا تقارن الأرقام بين تطبيقين مختلفين وتتوقع تطابقاً تاماً، فكل جهاز يستخدم حساباته الخاصة.",
+      "• اقرأ التقييمات التي تتحدث عن الاستخدام بعد أسابيع، لا عن اليوم الأول فقط."
+     ]
+    ],
+    [
+     "التطبيق والتوافق",
+     [
+      "• تأكّد أن التطبيق يعمل على هاتفك (أندرويد أو آيفون) وباللغة التي تفهمها.",
+      "• بعض الطرازات تحتاج إنشاء حساب وتفعيل إذن البلوتوث والإشعارات، فراجع خطوات الإعداد في الوصف.",
+      "• التطبيقات البسيطة قد لا تدعم التصدير أو المزامنة مع تطبيقات أخرى، فتحقّق إن كنت تحتاج ذلك."
+     ]
+    ],
+    [
+     "لمن لا يناسب الخاتم الذكي؟",
+     [
+      "• من يريد شاشة كبيرة وتطبيقات وردّاً على المكالمات من المعصم: الساعة الذكية أنسب.",
+      "• من يحتاج قياسات دقيقة لأغراض صحية: عليه استشارة مختص واستخدام أجهزة مخصّصة، لا خاتماً تجارياً.",
+      "• من لا يحب ارتداء شيء أثناء النوم أو يتغيّر مقاس إصبعه كثيراً: قد يجد الخاتم مزعجاً."
+     ]
+    ],
+    [
+     "ما الذي نتجنّبه عند الاختيار؟",
+     [
+      "• العناوين التي تعد بقياس أشياء كثيرة جداً بسعر منخفض جداً دون تفاصيل واضحة.",
+      "• المنتجات دون تقييمات حقيقية أو بتقييم منخفض، ودون صور من المشترين.",
+      "• الطرازات التي لا تذكر المقاسات أو طريقة الشحن أو التطبيق.",
+      "• أي منتج يُسوَّق لأغراض غير قانونية أو للاستخدام الطبي: لا نعرضه إطلاقاً."
+     ]
+    ]
+   ],
+   "faq": [
+    [
+     "هل الخاتم الذكي بديل عن الساعة الذكية؟",
+     "لا، هو مكمّل لها. الخاتم أخف وأفضل للنوم، أما الساعة فتقدّم شاشة وتطبيقات وتحكماً أوسع."
+    ],
+    [
+     "كيف أعرف مقاسي؟",
+     "قِس محيط إصبعك بخيط أو شريط ورقي في نهاية اليوم، وقارن الرقم بجدول المقاسات في صفحة المنتج، وتأكّد من سياسة الإرجاع."
+    ],
+    [
+     "هل يمكن السباحة به؟",
+     "يعتمد على التصنيف المذكور في المواصفات. راجع الوصف جيداً، وتجنّب الماء الساخن والماء المالح إن لم يُذكر أنها مدعومة."
+    ],
+    [
+     "هل أرقام النوم والنبض دقيقة؟",
+     "هي تقديرية للاطّلاع العام، وتتأثر بالحركة وطريقة الارتداء. لا تعتمد عليها لأي قرار صحي."
+    ],
+    [
+     "هل يعمل مع أي هاتف؟",
+     "معظم الطرازات تعمل مع أندرويد وآيفون عبر تطبيق، لكن تحقّق من التوافق وإصدار النظام في صفحة المنتج قبل الشراء."
+    ]
+   ]
+  },
+  "en": {
+   "title": "How to choose a smart ring: an honest 2026 guide",
+   "card": "How to choose a smart ring",
+   "cardp": "Size, battery, tracking accuracy and water: what actually matters before you buy a smart ring.",
+   "lead": "A smart ring is a tiny device on your finger that stays with you all day: it tracks your sleep, movement and pulse and shows them in a phone app. But the market is full of inflated numbers and big promises. This guide explains what really matters, what we avoid, and who a smart ring does not suit.",
+   "sections": [
+    [
+     "What a smart ring actually does",
+     [
+      "It tracks your steps, movement and sleep around the clock, and it is lighter and less intrusive at night than a smartwatch.",
+      "It shows the data in a phone app, and some models vibrate or light up for notifications or calls.",
+      "Important note: these are everyday tracking devices, not medical tools, and they are not used to diagnose or manage any condition."
+     ]
+    ],
+    [
+     "Size: the most important decision",
+     [
+      "• A ring cannot be adjusted like a watch strap, so the wrong size means a return or a tight finger.",
+      "• Measure your finger with a strip of paper or a thread at the end of the day, because fingers change slightly between morning and evening.",
+      "• Check the size chart on the product page carefully, and confirm the return policy if you are unsure of the size.",
+      "• If you are between two sizes, ask the seller for the difference in millimetres instead of guessing."
+     ]
+    ],
+    [
+     "Battery and daily use",
+     [
+      "• The ring is very small, so battery life is usually shorter than a smartwatch and it needs frequent charging.",
+      "• Look at the charging method: a charging case or a dock? And do you have to take the ring off every time?",
+      "• Read buyer reviews about real battery life, because the numbers in the title are usually best-case."
+     ]
+    ],
+    [
+     "Water and everyday wear",
+     [
+      "• Look for the water resistance rating in the specs, such as IP68 or 5ATM, and understand the difference: IP68 means dust and short immersion protection, while 5ATM means resistance to pressure down to a certain depth.",
+      "• Even with a rating, avoid hot water, hot showers and salt water unless the seller says they are supported.",
+      "• A metal ring can slip off a finger in cold water, so keep that in mind."
+     ]
+    ],
+    [
+     "Tracking accuracy: realistic expectations",
+     [
+      "• Step and sleep tracking is reasonably good on well-known models, but pulse readings from a finger are affected by movement and cold hands.",
+      "• Do not compare numbers between two different apps and expect them to match exactly, because each device uses its own calculations.",
+      "• Read reviews that talk about weeks of use, not just the first day."
+     ]
+    ],
+    [
+     "App and compatibility",
+     [
+      "• Make sure the app works on your phone (Android or iPhone) and in a language you understand.",
+      "• Some models need an account and Bluetooth and notification permissions, so check the setup steps in the description.",
+      "• Simple apps may not support exporting data or syncing with other apps, so check if you need that."
+     ]
+    ],
+    [
+     "Who a smart ring is not for",
+     [
+      "• Anyone who wants a big screen, apps and answering calls from the wrist: a smartwatch suits better.",
+      "• Anyone who needs accurate measurements for health reasons: consult a professional and use dedicated devices, not a consumer ring.",
+      "• Anyone who dislikes wearing something at night or whose finger size changes a lot: a ring may feel uncomfortable."
+     ]
+    ],
+    [
+     "What we avoid when choosing",
+     [
+      "• Titles promising to measure many things at a very low price with no clear details.",
+      "• Products with no real reviews or a low rating, and no buyer photos.",
+      "• Models that do not mention sizes, charging method or the app.",
+      "• Any product marketed for illegal purposes or for medical use: we never list it."
+     ]
+    ]
+   ],
+   "faq": [
+    [
+     "Is a smart ring a replacement for a smartwatch?",
+     "No, it complements one. The ring is lighter and better for sleep, while a watch offers a screen, apps and wider control."
+    ],
+    [
+     "How do I find my size?",
+     "Measure your finger with a thread or paper strip at the end of the day, compare the number with the size chart on the product page, and check the return policy."
+    ],
+    [
+     "Can I swim with it?",
+     "It depends on the rating in the specs. Read the description carefully, and avoid hot water and salt water unless they are stated as supported."
+    ],
+    [
+     "Are the sleep and pulse numbers accurate?",
+     "They are estimates for general awareness and are affected by movement and how you wear the ring. Do not rely on them for any health decision."
+    ],
+    [
+     "Does it work with any phone?",
+     "Most models work with Android and iPhone through an app, but check compatibility and system version on the product page before buying."
+    ]
    ]
   }
  }
