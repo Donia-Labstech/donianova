@@ -44,6 +44,6 @@ jobs:
           git config user.name "DoniaNova agent"
           git config user.email "agent@users.noreply.github.com"
           git add promos.json
-          git commit -q -F .agent_commit_msg
+          git commit -q -F /tmp/agent_commit_msg
           git pull --rebase -q origin main
           git push origin HEAD:main

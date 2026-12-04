@@ -41,7 +41,7 @@ jobs:
           git checkout -- promos.json api vercel.json 2>/dev/null || true
           git add -A
           git reset -q _src/__pycache__ 2>/dev/null || true
-          git commit -q -F .agent_commit_msg -- . ':!.agent_commit_msg' || git commit -q -m "guide (auto)"
+          git commit -q -F /tmp/agent_commit_msg
           git pull --rebase -q origin main
           git push origin HEAD:main
           sleep 90

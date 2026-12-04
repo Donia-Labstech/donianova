@@ -135,7 +135,7 @@ def main():
                        f"Announce this new buying guide in 6-9 lines and end with the link {SITE}/ar/guides/{g['slug']}/ . "
                        f"Title (ar): {g['ar']['title']}. Summary: {g['ar']['cardp']}. Return JSON {{\"post\": \"...\"}}.", max_tokens=1200)
     slug = g["slug"]
-    with open(os.path.join(ROOT, ".agent_commit_msg"), "w") as f:
+    with open("/tmp/agent_commit_msg", "w") as f:
         f.write(f"guide: {g['en']['title']} (auto, {who})")
     report("\n".join([
         f"📚 دليل جديد على DoniaNova ({TODAY})",

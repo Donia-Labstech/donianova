@@ -27,7 +27,7 @@ function checkNewsletters() {
       method: 'post', contentType: 'application/json', muteHttpExceptions: true,
       headers: { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json' },
       payload: JSON.stringify({ event_type: 'promo-email', client_payload: {
-        subject: m.getSubject(), date: m.getDate().toISOString(), text: text.slice(0, 60000) } })
+        subject: m.getSubject(), date: m.getDate().toISOString(), text: text.slice(0, 45000) } })
     });
     if (res.getResponseCode() === 204) thread.addLabel(label);   // sent: never send it twice
     else Logger.log('GitHub error ' + res.getResponseCode() + ': ' + res.getContentText());

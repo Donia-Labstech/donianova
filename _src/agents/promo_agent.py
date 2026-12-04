@@ -114,7 +114,7 @@ def main():
         for rk, r in c.get("regions", {}).items():
             lines.append(f"   {({'global':'🇩🇿 عالمي','gcc':'🇸🇦 الخليج','fr':'🇫🇷 فرنسا'})[rk]}: {len(r['codes'])} أكواد ({r['codes'][0][0]} …)")
     lines.append(f"النموذج المستعمل: {', '.join(dict.fromkeys(USED))}")
-    with open(os.path.join(ROOT, ".agent_commit_msg"), "w") as f:
+    with open("/tmp/agent_commit_msg", "w") as f:
         f.write("promos: " + ", ".join(c["name"]["en"] for c in new["campaigns"]) + " (auto)")
     report("\n".join(lines))
 
