@@ -9,7 +9,7 @@ SRC = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.path.dirname(SRC)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from llm import ask_json, USED  # noqa: E402
-from notify import report  # noqa: E402
+from notify import report, queue_channel  # noqa: E402
 
 SITE = "https://donianova.vercel.app"
 TODAY = datetime.date.today().isoformat()
@@ -137,6 +137,7 @@ def main():
     slug = g["slug"]
     with open("/tmp/agent_commit_msg", "w") as f:
         f.write(f"guide: {g['en']['title']} (auto, {who})")
+    queue_channel(post.get("post", "") or f"📚 دليل جديد: {g['ar']['title']}\n{SITE}/ar/guides/{slug}/")
     report("\n".join([
         f"📚 دليل جديد على DoniaNova ({TODAY})",
         f"العنوان: {g['ar']['title']}",

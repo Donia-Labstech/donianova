@@ -46,3 +46,11 @@ jobs:
           git push origin HEAD:main
           sleep 90
           curl -s -o /dev/null "https://donianova.vercel.app/api/indexnow" || true
+      - name: Post to the Telegram channel
+        if: steps.agent.outputs.code == '0'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+        run: |
+          true
+          python3 _src/agents/notify.py

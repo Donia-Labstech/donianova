@@ -9,7 +9,8 @@ SRC = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.path.dirname(SRC)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from llm import ask_json, USED  # noqa: E402
-from notify import report  # noqa: E402
+from notify import report, queue_channel  # noqa: E402
+SITE = "https://donianova.vercel.app"
 
 PROMOS = os.path.join(ROOT, "promos.json")
 NOW = datetime.datetime.now(datetime.timezone.utc)
@@ -121,6 +122,20 @@ def main():
     lines.append(f"النموذج المستعمل: {', '.join(dict.fromkeys(USED))}")
     with open("/tmp/agent_commit_msg", "w") as f:
         f.write("promos: " + ", ".join(c["name"]["en"] for c in new["campaigns"]) + " (auto)")
+    pub = []
+    for c in new["campaigns"]:
+        g = c.get("regions", {}).get("global")
+        pub.append(f"🔥 {c['name']['ar']} على علي إكسبريس")
+        pub.append(f"📅 من {alg(c['start'])} إلى {alg(c['end'])} (توقيت الجزائر)")
+        if c.get("benefit", {}).get("ar"):
+            pub.append(f"🎁 {c['benefit']['ar']}")
+        if g:
+            pub.append("🎟️ أكواد الخصم:")
+            pub += [f"• {k} : خصم {d}{g['cur']} عند شراء {m}{g['cur']}" for k, m, d in g["codes"]]
+        pub.append("")
+    pub.append(f"🇸🇦 أكواد الخليج و🇫🇷 أكواد فرنسا على الموقع: {SITE}/ar/")
+    pub.append("DoniaNova — نختار لك الأفضل بأمانة ✨")
+    queue_channel("\n".join(pub))
     report("\n".join(lines))
 
 

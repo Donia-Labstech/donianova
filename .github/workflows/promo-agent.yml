@@ -47,3 +47,11 @@ jobs:
           git commit -q -F /tmp/agent_commit_msg
           git pull --rebase -q origin main
           git push origin HEAD:main
+      - name: Post to the Telegram channel
+        if: steps.agent.outputs.code == '0'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+        run: |
+          sleep 60   # let Vercel deploy first
+          python3 _src/agents/notify.py
