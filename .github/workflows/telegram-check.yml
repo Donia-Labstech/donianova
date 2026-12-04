@@ -1,0 +1,30 @@
+name: Telegram channel check
+on: workflow_dispatch
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check bot token and channel rights (posts nothing)
+        env:
+          TOK: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CHAN: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+        run: |
+          python3 - <<'PY'
+          import json, os, sys, urllib.request
+          tok = (os.environ.get("TOK") or "").strip(); chan = (os.environ.get("CHAN") or "").strip() or "@donianova_deals"
+          if not tok: print("❌ السر TELEGRAM_BOT_TOKEN غير موجود في GitHub Secrets"); sys.exit(1)
+          def call(m, **q):
+              u = f"https://api.telegram.org/bot{tok}/{m}?" + urllib.parse.urlencode(q)
+              try: return json.load(urllib.request.urlopen(u, timeout=20))
+              except urllib.error.HTTPError as e: return json.loads(e.read() or b"{}")
+          import urllib.parse
+          me = call("getMe")
+          if not me.get("ok"): print("❌ التوكن غير صحيح:", me.get("description")); sys.exit(1)
+          m = call("getChatMember", chat_id=chan, user_id=me["result"]["id"])
+          r = m.get("result", {})
+          print("البوت:", "@" + me["result"]["username"], "| القناة:", chan, "| الدور:", r.get("status"), "| نشر الرسائل:", r.get("can_post_messages"))
+          if r.get("status") in ("administrator", "creator") and r.get("can_post_messages") is not False:
+              print("✅ كل شيء جاهز: الوكيلان سينشران في القناة تلقائياً")
+          else:
+              print("❌ البوت ليس مشرفاً بصلاحية النشر في", chan, m.get("description", "")); sys.exit(1)
+          PY
