@@ -26,8 +26,8 @@ def queue_channel(text):
         f.write(text)
 
 def send_channel():
-    tok = os.environ.get("TELEGRAM_BOT_TOKEN")
-    chan = os.environ.get("TELEGRAM_CHANNEL_ID") or "@donianova_deals"
+    tok = (os.environ.get("TELEGRAM_BOT_TOKEN") or "").strip()
+    chan = (os.environ.get("TELEGRAM_CHANNEL_ID") or "").strip() or "@donianova_deals"
     if not (tok and os.path.exists(CHANNEL_FILE)):
         print("[channel] nothing to send or no bot token"); return
     text = open(CHANNEL_FILE, encoding="utf-8").read().strip()
