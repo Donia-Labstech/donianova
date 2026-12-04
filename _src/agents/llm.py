@@ -31,11 +31,20 @@ def _claude(system, user, max_tokens):
     key = (os.environ.get("ANTHROPIC_API_KEY") or "").strip().strip('"').strip()
     if not key:
         raise RuntimeError("no ANTHROPIC_API_KEY")
-    j = _post("https://api.anthropic.com/v1/messages",
-              {"Content-Type": "application/json", "x-api-key": key, "anthropic-version": "2023-06-01"},
-              {"model": ANTHROPIC_MODEL, "max_tokens": max_tokens, "system": system,
-               "messages": [{"role": "user", "content": user + "\n\nReturn ONLY the JSON object, no prose."}]})
-    return "".join(b.get("text", "") for b in j.get("content", []))
+    last = None
+    for model in dict.fromkeys([ANTHROPIC_MODEL, "claude-sonnet-5-5", "claude-sonnet-4-5"]):
+        try:
+            j = _post("https://api.anthropic.com/v1/messages",
+                      {"Content-Type": "application/json", "x-api-key": key, "anthropic-version": "2023-06-01"},
+                      {"model": model, "max_tokens": max_tokens, "system": system,
+                       "messages": [{"role": "user", "content": user + "\n\nReturn ONLY the JSON object, no prose."}]})
+            return "".join(b.get("text", "") for b in j.get("content", []))
+        except RuntimeError as e:
+            last = e
+            if "model" not in str(e).lower():
+                raise
+            print(f"[llm] claude model {model} unavailable, trying next")
+    raise last
 
 
 def parse_json(txt):
