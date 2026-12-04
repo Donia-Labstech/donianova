@@ -38,7 +38,7 @@ Each paragraph 35-90 words. Each FAQ answer 25-70 words. Questions must be ones 
 
 
 def words(s):
-    return len(re.findall(r"\w+", s))
+    return len(re.findall(r"\w+", s)) if isinstance(s, str) else -1
 
 
 def validate(out):
@@ -58,7 +58,7 @@ def validate(out):
             errs.append(f"{L}.faq2 must have 3 [q,a]")
         else:
             for q, a in faq2:
-                if not 15 <= words(a) <= 100: errs.append(f"{L}.faq2 answer length {words(a)}")
+                if not isinstance(q, str) or not 15 <= words(a) <= 100: errs.append(f"{L}.faq2 answer length {words(a)}")
         blob = json.dumps(x, ensure_ascii=False)
         if re.search(r"https?://|www\.|[$€£]\s?\d|\d\s?(USD|DZD|SAR|EUR)", blob): errs.append(f"{L}: URLs or prices are not allowed")
     return errs
@@ -88,7 +88,10 @@ def main():
         report("🧭 وكيل الأقسام: كل صفحات الأقسام محسّنة، لا شيء جديد."); sys.exit(3)
     done = []
     for k in todo:
-        out = enrich(k, cat[k])
+        try:
+            out = enrich(k, cat[k])
+        except Exception as e:   # one bad section must not stop the others
+            print(f"{k}: skipped ({e})"); out = None
         if not out:
             continue
         for L in ("en", "ar"):
