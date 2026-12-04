@@ -1,0 +1,57 @@
+name: Sections agent
+on:
+  schedule:
+    - cron: "37 9 * * 6"     # Saturdays 10:37 Algeria: enrich the next section pages
+  workflow_dispatch:
+    inputs:
+      count:
+        description: "How many sections to enrich (each = 3 pages)"
+        required: false
+        default: "8"
+permissions:
+  contents: write
+concurrency:
+  group: site-agents
+  cancel-in-progress: false
+jobs:
+  sections:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Enrich section pages (DeepSeek, Claude as backup)
+        id: agent
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          COUNT: ${{ github.event.inputs.count }}
+        run: |
+          set +e
+          python3 _src/agents/section_agent.py "${COUNT:-8}"
+          code=$?
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          if [ $code -eq 1 ]; then exit 1; fi
+          exit 0
+      - name: Commit and push
+        if: steps.agent.outputs.code == '0'
+        run: |
+          git config user.name "DoniaNova agent"
+          git config user.email "agent@users.noreply.github.com"
+          git checkout -- promos.json api vercel.json 2>/dev/null || true
+          git add -A
+          git reset -q _src/__pycache__ _src/agents/__pycache__ 2>/dev/null || true
+          git commit -q -F /tmp/agent_commit_msg
+          git pull --rebase -q origin main
+          git push origin HEAD:main
+          sleep 90
+          curl -s -o /dev/null "https://donianova.vercel.app/api/indexnow" || true

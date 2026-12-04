@@ -712,7 +712,7 @@ body.ovl-on{overflow:hidden}
 @media (prefers-reduced-motion: reduce){.dv-float i,.dv-gt,.dv-bot,.dv-th img,.dv-q{animation:none}}
 
 .cp-deals{padding-top:18px}.cp-btns .btn-ghost{color:var(--ink,#101634)!important;background:var(--surface)!important;border:1px solid var(--line)!important}[data-theme="dark"] .cp-btns .btn-ghost{color:#fff!important}.cp-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-.cp-info{padding-top:8px}.cp-cols{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+.cp-info{padding-top:8px}.cp-more{display:grid;gap:16px;margin-bottom:22px}.cp-more-s{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px 22px}.cp-more-s h2{font-size:20px;margin:0 0 10px}.cp-more-s p{margin:0 0 10px;line-height:1.85}.cp-more-s p:last-child{margin:0}.cp-cols{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
 .cp-tips,.cp-faq,.cp-rel,.cp-world{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px 22px}
 .cp-tips h2,.cp-faq h2,.cp-rel h2,.cp-world h2{font-size:20px;margin:0 0 12px}
 .cp-tips ul{margin:0;padding-inline-start:20px;display:grid;gap:10px;line-height:1.75}

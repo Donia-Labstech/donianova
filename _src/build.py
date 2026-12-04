@@ -693,7 +693,7 @@ def cat_page(k, lang):
             {"@type":"ListItem","position":1,"name":u["home"],"item":BASE+url(lang)},
             {"@type":"ListItem","position":2,"name":U["hub"],"item":BASE+url(lang,"c/")},
             {"@type":"ListItem","position":3,"name":name,"item":BASE+url(lang,path)}]},
-          {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in C["faq"]]}]
+          {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in C["faq"] + C.get("faq2", [])]}]
     hero = (f'<div class="hero" style="padding-block:28px 56px"><div class="eyebrow"><span aria-hidden="true">{w["ic"]}</span> {e(w["name"])}</div>'
             f'<h1><span class="glow">{e(C["title"])}</span></h1><p>{e(C["intro"])}</p></div>')
     rel = "".join(f'<a href="{url(lang,"c/"+kk+"/")}">{e(nn)}</a>' for kk, nn in w["items"] if kk != k)
@@ -702,7 +702,9 @@ def cat_page(k, lang):
     if g: btns += f'<a class="btn btn-ghost" href="{url(lang,"guides/"+g["slug"]+"/")}">{e(U["guide"])}</a>'
     if k in ADV_N: btns += f'<a class="btn btn-ghost" href="{url(lang)}#devices-{ADV_N[k]}">{e(U["adv"])}</a>'
     tips = "".join(f"<li>{e(t)}</li>" for t in C["tips"])
-    faq = "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in C["faq"])
+    faq = "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in C["faq"] + C.get("faq2", []))
+    more = "".join(f'<div class="cp-more-s"><h2>{e(h)}</h2>' + "".join(f"<p>{e(x)}</p>" for x in ps) + "</div>" for h, ps in C.get("more", []))
+    more = f'<div class="cp-more">{more}</div>' if more else ""
     page = (head(lang, C["title"] + " | DoniaNova", C["desc"], path, jsonld=ld) + masthead(lang, path, hero) + f"""<main>
 <div class="wrap"><nav class="crumbs" aria-label="breadcrumb"><a href="{url(lang)}">{e(u['home'])}</a><span>/</span><a href="{url(lang,'c/')}">{e(U['hub'])}</a><span>/</span><span>{e(name)}</span></nav></div>
 <section class="cp-deals"><div class="wrap"><div class="head"><div><h2>{e(U['deals'])}</h2><p>{e(U['dealsP'])}</p></div></div>
@@ -713,7 +715,7 @@ def cat_page(k, lang):
 <img src="/img/tg-channel.jpg" alt="" width="64" height="64" loading="lazy">
 <span class="cp-tg-t"><b>{e(U['tgT'])}</b><span>{e(U['tgP'])}</span></span>
 <span class="cp-tg-b">{e(U['tgB'])}</span></a></div></section>
-<section class="cp-info"><div class="wrap"><div class="cp-cols">
+<section class="cp-info"><div class="wrap">{more}<div class="cp-cols">
 <div class="cp-tips"><h2>{e(U['tips'])}</h2><ul>{tips}</ul><p class="cp-avoid"><span aria-hidden="true">⚠️</span> {e(C['avoid'])}</p></div>
 <div class="cp-faq"><h2>{e(U['faq'])}</h2><div class="faq">{faq}</div></div></div>
 <div class="cp-rel"><h2>{e(U['rel'])}</h2><div class="cp-chips">{rel}</div></div>
@@ -742,7 +744,7 @@ def cat_hub(lang):
 
 CSS_CAT = r"""
 .cp-deals{padding-top:18px}.cp-btns .btn-ghost{color:var(--ink,#101634)!important;background:var(--surface)!important;border:1px solid var(--line)!important}[data-theme="dark"] .cp-btns .btn-ghost{color:#fff!important}.cp-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-.cp-info{padding-top:8px}.cp-cols{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+.cp-info{padding-top:8px}.cp-more{display:grid;gap:16px;margin-bottom:22px}.cp-more-s{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px 22px}.cp-more-s h2{font-size:20px;margin:0 0 10px}.cp-more-s p{margin:0 0 10px;line-height:1.85}.cp-more-s p:last-child{margin:0}.cp-cols{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
 .cp-tips,.cp-faq,.cp-rel,.cp-world{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px 22px}
 .cp-tips h2,.cp-faq h2,.cp-rel h2,.cp-world h2{font-size:20px;margin:0 0 12px}
 .cp-tips ul{margin:0;padding-inline-start:20px;display:grid;gap:10px;line-height:1.75}
