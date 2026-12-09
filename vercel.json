@@ -20,6 +20,10 @@
  ],
  "rewrites": [
   {
+   "source": "/go",
+   "destination": "/api/feed?go=1"
+  },
+  {
    "source": "/daily.xml",
    "destination": "/api/feed"
   },
