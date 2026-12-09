@@ -554,6 +554,13 @@ body.sheet-mega .topbar,body.sheet-tg .topbar{backdrop-filter:none!important;-we
 }
 @media (max-width:420px){.wgrid{grid-template-columns:1fr 1fr}.wt small{display:none}}
 
+.wc-lang{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:center;margin:14px 0 0;padding:10px 12px;border-radius:14px;background:rgba(255,207,92,.1);border:1px solid rgba(255,207,92,.35);font-size:14px}
+.wc-lang a{font-weight:800;color:var(--gold,#ffcf5c);text-decoration:none}
+.wb{position:fixed;inset-inline:12px;bottom:14px;z-index:60;max-width:520px;margin:0 auto;display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:18px;background:var(--surface,#151a30);border:1px solid var(--line,#2a3050);box-shadow:0 18px 50px rgba(0,0,0,.35);transform:translateY(130%);opacity:0;transition:transform .35s ease,opacity .35s ease}
+.wb.in{transform:none;opacity:1}.wb-i{font-size:26px}.wb div{flex:1;display:grid;gap:2px;font-size:13px}.wb div b{font-size:15px}
+.wb .btn{white-space:nowrap;padding:8px 12px;font-size:13px}.wb-x{background:none;border:0;color:inherit;font-size:22px;cursor:pointer;opacity:.7}
+@media (max-width:480px){.wb{flex-wrap:wrap}.wb .btn{flex:1;text-align:center}}
+@media (max-width:760px){.wb{bottom:calc(86px + env(safe-area-inset-bottom))}}
 /* ---------- v10 ---------- */
 .imgs-btn{flex:none;display:inline-grid;place-items:center;width:40px;height:40px;border-radius:12px;border:0;cursor:pointer;background:rgba(124,92,255,.12);color:var(--violet,#6B4BEF);transition:transform .2s,background .2s}
 .imgs-btn:hover{transform:scale(1.07);background:rgba(124,92,255,.22)}
@@ -848,6 +855,20 @@ body.ovl-on{overflow:hidden}
 @media (max-width:560px){.hx-h{font-size:32px!important}.hx-cat{padding:8px 11px;font-size:13.5px}.hx-cats{gap:8px}.hx-stats{gap:6px 18px}.hx-stats b{font-size:18px}
  .hx-art{min-height:auto;padding-block:10px}.hx-mini,.hx-ring{display:none}.hx-halo{width:280px;height:280px}}
 @media (prefers-reduced-motion: reduce){.mast::after,.hx-grad,.hx-ring,.hx-main,.hx-mini,.hx-dot{animation:none!important}}
+
+.mic-btn{flex:none;display:inline-grid;place-items:center;width:40px;height:40px;margin-inline:4px;border-radius:50%;border:1px solid var(--line,#2a3050);background:transparent;color:inherit;cursor:pointer;transition:background .2s,color .2s}
+.mic-btn:hover{background:rgba(255,207,92,.12);color:var(--gold,#ffcf5c)}
+.mic-btn.rec{background:#e5484d;border-color:#e5484d;color:#fff;animation:micp 1.2s ease-in-out infinite}
+.mic-btn:disabled{opacity:.5;cursor:wait}
+@keyframes micp{0%,100%{box-shadow:0 0 0 0 rgba(229,72,77,.55)}50%{box-shadow:0 0 0 9px rgba(229,72,77,0)}}
+.msearch .mic-btn{width:34px;height:34px}
+.hsearch .mic-btn,.dsearch .mic-btn{background:rgba(124,92,255,.12)!important;color:#6B4BEF!important;padding:0!important;width:40px!important;height:40px!important;min-width:40px;border:0;border-radius:999px!important;box-shadow:none!important;transform:none!important}
+.hsearch .mic-btn svg,.dsearch .mic-btn svg{color:#6B4BEF}
+.hsearch .mic-btn.rec,.dsearch .mic-btn.rec{background:#e5484d!important;color:#fff!important}
+.hsearch .mic-btn.rec svg,.dsearch .mic-btn.rec svg{color:#fff}
+.say-btn{display:inline-flex;align-items:center;gap:4px;margin-top:6px;padding:4px 10px;border-radius:999px;border:1px solid var(--line,#2a3050);background:transparent;color:inherit;font-size:12px;cursor:pointer}
+.say-btn.on{background:rgba(255,207,92,.15);border-color:var(--gold,#ffcf5c)}
+@media (prefers-reduced-motion:reduce){.mic-btn.rec{animation:none}}
 
 @media (max-width:560px){.lang a{padding:4px 7px;font-size:12px}.lang{gap:0;padding:2px}.tright{gap:6px}}
 @media (max-width:380px){.lang a{padding:4px 6px}}

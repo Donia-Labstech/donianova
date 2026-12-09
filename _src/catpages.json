@@ -10171,6 +10171,44 @@
      "How do I get a reliable reading at home?",
      "Sit quietly for five minutes, keep your back supported and arm at heart level, and do not talk. Take two readings a minute apart and note the average."
     ]
+   ],
+   "more": [
+    [
+     "Who it is for (and who should skip it)",
+     [
+      "A home monitor suits anyone whose doctor has asked them to track blood pressure between visits, people adjusting to a new routine who want a record over weeks, and anyone who feels anxious in a clinic and wants calmer readings at home. It also helps family members who check an older relative's readings regularly.",
+      "Skip it if you need a one-off measurement, if you want a device to diagnose or treat anything, or if you cannot commit to sitting still for a few minutes twice a day. A monitor only helps when readings are taken consistently and shared with a clinician who can interpret them."
+     ]
+    ],
+    [
+     "The specs that really matter and how to read them on a product page",
+     [
+      "Cuff range is the first number to check. Listings usually state a circumference range in centimetres; measure your upper arm midway and confirm you fall inside it, not at the edge. A cuff that is too small often reads high, and one that is too large can read low, so the range matters more than the brand.",
+      "Memory and averaging are the next useful details. Two-user memory helps households where two people track readings, and averaging over several stored readings smooths out single odd results. An irregular heartbeat indicator is a flag to repeat the reading and mention it to a doctor, not a diagnosis on its own.",
+      "Look at how the listing describes validation and power. A clear statement of clinical validation plus a model number you can check is more useful than a logo alone. Check whether it runs on batteries, mains power or both, since a mains adapter is often sold separately, and confirm the display shows systolic, diastolic and pulse together."
+     ]
+    ],
+    [
+     "Common mistakes buyers make and how to avoid them",
+     [
+      "The most common mistake is ordering before measuring the arm, then discovering the cuff does not fit. Others buy a wrist model for convenience and later find readings vary with hand position. Read the listing's cuff range, box contents and power source carefully, and message the seller before ordering if the validation or included accessories are unclear.",
+      "On shipping and returns, check the estimated delivery window and whether the seller accepts returns in your country, because returning a medical-style device can be restricted. Keep the packaging until you have tested the monitor against a clinic reading. Treat unusually cheap listings with vague specs and no model number as a warning sign rather than a bargain."
+     ]
+    ]
+   ],
+   "faq2": [
+    [
+     "Do I need to calibrate a new blood pressure monitor?",
+     "Most home monitors do not have a user calibration step. A practical check is to take your device to a clinic visit and compare a reading taken there with your own, minutes apart. If the two differ a lot, ask your doctor before relying on the home numbers."
+    ],
+    [
+     "Can two people use the same blood pressure monitor?",
+     "Yes, if the model has two-user memory or you keep separate written logs. Sharing one cuff is fine as long as it fits both arms; the reading is stored per user, so each person's history stays separate. Without that feature, record readings manually."
+    ],
+    [
+     "Why do my readings change so much between measurements?",
+     "Blood pressure moves constantly with posture, talking, stress, caffeine and how long you rested. That is why guidelines suggest sitting quietly first and averaging two or three readings a minute apart. A single high number is less meaningful than a pattern over days."
+    ]
    ]
   },
   "ar": {
@@ -10191,6 +10229,44 @@
     [
      "كيف أحصل على قراءة موثوقة في البيت؟",
      "اجلس بهدوء خمس دقائق، وظهرك مسنود وذراعك بمستوى القلب، ولا تتكلم. خذ قراءتين بينهما دقيقة وسجّل المتوسط."
+    ]
+   ],
+   "more": [
+    [
+     "لمن يناسب هذا الجهاز (ومن الأفضل أن يتجنبه)",
+     [
+      "يناسب جهاز الضغط المنزلي من طلب منه طبيبه متابعة ضغطه بين الزيارات، ومن يريد سجلاً على مدى أسابيع، ومن يشعر بالتوتر في العيادة فتكون قراءاته في البيت أهدأ. ويفيد أيضاً من يتابعون قراءات أحد كبار السن في الأسرة بانتظام.",
+      "لا حاجة له إن كنت تريد قياساً لمرة واحدة، أو تنتظر من الجهاز تشخيصاً أو علاجاً، أو لا تستطيع الجلوس بهدوء دقائق مرتين يومياً. الجهاز يفيد فقط عندما تُؤخذ القراءات بانتظام وتُعرض على طبيب يستطيع تفسيرها."
+     ]
+    ],
+    [
+     "المواصفات التي تهم فعلاً وكيف تقرأها في صفحة المنتج",
+     [
+      "أول رقم يجب التحقق منه هو نطاق مقاس الكُم. تذكر معظم الصفحات مدى محيط الذراع بالسنتيمتر؛ قِس ذراعك في المنتصف وتأكد أنك داخل المدى لا على طرفه. الكُم الأصغر من اللازم قد يعطي قراءة أعلى، والأكبر قد يعطي قراءة أقل، فالمدى أهم من الماركة.",
+      "الذاكرة وحساب المتوسط من التفاصيل المفيدة التالية. ذاكرة مستخدمَين تناسب بيتاً يتابع فيه شخصان قراءاتهما، ومتوسط عدة قراءات مخزنة يخفف أثر القراءة الشاذة الواحدة. مؤشر عدم انتظام ضربات القلب إشارة لإعادة القياس وذكره للطبيب، وليس تشخيصاً بحد ذاته.",
+      "انظر كيف تصف الصفحة الاعتماد السريري ومصدر الطاقة. عبارة واضحة عن اعتماد سريري مع رقم طراز يمكن التحقق منه أنفع من شعار وحده. تحقق إن كان الجهاز يعمل بالبطاريات أو الكهرباء أو بهما، فمحول الكهرباء يُباع منفصلاً غالباً، وتأكد أن الشاشة تعرض الانقباضي والانبساطي والنبض معاً."
+     ]
+    ],
+    [
+     "أخطاء شائعة يقع فيها المشترون وكيف يتجنبونها",
+     [
+      "أشيع خطأ هو الطلب قبل قياس الذراع ثم اكتشاف أن الكُم لا يناسب. وآخرون يشترون جهاز معصم للراحة ثم يجدون القراءات تتغير بتغير وضع اليد. اقرأ نطاق الكُم ومحتويات العلبة ومصدر الطاقة بعناية، وراسل البائع قبل الطلب إن كان الاعتماد أو الملحقات غير واضحة.",
+      "بخصوص الشحن والإرجاع، تحقق من مدة التوصيل المتوقعة وهل يقبل البائع الإرجاع في بلدك، فقد تكون إعادة أجهزة من هذا النوع مقيّدة. احتفظ بالتغليف حتى تجرب الجهاز وتقارنه بقراءة في العيادة. الإعلانات الرخيصة جداً بمواصفات غامضة وبلا رقم طراز إشارة تحذير لا صفقة."
+     ]
+    ]
+   ],
+   "faq2": [
+    [
+     "هل أحتاج إلى معايرة جهاز الضغط الجديد؟",
+     "معظم الأجهزة المنزلية لا تتطلب معايرة يدوية. الفحص العملي أن تأخذ الجهاز معك إلى موعد طبي وتقارن قراءة الجهاز بقراءة العيادة بفارق دقائق. إن اختلفت القراءتان كثيراً فاسأل طبيبك قبل الاعتماد على أرقام البيت."
+    ],
+    [
+     "هل يمكن لشخصين استخدام الجهاز نفسه؟",
+     "نعم، إن كان فيه ذاكرة لمستخدمَين أو احتفظ كل واحد بسجل مكتوب. مشاركة الكُم نفسه ممكنة ما دام يناسب ذراعيهما، فالقراءة تُخزَّن لكل مستخدم ويبقى سجل كل واحد منفصلاً. وإن لم تتوفر هذه الميزة فسجّل القراءات يدوياً."
+    ],
+    [
+     "لماذا تتغير قراءاتي كثيراً بين قياس وآخر؟",
+     "ضغط الدم يتغير باستمرار مع الوضعية والكلام والتوتر والكافيين ومدة الراحة. لذلك يُنصح بالجلوس بهدوء أولاً وحساب متوسط قراءتين أو ثلاث بينها دقيقة. الرقم المرتفع مرة واحدة أقل دلالة من نمط متكرر على مدى أيام."
     ]
    ]
   },
@@ -10236,6 +10312,44 @@
      "When should I weigh myself?",
      "At the same time each day, ideally in the morning after the bathroom and before eating, on a hard flat floor."
     ]
+   ],
+   "more": [
+    [
+     "Who it is for, and who should skip it",
+     [
+      "A smart scale suits someone who weighs often and wants the history saved without writing numbers down. If you are tracking a slow change over months, the app chart is the main benefit, not any single reading. It also helps when two or more people share one scale and each wants a separate record.",
+      "Skip it if you only step on a scale a few times a year, or if you dislike installing an app and creating an account. A plain digital scale shows the same weight with less setup. Also skip if you expect fat and muscle percentages to guide decisions on their own; they drift with water and food, so treat them as background noise."
+     ]
+    ],
+    [
+     "The specs that really matter on a product page",
+     [
+      "Start with maximum capacity and graduation. A capacity well above your weight leaves margin, and 0.1 kg steps are common. Check the platform size in centimetres rather than judging from photos, since a narrow platform makes standing still harder. Bluetooth range and the app name matter more than the number of advertised metrics.",
+      "Look at how many users the scale stores and whether profiles are recognised automatically or chosen in the app. Check the power source: batteries are simpler, USB charging needs a cable and a free port. Read whether the listing states Google Fit or Apple Health sync, and in which app version, rather than assuming it.",
+      "Ignore long lists of body metrics as a quality signal. Most derive from the same weak current and an equation using your height, age and sex that you enter yourself. A scale listing twenty metrics is not more accurate than one listing five; the extra numbers are calculated, not measured separately."
+     ]
+    ],
+    [
+     "Common mistakes buyers make",
+     [
+      "Buying on price alone and ignoring the app is the usual error. A cheap scale tied to an app with poor English or Arabic support, or one that stopped updating, becomes a plain scale. Before ordering, search the app name in your phone's store and read recent reviews, especially from your region.",
+      "Check the seller's return terms and who pays shipping for a return, since scales are bulky and heavy. Confirm the listed weight includes packaging if you are near the capacity limit. Treat unusually precise claims, such as fat readings to a decimal place, as marketing. Verify voltage and plug type for any charging model before it ships."
+     ]
+    ]
+   ],
+   "faq2": [
+    [
+     "Does a smart scale work without a phone nearby?",
+     "Most models show your weight on the display and store the reading, then send it to the app the next time your phone is in range. Body composition figures may only appear in the app. Check the listing for onboard memory if you weigh away from your phone."
+    ],
+    [
+     "Can several people use one smart scale?",
+     "Yes, most support multiple profiles, often recognised by weight range or selected in the app. Very similar weights can confuse automatic matching, so assign profiles manually if readings land in the wrong record. Check the stated user limit before buying for a large household."
+    ],
+    [
+     "Why does my weight change between two readings in a row?",
+     "Small shifts are normal: shifting your feet, standing on a carpet, or leaning changes the load on the sensors. Weigh on a hard flat floor, stand still with weight centred, and let the scale settle. If readings differ by more than a few hundred grams, the platform or feet may be uneven."
+    ]
    ]
   },
   "ar": {
@@ -10256,6 +10370,44 @@
     [
      "متى أزن نفسي؟",
      "في الوقت نفسه كل يوم، والأفضل صباحاً بعد دورة المياه وقبل الأكل، على أرضية صلبة ومستوية."
+    ]
+   ],
+   "more": [
+    [
+     "لمن يناسب الميزان الذكي، ولمن لا يناسب",
+     [
+      "الميزان الذكي يناسب من يزن نفسه بانتظام ويريد حفظ السجل دون تدوين الأرقام. إن كنت تتابع تغيّراً بطيئاً على مدى أشهر، فالفائدة الأساسية في رسم التطبيق لا في قراءة واحدة. ويفيد أيضاً عندما يتشارك شخصان أو أكثر ميزاناً واحداً ويريد كل منهم سجله المستقل.",
+      "تجاوزه إن كنت تزن نفسك مرات قليلة في السنة، أو لا تحب تثبيت تطبيق وإنشاء حساب. الميزان الرقمي العادي يعطي الوزن نفسه بخطوات أقل. تجاوزه أيضاً إن كنت تتوقع أن تقودك نسب الدهون والعضلات إلى قرارات بمفردها؛ فهي تتغيّر مع الماء والطعام، فتعامل معها كخلفية لا كمرجع."
+     ]
+    ],
+    [
+     "المواصفات التي تستحق القراءة فعلاً",
+     [
+      "ابدأ بالحمولة القصوى ودقة التدريج. حمولة أعلى بكثير من وزنك تمنح هامشاً، وخطوات 0.1 كغ شائعة. انظر إلى مقاس السطح بالسنتيمتر بدل الحكم من الصور، فالسطح الضيق يصعّب الوقوف بثبات. مدى البلوتوث واسم التطبيق أهم من عدد المؤشرات المعلنة.",
+      "تحقق من عدد المستخدمين الذين يحفظهم الميزان، وهل يتعرّف على الملفات تلقائياً أم تُختار في التطبيق. انظر إلى مصدر الطاقة: البطاريات أبسط، والشحن عبر USB يحتاج كابلاً ومنفذاً فارغاً. اقرأ هل تذكر الصفحة التزامن مع Google Fit أو Apple Health وفي أي إصدار من التطبيق، بدل الافتراض.",
+      "تجاهل قوائم المؤشرات الطويلة كدليل جودة. معظمها مشتق من التيار الضعيف نفسه ومن معادلة تستخدم طولك وعمرك وجنسك تُدخلها بنفسك. ميزان يعرض عشرين مؤشراً ليس أدق من ميزان يعرض خمسة؛ الأرقام الإضافية محسوبة لا مقيسة كل على حدة."
+     ]
+    ],
+    [
+     "أخطاء شائعة عند الشراء",
+     [
+      "الشراء بالسعر وحده وتجاهل التطبيق هو الخطأ المعتاد. ميزان رخيص مرتبط بتطبيق ضعيف الدعم بالعربية أو الإنجليزية، أو توقف عن التحديث، يصبح ميزاناً عادياً. قبل الطلب ابحث عن اسم التطبيق في متجر هاتفك واقرأ التقييمات الحديثة، خصوصاً من منطقتك.",
+      "راجع شروط الإرجاع عند البائع ومن يدفع شحن الإرجاع، فالموازين كبيرة وثقيلة. تأكد هل الوزن المعلن يشمل التغليف إن كنت قريباً من حد الحمولة. اعتبر الادعاءات شديدة الدقة، مثل نسبة دهون بعشرية، تسويقاً. تحقق من الجهد ونوع القابس لأي موديل يُشحن قبل الإرسال."
+     ]
+    ]
+   ],
+   "faq2": [
+    [
+     "هل يعمل الميزان الذكي دون هاتف قريب؟",
+     "معظم الموديلات تعرض الوزن على الشاشة وتحفظ القراءة، ثم ترسلها إلى التطبيق عند عودة هاتفك إلى المدى. قد تظهر نسب تكوين الجسم في التطبيق فقط. راجع الصفحة بحثاً عن ذاكرة داخلية إن كنت تزن نفسك بعيداً عن هاتفك."
+    ],
+    [
+     "هل يستطيع عدة أشخاص استخدام ميزان ذكي واحد؟",
+     "نعم، معظمها يدعم ملفات متعددة، تُعرَف غالباً بنطاق الوزن أو تُختار في التطبيق. الأوزان المتقاربة جداً قد تربك المطابقة التلقائية، فخصّص الملفات يدوياً إن ذهبت القراءات إلى سجل خاطئ. تحقق من حد المستخدمين المعلن قبل الشراء لأسرة كبيرة."
+    ],
+    [
+     "لماذا يتغيّر وزني بين قراءتين متتاليتين؟",
+     "الفرق الصغير طبيعي: تحريك قدميك أو الوقوف على سجادة أو الميل يغيّر الحمل على المستشعرات. زن نفسك على أرضية صلبة ومستوية، وقف بثبات ووزنك في الوسط، واترك الميزان يستقر. إن اختلفت القراءات بأكثر من بضع مئات من الغرامات فقد يكون السطح أو الأرجل غير مستوٍ."
     ]
    ]
   },
@@ -10301,6 +10453,44 @@
      "Why does my reading jump around?",
      "Usually because of cold hands, movement or nail polish. Rest your hand, keep still and wait until the number settles."
     ]
+   ],
+   "more": [
+    [
+     "Who it is for (and who should skip it)",
+     [
+      "A fingertip oximeter suits people who want a quick, non-medical check of SpO2 and pulse at home, during workouts, or on trips to high altitude. It is also useful for caregivers who want to note readings over time and share them with a clinician. It is a tracking tool, not a diagnostic device.",
+      "Skip it if you expect a medical-grade monitor, continuous overnight recording, or a replacement for professional assessment. People with very cold hands, poor circulation, or tremor may get unstable numbers. If you need ongoing clinical monitoring, ask a doctor about suitable equipment instead of relying on a consumer clip."
+     ]
+    ],
+    [
+     "The specs that really matter and how to read them on a product page",
+     [
+      "Look first at the stated SpO2 range and accuracy claim, usually given as a percentage plus a tolerance band. A page that lists only a range without any accuracy figure is vague. Check the pulse range too, and whether the listing mentions the display type, since OLED is easier to read in dim light than a basic LCD.",
+      "Battery type matters more than it seems: AAA cells are easy to replace, while small built-in rechargeables mean charging and eventual battery wear. Note whether the device powers off automatically, and whether the screen rotates so you can read it from either hand. A perfusion index or signal-strength indicator helps you judge if a number is trustworthy.",
+      "Watch for listings that copy clinical wording without explaining it, or that show several models in one gallery. Confirm which model you are buying, what is in the box, and whether a lanyard or pouch is included. Specs copied between listings are common, so compare the same model across a few pages before deciding."
+     ]
+    ],
+    [
+     "Common mistakes buyers make and how to avoid them",
+     [
+      "A frequent mistake is judging by the photo alone: many listings reuse images of different devices. Read the model name and check that the photos, specs and box contents match. Also check the seller's recent feedback for this specific item, not the store overall, and look for buyers mentioning accuracy or build quality.",
+      "Another trap is ignoring returns and shipping terms. Small electronics often ship in thin packaging, so confirm the return window and who pays return postage before ordering. Avoid listings that promise clinical certification without showing a document, and remember that a cheap clip is a home tracker, not a certified medical instrument."
+     ]
+    ]
+   ],
+   "faq2": [
+    [
+     "Does nail polish really affect the reading?",
+     "Yes, dark or gel polish can block the light the sensor needs, so the number may drop or become unstable. Remove polish from the finger you use, or switch to a bare finger. Cold hands and movement cause similar problems, so warm up and stay still."
+    ],
+    [
+     "Can I use one on a child or baby?",
+     "Most fingertip models are sized for adult fingers, and a child's finger may not fit or may give unstable readings. For children, follow a doctor's advice and use equipment intended for that age. Do not treat a consumer clip as a pediatric medical device."
+    ],
+    [
+     "How do I know the reading is reliable?",
+     "Look for a steady pulse figure and a signal or perfusion indicator, and take a few readings while resting. If numbers swing widely or do not match how you feel, recheck with warm, still hands. Persistent unusual readings should be discussed with a doctor."
+    ]
    ]
   },
   "ar": {
@@ -10321,6 +10511,44 @@
     [
      "لماذا تتغيّر القراءة باستمرار؟",
      "غالباً بسبب برودة اليد أو الحركة أو طلاء الأظافر. أرِح يدك وابقَ ساكناً وانتظر حتى يستقر الرقم."
+    ]
+   ],
+   "more": [
+    [
+     "لمن يناسب الجهاز ولمن يُفضَّل تجنّبه",
+     [
+      "جهاز قياس الأكسجين بالإصبع يناسب من يريد فحصاً سريعاً غير طبي لنسبة الأكسجين والنبض في البيت أو أثناء التمرين أو في الرحلات المرتفعة. يفيد أيضاً من يرعى شخصاً في العائلة ويريد تدوين القراءات ومشاركتها مع الطبيب. هو أداة متابعة وليس جهاز تشخيص.",
+      "تجنّبه إن كنت تنتظر جهازاً بمواصفات طبية أو تسجيلاً متواصلاً أثناء النوم أو بديلاً عن التقييم المهني. من يعاني برودة شديدة في اليدين أو ضعف دوران أو رعشة قد يحصل على أرقام غير مستقرة. إن كنت تحتاج مراقبة سريرية مستمرة فاسأل طبيبك عن الأجهزة المناسبة بدل الاعتماد على مشبك منزلي."
+     ]
+    ],
+    [
+     "المواصفات التي تهم فعلاً وكيف تقرأها في صفحة المنتج",
+     [
+      "انظر أولاً إلى نطاق SpO2 المذكور وادعاء الدقة، ويُعطى عادة كنسبة مئوية مع هامش تفاوت. الصفحة التي تذكر النطاق فقط دون أي رقم دقة غامضة. تحقق أيضاً من نطاق النبض، ومن نوع الشاشة إن ذُكر، فشاشة OLED أسهل في القراءة بالإضاءة الخافتة من شاشة LCD بسيطة.",
+      "نوع البطارية أهم مما يبدو: بطاريات AAA سهلة الاستبدال، أما البطارية المدمجة الصغيرة فتعني الشحن وتآكلها مع الوقت. لاحظ هل ينطفئ الجهاز تلقائياً، وهل تدور الشاشة لتقرأها بأي يد. وجود مؤشر تروية أو قوة إشارة يساعدك على الحكم إن كان الرقم موثوقاً.",
+      "احذر الصفحات التي تنسخ عبارات طبية دون شرح، أو تعرض عدة موديلات في معرض صور واحد. تأكد من الموديل الذي تشتريه وما في العلبة، وهل يشمل حبل تعليق أو حافظة. نسخ المواصفات بين الصفحات شائع، فقارن الموديل نفسه في عدة صفحات قبل القرار."
+     ]
+    ],
+    [
+     "أخطاء شائعة يقع فيها المشترون وكيف تتجنبها",
+     [
+      "من الأخطاء الشائعة الحكم من الصورة وحدها: كثير من الصفحات تعيد استخدام صور أجهزة مختلفة. اقرأ اسم الموديل وتأكد من تطابق الصور والمواصفات ومحتويات العلبة. راجع أيضاً تقييمات البائع الحديثة لهذا المنتج تحديداً لا للمتجر ككل، وابحث عن تعليقات تذكر الدقة أو جودة التصنيع.",
+      "فخ آخر هو تجاهل شروط الإرجاع والشحن. الإلكترونيات الصغيرة تُشحن غالباً بتغليف رقيق، فتأكد من مدة الإرجاع ومن يدفع أجرة الإعادة قبل الطلب. تجنّب الصفحات التي تعد بشهادة طبية دون إظهار مستند، وتذكّر أن المشبك الرخيص أداة متابعة منزلية وليس جهازاً طبياً معتمداً."
+     ]
+    ]
+   ],
+   "faq2": [
+    [
+     "هل يؤثر طلاء الأظافر فعلاً على القراءة؟",
+     "نعم، الطلاء الداكن أو الجل قد يحجب الضوء الذي يحتاجه المستشعر، فينخفض الرقم أو يصبح غير مستقر. أزل الطلاء عن الإصبع المستخدم أو استخدم إصبعاً خالياً. برودة اليد والحركة تسببان مشكلة مشابهة، فدفّئ يدك وابقَ ساكناً."
+    ],
+    [
+     "هل يمكن استخدامه لطفل أو رضيع؟",
+     "معظم الموديلات المصممة للإصبع بمقاس أصابع البالغين، وقد لا يناسب إصبع الطفل أو يعطي قراءات غير مستقرة. للأطفال اتبع نصيحة الطبيب واستخدم جهازاً مخصصاً لهذه الفئة العمرية. لا تعتبر المشبك المنزلي جهازاً طبياً للأطفال."
+    ],
+    [
+     "كيف أعرف أن القراءة موثوقة؟",
+     "ابحث عن رقم نبض ثابت ومؤشر إشارة أو تروية، وخذ عدة قراءات وأنت مرتاح. إن تذبذبت الأرقام كثيراً أو خالفت شعورك، أعد الفحص بيد دافئة وساكنة. القراءات غير المعتادة والمستمرة تُناقش مع طبيب."
     ]
    ]
   },
@@ -10366,6 +10594,44 @@
      "Which thermometer is best for babies?",
      "Many parents use a touch-free forehead thermometer for quick checks. For babies, follow your paediatrician's advice on the method and when to call."
     ]
+   ],
+   "more": [
+    [
+     "Who it is for (and who should skip it)",
+     [
+      "A touch-free forehead thermometer suits households with young children, light sleepers or anyone who dislikes holding still for a couple of minutes. It is also handy for quick checks on visitors or when several people share one device and you want to avoid contact.",
+      "Skip it if you need a clinical-grade reading for a newborn or a person with a weakened immune system; ask a clinician which method they trust. Also skip cheap infrared if you mainly want one very consistent reading over time, since a simple digital stick thermometer is easier to compare day to day."
+     ]
+    ],
+    [
+     "The specs that really matter and how to read them",
+     [
+      "Look for the measuring mode first: body mode, not surface or object mode. A page that lists only a wide range like -50 to 400 degrees is describing an industrial gun. A body thermometer usually shows a narrow human range, often around 32 to 43 degrees, and states the distance, commonly a few centimetres from the forehead.",
+      "Check the display and memory: backlight, last-reading recall and a fever colour alarm are genuinely useful at night. Battery type matters too, since button cells are common and easy to forget. Response time is usually quoted in seconds for infrared and under a minute for digital sticks.",
+      "For digital stick thermometers, look at tip flexibility, waterproof claims and whether it beeps at the end. A flexible tip is easier with children. Ignore vague claims like hospital grade unless the listing explains what that means in practice."
+     ]
+    ],
+    [
+     "Common mistakes buyers make and how to avoid them",
+     [
+      "The most common mistake is ordering an industrial infrared gun by accident, because photos look similar. Read the title and the measuring range carefully before paying. Another is expecting lab accuracy from a budget device; home thermometers vary slightly, so judge by repeatability rather than one reading.",
+      "On shipping and returns, check the estimated delivery window and whether the seller accepts returns for hygiene products, since opened thermometers are often excluded. Confirm the battery is included and the manual language. Keep the packaging until you have tested it, and compare a new device against one you already trust before relying on it."
+     ]
+    ]
+   ],
+   "faq2": [
+    [
+     "Do I need to calibrate a new thermometer?",
+     "Most home thermometers are not user-calibratable. Instead, take a few readings on a healthy person and compare with a thermometer you trust. If readings differ a lot, contact the seller. Do not open the device or adjust it yourself, as that usually voids returns."
+    ],
+    [
+     "Can I use a forehead thermometer on a sweaty or cold forehead?",
+     "No, moisture, sweat, direct sun or a cold room can shift the reading. Wipe the forehead dry, wait a few minutes after coming indoors and follow the distance stated in the manual. Repeat once if the first reading looks odd."
+    ],
+    [
+     "Is a digital stick thermometer slower but more reliable?",
+     "It is slower, often under a minute, but it gives a steady reading that is easy to compare over days. Many households keep both: infrared for quick night checks and a stick thermometer to confirm. Neither replaces a doctor's advice for a sick child."
+    ]
    ]
   },
   "ar": {
@@ -10386,6 +10652,44 @@
     [
      "أي ميزان حرارة أفضل للرضّع؟",
      "كثير من الأولياء يستعملون ميزان الجبهة بلا لمس للفحص السريع. أما للرضّع فاتّبع نصيحة طبيب الأطفال في الطريقة ومتى تتصل به."
+    ]
+   ],
+   "more": [
+    [
+     "لمن يناسب هذا الجهاز ومن الأفضل أن يتجنبه",
+     [
+      "ميزان الجبهة بلا لمس يناسب البيوت التي فيها أطفال صغار أو نومهم خفيف، أو من لا يحب الثبات دقيقتين للقياس. وهو مفيد أيضاً للفحص السريع للزوار أو عندما يستعمل الجهاز أكثر من شخص وتريد تجنّب التلامس.",
+      "تجنّبه إن كنت تحتاج قراءة دقيقة لرضيع أو لشخص مناعته ضعيفة؛ اسأل الطبيب عن الطريقة التي يثق بها. وتجنّب الأجهزة الرخيصة إن كان همّك قراءة ثابتة تُقارن يوماً بيوم، فميزان الحرارة الرقمي العادي أسهل في المقارنة."
+     ]
+    ],
+    [
+     "المواصفات التي تهم فعلاً وكيف تقرأها في صفحة المنتج",
+     [
+      "ابحث أولاً عن وضع القياس: وضع الجسم لا وضع السطح أو الأشياء. الصفحة التي تعرض مدى واسعاً مثل -50 إلى 400 درجة تصف مسدساً صناعياً. ميزان الجسم يعرض عادة مدى بشرياً ضيقاً، غالباً حول 32 إلى 43 درجة، ويذكر المسافة، وهي عادة بضعة سنتيمترات من الجبهة.",
+      "انظر إلى الشاشة والذاكرة: إضاءة خلفية وتذكّر آخر قراءة وإنذار لوني للحمّى أمور مفيدة ليلاً. ونوع البطارية مهم أيضاً، فبطاريات الأزرار شائعة وسهلة النسيان. زمن الاستجابة يُذكر عادة بالثواني للأشعة وبأقل من دقيقة للموازين الرقمية.",
+      "في الموازين الرقمية، تحقّق من مرونة الرأس ومقاومة الماء وهل يصدر صوتاً عند انتهاء القياس. الرأس المرن أسهل مع الأطفال. وتجاهل عبارات مثل درجة المستشفى إن لم تشرح الصفحة معناها عملياً."
+     ]
+    ],
+    [
+     "أخطاء شائعة عند الشراء وكيف تتجنبها",
+     [
+      "أشيع خطأ هو طلب مسدس أشعة صناعي بالخطأ لأن الصور متشابهة. اقرأ العنوان ومدى القياس جيداً قبل الدفع. وخطأ آخر هو توقّع دقة مخبرية من جهاز اقتصادي؛ موازين المنزل تتفاوت قليلاً، فاحكم بالثبات لا بقراءة واحدة.",
+      "بخصوص الشحن والإرجاع، تحقّق من مدة التسليم المتوقعة وهل يقبل البائع الإرجاع للمنتجات الصحية، فالموازين المفتوحة غالباً مستثناة. تأكد من وجود البطارية ولغة الدليل. واحتفظ بالتغليف حتى تجرّب الجهاز وقارنه بجهاز تثق به قبل الاعتماد عليه."
+     ]
+    ]
+   ],
+   "faq2": [
+    [
+     "هل أحتاج إلى معايرة الميزان الجديد؟",
+     "معظم موازين المنزل لا تُعاير من المستخدم. بدلاً من ذلك خذ عدة قراءات لشخص سليم وقارنها بميزان تثق به. إن اختلفت كثيراً تواصل مع البائع. لا تفتح الجهاز ولا تعدّله بنفسك، فذلك غالباً يلغي الإرجاع."
+    ],
+    [
+     "هل أستعمل ميزان الجبهة على جبهة متعرقة أو باردة؟",
+     "لا، فالرطوبة والعرق والشمس المباشرة أو الغرفة الباردة قد تغيّر القراءة. جفّف الجبهة وانتظر دقائق بعد الدخول من الخارج والتزم بالمسافة المذكورة في الدليل. أعد القياس مرة إن بدت القراءة غريبة."
+    ],
+    [
+     "هل الميزان الرقمي أبطأ لكنه أوثق؟",
+     "هو أبطأ، غالباً أقل من دقيقة، لكنه يعطي قراءة ثابتة يسهل مقارنتها على مدى أيام. كثير من البيوت تحتفظ بالاثنين: الأشعة للفحص الليلي السريع والرقمي للتأكيد. ولا يغني أي منهما عن نصيحة الطبيب لطفل مريض."
     ]
    ]
   },
@@ -10431,6 +10735,44 @@
      "Can a posture corrector fix back pain?",
      "It can remind you to sit better, but it does not treat the cause of pain. Persistent pain needs a doctor or physiotherapist."
     ]
+   ],
+   "more": [
+    [
+     "Who it is for (and who should skip it)",
+     [
+      "It suits desk workers, students and drivers who catch themselves slouching and want a physical cue to sit taller for part of the day. It also helps people starting posture exercises who need a reminder between sessions. Think of it as training wheels for a habit you still have to build yourself.",
+      "Skip it if you have an acute injury, recent surgery, numbness or tingling in the arms, or pain that gets worse when you wear it. It is not a medical device and is not designed for children without adult supervision. If your goal is strength, a brace will not replace resistance work and mobility drills."
+     ]
+    ],
+    [
+     "The specs that really matter and how to read them on a product page",
+     [
+      "Look first at the sizing method: chest circumference in centimetres is more reliable than S/M/L labels, which vary between sellers. Check whether the chart lists a range or a single number, and whether it separates men and women. A brace that fits at the chest but digs under the arms is the wrong shape, not just the wrong size.",
+      "Strap width and padding decide comfort more than the number of straps. Wide, padded shoulder straps spread pressure; thin ones cut in after twenty minutes. For under-clothing wear, look for mesh or perforated fabric and flat seams. Adjustable hook-and-loop closures let you loosen the pull as your muscles tire, which matters in the first weeks.",
+      "For vibrating trainers, check the sensing method (tilt sensor versus a small clip-on unit), the rechargeable battery type and roughly how long a charge lasts, usually a few days of part-time use. Confirm whether the alert is a vibration, a beep or both, and whether intensity is adjustable. A device with one fixed buzz is harder to live with than one you can tune."
+     ]
+    ],
+    [
+     "Common mistakes buyers make and how to avoid them",
+     [
+      "Buying two sizes too small to get a stronger pull is the most common error; it causes chafing and you stop wearing it within a week. Order your measured size and use the adjustment straps for tension. Also check the seller's return window and whether return shipping is on you, since underwear-adjacent items are sometimes excluded from returns.",
+      "Treat claims like 'corrects posture in seven days' or 'medical-grade' as marketing unless the listing shows a specific standard or certification number you can verify. Photos of a model standing straight prove nothing. Read recent reviews that mention body type and wear duration, and check that the closure type and strap count in the photos match the description before ordering."
+     ]
+    ]
+   ],
+   "faq2": [
+    [
+     "Can I wear a posture corrector under a shirt at work?",
+     "Yes, if you choose a slim model with padded, breathable straps and flat seams. Wear it over a thin undershirt to reduce rubbing, and loosen it before long meetings. Many people use it for one or two focused hours rather than the whole shift."
+    ],
+    [
+     "Is a vibrating posture trainer better than a strap brace?",
+     "They do different jobs. A vibrating trainer alerts you when you slouch and leaves your shoulders free, which suits office work. A strap brace gives passive pull and limits movement. Some buyers use the trainer for habit-building and the brace for short, focused sessions."
+    ],
+    [
+     "What should I check before ordering from AliExpress?",
+     "Confirm the size chart uses your own measurements, read the return policy, and look at buyer photos rather than studio shots. Check the closure type and strap width in the description, and prefer listings with recent reviews that mention fit and comfort over several weeks of use."
+    ]
    ]
   },
   "ar": {
@@ -10451,6 +10793,44 @@
     [
      "هل يعالج مصحّح الوضعية ألم الظهر؟",
      "يذكّرك بالجلوس الصحيح، لكنه لا يعالج سبب الألم. الألم المستمر يحتاج طبيباً أو مختصاً في العلاج الطبيعي."
+    ]
+   ],
+   "more": [
+    [
+     "لمن يناسب هذا المنتج (ومن الأفضل أن يتجنبه)",
+     [
+      "يناسب الموظفين والطلاب والسائقين الذين يلاحظون انحناء ظهورهم ويريدون تنبيهاً ملموساً للجلوس باعتدال جزءاً من اليوم. ويفيد أيضاً من يبدأ تمارين تصحيح الوضعية ويحتاج مذكّراً بين الجلسات. اعتبره عجلات تدريب لعادة عليك بناؤها بنفسك.",
+      "تجنّبه عند وجود إصابة حديثة أو جراحة قريبة أو تنميل في الذراعين أو ألم يزداد عند لبسه. ليس جهازاً طبياً ولا يُقصد به الأطفال دون إشراف بالغ. وإن كان هدفك القوة، فلن يعوّض الحزام تمارين المقاومة وتحسين المرونة."
+     ]
+    ],
+    [
+     "المواصفات التي تهم فعلاً وكيف تقرأها في صفحة المنتج",
+     [
+      "ابدأ بطريقة القياس: محيط الصدر بالسنتيمتر أدق من تسميات S/M/L التي تختلف بين البائعين. تحقق هل يعطي الجدول نطاقاً أم رقماً واحداً، وهل يفصل بين مقاسات الرجال والنساء. الحزام الذي يناسب الصدر لكنه يضغط تحت الإبطين شكله خاطئ وليس مقاسه فقط.",
+      "عرض الأشرطة والتبطين يحددان الراحة أكثر من عدد الأشرطة. الأشرطة العريضة المبطنة توزع الضغط، والرفيعة تسبب احتكاكاً بعد عشرين دقيقة. للبس تحت الملابس ابحث عن قماش شبكي أو مثقّب ودرزات مسطحة. الإغلاق اللاصق القابل للتعديل يتيح إرخاء الشد عند تعب العضلات، وهذا مهم في الأسابيع الأولى.",
+      "في المدرّبات الاهتزازية تحقق من طريقة الاستشعار (حساس ميل أم وحدة صغيرة تُثبّت على الملابس)، ونوع البطارية القابلة للشحن ومدة عملها التقريبية، وغالباً تكفي أياماً قليلة من الاستخدام المتقطع. تأكد هل التنبيه اهتزاز أم صوت أم كلاهما، وهل شدته قابلة للتعديل. الجهاز ذو الاهتزاز الثابت أصعب في الاستخدام اليومي من جهاز قابل للضبط."
+     ]
+    ],
+    [
+     "أخطاء شائعة يقع فيها المشترون وكيف تتجنبها",
+     [
+      "شراء مقاس أصغر بدرجتين للحصول على شد أقوى هو الخطأ الأكثر شيوعاً؛ يسبب احتكاكاً وتتوقف عن لبسه خلال أسبوع. اطلب مقاسك المقيس واستخدم أشرطة التعديل للشد. تحقق أيضاً من مدة الإرجاع عند البائع وهل تتحمل أنت كلفة إعادة الشحن، إذ تُستثنى أحياناً منتجات قريبة من الملابس الداخلية.",
+      "اعتبر عبارات مثل «يصحح الوضعية في سبعة أيام» أو «بدرجة طبية» تسويقاً ما لم يعرض الإعلان معياراً أو رقم شهادة يمكن التحقق منه. صور العارض الواقف مستقيماً لا تثبت شيئاً. اقرأ مراجعات حديثة تذكر نوع الجسم ومدة اللبس، وتأكد أن نوع الإغلاق وعدد الأشرطة في الصور يطابقان الوصف قبل الطلب."
+     ]
+    ]
+   ],
+   "faq2": [
+    [
+     "هل يمكن لبس مصحح الوضعية تحت القميص في العمل؟",
+     "نعم، إن اخترت موديلاً نحيفاً بأشرطة مبطنة تسمح بالتهوية ودرزات مسطحة. البسه فوق قميص داخلي رفيع لتقليل الاحتكاك، وأرخِ الشد قبل الاجتماعات الطويلة. كثيرون يستخدمونه ساعة أو ساعتين مركزتين بدل الوردية كاملة."
+    ],
+    [
+     "هل المدرّب الاهتزازي أفضل من حزام الشد؟",
+     "لكل منهما وظيفة مختلفة. المدرّب الاهتزازي ينبهك عند الانحناء ويترك كتفيك حرين، وهذا يناسب العمل المكتبي. حزام الشد يعطي سحباً سلبياً ويحدّ الحركة. بعض المشترين يستخدمون المدرّب لبناء العادة والحزام لجلسات قصيرة مركزة."
+    ],
+    [
+     "ماذا أتحقق منه قبل الطلب من AliExpress؟",
+     "تأكد أن جدول المقاسات يعتمد قياساتك، واقرأ سياسة الإرجاع، وانظر صور المشترين لا صور الاستوديو. تحقق من نوع الإغلاق وعرض الأشرطة في الوصف، وفضّل الإعلانات ذات المراجعات الحديثة التي تذكر الملاءمة والراحة بعد أسابيع من الاستخدام."
     ]
    ]
   },
@@ -10496,6 +10876,44 @@
      "Is a water flosser good with braces?",
      "Yes, it is one of the easiest ways to clean around brackets and wires. Start with low pressure."
     ]
+   ],
+   "more": [
+    [
+     "Who it is for (and who should skip it)",
+     [
+      "A water flosser suits people who find string floss awkward: braces, bridges, crowns, tightly spaced teeth, or hands that struggle with fine thread. It also helps anyone who simply won't floss consistently but will use a jet for a minute after brushing. If you already floss daily without trouble, the gain is smaller.",
+      "Skip it if you expect it to remove heavy plaque alone, if your bathroom has no nearby socket and you dislike charging gadgets, or if a dentist has told you to avoid strong water pressure on specific areas. Children need supervision and a low-pressure mode. It is a cleaning aid, not a medical device, and it does not treat gum disease."
+     ]
+    ],
+    [
+     "The specs that really matter and how to read them on a product page",
+     [
+      "Pressure range matters more than the number of modes. Look for a stated minimum, often around 30-60 PSI on gentle settings, and a maximum near 100 PSI. A product listing that only says \"10 modes\" without pressure figures tells you little. Pulsation rate in pulses per minute is secondary; steady, adjustable pressure is what you actually feel.",
+      "Tank capacity and battery type decide daily comfort. Around 200 ml is a common cordless size; smaller tanks mean refilling mid-session, which annoys many buyers. Check whether the battery is stated in mAh and whether charging is USB-C or a proprietary plug. Waterproof rating (IPX7 is often quoted for rinseable units) should be listed explicitly, not implied by a photo.",
+      "Tip compatibility is easy to overlook. Confirm the model name and whether standard or model-specific tips are sold separately, and whether the box includes more than one tip. For travel models, check folded size and whether the tank is removable for drying. If a listing gives no pressure, capacity or IP rating, treat the claims as unverified."
+     ]
+    ],
+    [
+     "Common mistakes buyers make and how to avoid them",
+     [
+      "Buying on a photo alone is the usual error. Listings sometimes reuse images from other models, so compare the shape, button layout and tank in the photos with the written specs. Read recent buyer reviews for mentions of weak pressure, leaks or a short battery life, and check the plug type for your country. Confirm the seller's return window before ordering.",
+      "A second mistake is assuming tips and chargers are universal. Tips differ between brands and even between models of the same brand, so order spares with the device or note the exact model number. Avoid listings that promise medical results or unverifiable certifications. Keep the packaging until you have tested the unit, since returns are simpler with original boxes."
+     ]
+    ]
+   ],
+   "faq2": [
+    [
+     "How often should I use a water flosser?",
+     "Many people use it once a day, often in the evening after brushing. Starting once a day on the lowest setting lets your gums adjust. Follow your dentist's advice if you have specific gum concerns, and stop if you feel discomfort."
+    ],
+    [
+     "Can I use tap water in a water flosser?",
+     "Tap water is what most cordless models are designed for. If your water is very hard, some users prefer filtered or boiled-and-cooled water to reduce mineral buildup. Clean and dry the tank regularly, and follow the manufacturer's cleaning instructions."
+    ],
+    [
+     "Will a water flosser work with a fixed retainer or implants?",
+     "It can help rinse around fixed retainers and implant crowns, but it does not replace the cleaning your dentist recommends for those areas. Use a low setting near implants and ask your dentist whether the pressure is suitable for your situation."
+    ]
    ]
   },
   "ar": {
@@ -10516,6 +10934,44 @@
     [
      "هل يناسب أصحاب التقويم؟",
      "نعم، هو من أسهل الطرق لتنظيف ما حول الأسلاك والحاصرات. ابدأ بضغط منخفض."
+    ]
+   ],
+   "more": [
+    [
+     "لمن يناسب هذا الجهاز (ومن الأفضل أن يتجنبه)",
+     [
+      "المنظّف المائي يناسب من يجد خيط الأسنان صعباً: أصحاب التقويم والجسور والتيجان والأسنان المتقاربة، أو من لا تجيد أيديهم التعامل مع الخيط الرفيع. ويفيد أيضاً من لا يلتزم بالخيط لكنه يستخدم النفث دقيقة بعد الفرشاة. أما من ينظّف بالخيط يومياً بسهولة فالفائدة لديه أقل.",
+      "تجنّبه إن كنت تنتظر منه إزالة الجير الكثيف وحده، أو إن كان حمّامك بلا مقبس قريب ولا تحب شحن الأجهزة، أو نصحك طبيبك بتجنّب ضغط الماء القوي في مناطق معينة. الأطفال يحتاجون إشرافاً ووضعاً منخفض الضغط. هو وسيلة تنظيف مساعدة وليس جهازاً طبياً ولا يعالج أمراض اللثة."
+     ]
+    ],
+    [
+     "المواصفات التي تهم فعلاً وكيف تقرأها في صفحة المنتج",
+     [
+      "مدى الضغط أهم من عدد الأوضاع. ابحث عن حد أدنى مذكور، غالباً نحو 30-60 PSI في الأوضاع اللطيفة، وحد أقصى قريب من 100 PSI. عبارة «10 أوضاع» دون أرقام ضغط لا تخبرك كثيراً. معدل النبضات في الدقيقة أمر ثانوي؛ المهم هو ضغط ثابت قابل للتعديل لأنه ما تشعر به فعلاً.",
+      "سعة الخزان ونوع البطارية يحددان راحة الاستخدام اليومي. نحو 200 مل حجم شائع في الأجهزة اللاسلكية؛ الخزانات الأصغر تعني إعادة تعبئة في منتصف الجلسة وهو ما يزعج كثيرين. تحقّق من سعة البطارية بالملي أمبير ومن كون الشحن عبر USB-C أو قابس خاص. يجب أن تُذكر مقاومة الماء صراحة (غالباً IPX7 للأجهزة القابلة للغسل) لا أن تُستنتج من صورة.",
+      "توافق الرؤوس نقطة يسهل إغفالها. تأكد من اسم الطراز وهل تُباع الرؤوس القياسية أو الخاصة بالطراز منفصلة، وهل تحتوي العلبة على أكثر من رأس. في أجهزة السفر تحقّق من الحجم المطوي وهل الخزان قابل للفك للتجفيف. إن لم تذكر الصفحة الضغط أو السعة أو تصنيف مقاومة الماء فاعتبر الادعاءات غير مؤكدة."
+     ]
+    ],
+    [
+     "أخطاء شائعة يقع فيها المشترون وكيف تتجنبها",
+     [
+      "الشراء اعتماداً على الصورة وحدها هو الخطأ المعتاد. بعض الصفحات تعيد استخدام صور من طرازات أخرى، لذا قارن الشكل وترتيب الأزرار والخزان في الصور بالمواصفات المكتوبة. اقرأ تقييمات المشترين الحديثة بحثاً عن ذكر ضغط ضعيف أو تسريب أو عمر بطارية قصير، وتحقّق من نوع القابس في بلدك. أكّد مدة الإرجاع لدى البائع قبل الطلب.",
+      "الخطأ الثاني هو افتراض أن الرؤوس والشواحن موحّدة. تختلف الرؤوس بين العلامات وحتى بين طرازات العلامة نفسها، لذا اطلب قطع الغيار مع الجهاز أو دوّن رقم الطراز بدقة. تجنّب الصفحات التي تعد بنتائج طبية أو شهادات لا يمكن التحقق منها. واحتفظ بالتغليف حتى تجرّب الجهاز لأن الإرجاع أسهل بالعلبة الأصلية."
+     ]
+    ]
+   ],
+   "faq2": [
+    [
+     "كم مرة أستخدم المنظّف المائي؟",
+     "كثيرون يستخدمونه مرة يومياً، غالباً مساءً بعد الفرشاة. البدء مرة واحدة على أقل وضع يسمح للثة بالتكيّف. اتبع نصيحة طبيب أسنانك إن كانت لديك مشكلة لثوية محددة، وتوقّف إن شعرت بعدم راحة."
+    ],
+    [
+     "هل أستخدم ماء الصنبور في المنظّف المائي؟",
+     "ماء الصنبور هو ما صُممت له معظم الأجهزة اللاسلكية. إن كان ماؤك شديد العسر يفضّل بعض المستخدمين ماءً مفلتراً أو مغلياً ثم مبرداً لتقليل الترسبات المعدنية. نظّف الخزان وجففه بانتظام واتبع تعليمات التنظيف من الشركة."
+    ],
+    [
+     "هل يناسب المنظّف المائي المثبّت الدائم أو زرعات الأسنان؟",
+     "قد يساعد في شطف ما حول المثبّت الدائم والتيجان، لكنه لا يغني عن التنظيف الذي يوصي به طبيبك لتلك المناطق. استخدم وضعاً منخفضاً قرب الزرعات واسأل طبيبك إن كان الضغط مناسباً لحالتك."
     ]
    ]
   },
@@ -10561,6 +11017,44 @@
      "Can I use it with contact lenses?",
      "Remove contact lenses before using an eye massager, and remove make-up around the eyes."
     ]
+   ],
+   "more": [
+    [
+     "Who it is for (and who should skip it)",
+     [
+      "It suits people who spend long hours reading or staring at screens and want a short, hands-free wind-down at the end of the day. It also helps travellers who find it hard to rest on a plane or train, since the warmth and pressure give a simple routine to switch off.",
+      "Skip it if you expect it to fix vision, dry eyes or headaches; it is a comfort device, not a medical one. People with very sensitive skin, a recent eye procedure or a condition like glaucoma should ask an eye doctor before buying, and anyone who dislikes pressure on the face will probably not enjoy it."
+     ]
+    ],
+    [
+     "The specs that really matter and how to read them on a product page",
+     [
+      "Look first at the pressure type: airbags that inflate and deflate feel different from simple vibration, and some models combine both. Heat is usually listed as a temperature range or as low, medium and high; a range tells you more than a single number. Check the session timer, since most run 10 to 15 minutes.",
+      "Battery figures are often given in mAh, which says little on its own. A larger number usually means more sessions per charge, but heat and pressure drain it faster. USB-C charging is worth having because it means one cable for your phone and the device.",
+      "Weight and foldability matter more than they seem: a heavy unit slides off your face when you lie back, and a rigid one is awkward in a bag. Look for a washable or wipeable lining, an adjustable headband and a clear note on whether the music plays through built-in speakers or needs Bluetooth."
+     ]
+    ],
+    [
+     "Common mistakes buyers make and how to avoid them",
+     [
+      "The most common mistake is judging by photos alone. Listings often show a sleek shell but say nothing about noise level, and the air pump can be louder than expected. Read the spec table and buyer photos, and check whether the size fits an adult head, since some models are tight.",
+      "Another mistake is ignoring shipping and returns. Battery-powered devices can face carrier restrictions, and returning a used massager is often refused for hygiene reasons, so confirm the return window and condition rules before ordering. Treat very cheap listings with vague specs and no timer as a warning sign, and check that the charger and plug type match your country."
+     ]
+    ]
+   ],
+   "faq2": [
+    [
+     "Does an eye massager help with dry eyes or eye strain?",
+     "It does not treat dry eyes or eye strain. The warmth and pressure can feel relaxing after screen time, but if your eyes stay dry, painful or blurry, see an eye doctor rather than relying on a gadget."
+    ],
+    [
+     "Can I use an eye massager if I have a headache or migraine?",
+     "Pressure and heat on the face can make some headaches worse, so start on the lowest setting for a short time, or skip it during an attack. If headaches are frequent, ask a doctor before using it regularly."
+    ],
+    [
+     "Is it safe to fall asleep with an eye massager on?",
+     "Choose a model with an automatic shut-off timer and do not rely on falling asleep with it running. Heat that stays on for a long time is uncomfortable, and the device can slip or press unevenly while you move in sleep."
+    ]
    ]
   },
   "ar": {
@@ -10581,6 +11075,44 @@
     [
      "هل أستعمله مع العدسات اللاصقة؟",
      "انزع العدسات اللاصقة قبل الاستعمال، وأزل مستحضرات التجميل حول العينين."
+    ]
+   ],
+   "more": [
+    [
+     "لمن يناسب هذا الجهاز ولمن يُفضّل تجنّبه",
+     [
+      "يناسب من يقضي ساعات طويلة في القراءة أو أمام الشاشات ويريد استراحة قصيرة دون استخدام اليدين في نهاية اليوم. ويفيد أيضاً المسافرين الذين يصعب عليهم الاسترخاء في الطائرة أو القطار، إذ يمنحهم الدفء والضغط روتيناً بسيطاً للاسترخاء.",
+      "تجنّبه إن كنت تنتظر منه تصحيح النظر أو علاج جفاف العين أو الصداع؛ فهو جهاز راحة وليس جهازاً طبياً. ومن لديه بشرة حساسة جداً أو خضع مؤخراً لعملية في العين أو يعاني حالة مثل الغلوكوما فليستشر طبيب العيون قبل الشراء، ومن لا يحب الضغط على الوجه غالباً لن يستمتع به."
+     ]
+    ],
+    [
+     "المواصفات التي تهم فعلاً وكيف تقرأها في صفحة المنتج",
+     [
+      "انظر أولاً إلى نوع الضغط: الوسائد الهوائية التي تنتفخ وتفرغ تختلف عن الاهتزاز البسيط، وبعض الأجهزة تجمع بينهما. وتُذكر الحرارة عادة كنطاق درجات أو كمستويات منخفض ومتوسط وعالٍ، والنطاق يخبرك أكثر من رقم واحد. تحقّق من مؤقت الجلسة، فمعظم الأجهزة تعمل من 10 إلى 15 دقيقة.",
+      "تُعطى سعة البطارية غالباً بوحدة mAh، وهي وحدها لا تقول الكثير. الرقم الأكبر يعني عادة جلسات أكثر لكل شحنة، لكن الحرارة والضغط يستهلكانها أسرع. والشحن عبر USB-C ميزة مفيدة لأنه يعني كابلاً واحداً لهاتفك وللجهاز.",
+      "الوزن وقابلية الطي أهم مما يبدوان: الجهاز الثقيل ينزلق عن وجهك عند الاستلقاء، والصلب غير العملي في الحقيبة. ابحث عن بطانة قابلة للغسل أو المسح، وشريط رأس قابل للتعديل، وتوضيح إن كانت الموسيقى تصدر من سماعات مدمجة أم تحتاج البلوتوث."
+     ]
+    ],
+    [
+     "أخطاء شائعة يرتكبها المشترون وكيف تتجنّبها",
+     [
+      "الخطأ الأكثر شيوعاً هو الحكم من الصور وحدها. كثير من الصفحات تُظهر هيكلاً أنيقاً لكنها لا تذكر مستوى الضجيج، وقد تكون مضخة الهواء أعلى صوتاً مما تتوقع. اقرأ جدول المواصفات وصور المشترين، وتأكد أن المقاس يناسب رأس شخص بالغ، فبعض الموديلات ضيقة.",
+      "خطأ آخر هو تجاهل الشحن والإرجاع. الأجهزة التي تعمل بالبطارية قد تخضع لقيود شركات النقل، وإرجاع مدلّك مستعمل قد يُرفض لأسباب صحية، لذا تأكد من مدة الإرجاع وشروطه قبل الطلب. تعامل مع الصفحات الرخيصة جداً ذات المواصفات الغامضة وغياب المؤقت كإشارة تحذير، وتحقّق من توافق الشاحن والقابس مع بلدك."
+     ]
+    ]
+   ],
+   "faq2": [
+    [
+     "هل يساعد مدلّك العين في جفاف العين أو إجهادها؟",
+     "لا يعالج جفاف العين ولا إجهادها. قد يكون الدفء والضغط مريحين بعد وقت أمام الشاشة، لكن إن استمر الجفاف أو الألم أو ضبابية الرؤية فراجع طبيب العيون بدل الاعتماد على جهاز."
+    ],
+    [
+     "هل أستعمله إن كنت أعاني صداعاً أو صداعاً نصفيّاً؟",
+     "الضغط والحرارة على الوجه قد يزيدان بعض أنواع الصداع سوءاً، لذا ابدأ بأدنى مستوى ولمدة قصيرة، أو تجنّبه أثناء النوبة. وإن كان الصداع متكرراً فاستشر طبيباً قبل الاستعمال المنتظم."
+    ],
+    [
+     "هل من الآمن النوم والمدلّك يعمل؟",
+     "اختر موديلاً بمؤقت إطفاء تلقائي ولا تعتمد على النوم أثناء تشغيله. الحرارة التي تبقى طويلاً مزعجة، وقد ينزلق الجهاز أو يضغط بشكل غير متساوٍ أثناء حركتك في النوم."
     ]
    ]
   },
@@ -10626,6 +11158,44 @@
      "PC or ABS: which is better?",
      "Polycarbonate is usually lighter and more resistant to impacts. ABS is cheaper but more likely to crack under pressure."
     ]
+   ],
+   "more": [
+    [
+     "Who it is for (and who should skip it)",
+     [
+      "A hard-shell case suits travellers who pack fairly standard items, change planes, and want a shell that shrugs off rain and rough baggage handling. It is also handy if you keep the same case for years and want a wipe-clean surface rather than fabric that stains.",
+      "Skip it if you routinely bring back odd-shaped or bulky items, need to squeeze in one extra layer on the return trip, or want an outside pocket for a laptop or documents. Soft-sided cases flex and expand; hard shells do not, so packers who rely on that give should look elsewhere."
+     ]
+    ],
+    [
+     "The specs that really matter and how to read them",
+     [
+      "Ignore the litre figure on its own and compare internal dimensions, which are usually listed separately from external ones. A case sold as 24 inch may measure very differently between brands once wheels and the top handle are counted, so read the full external size and check it against your airline's limit yourself.",
+      "Weight matters more than most buyers expect, especially for checked bags with strict limits. Look for the empty weight in the listing; two cases of the same size can differ noticeably. Also check the shell material code (PC, ABS, or a PC/ABS blend), the wheel type, and whether the lock is built in or a separate padlock.",
+      "Read the handle and zipper details: a telescopic handle with a slight wobble is normal, but check that it has more than one stop position if you are tall. For zips, look for a listing that mentions a double or reinforced zip, since a single thin zip is the usual failure point on budget shells."
+     ]
+    ],
+    [
+     "Common mistakes buyers make and how to avoid them",
+     [
+      "The most common error is ordering too late. Shipping from AliExpress often takes weeks, and a case that arrives after your departure is useless. Order well ahead, and if the trip is close, buy locally instead. Also confirm the seller ships the size you selected, since listings sometimes mix variants in one page.",
+      "Another mistake is trusting a photo over the spec sheet: colours look different on screen, and a shell shown as matte may arrive glossy. Check the return policy before buying, keep the packaging until you have inspected the wheels and handle, and test the lock and zips at home rather than at the airport."
+     ]
+    ]
+   ],
+   "faq2": [
+    [
+     "Is a hard-shell suitcase heavier than a soft one?",
+     "Usually yes, though the gap has narrowed with polycarbonate and polypropylene shells. Compare the listed empty weight rather than assuming, because a well-made hard case can weigh less than a fabric case with a heavy frame. Weight matters most on flights with tight checked-bag limits."
+    ],
+    [
+     "Can I fit a 24 inch case in most car boots and overhead racks?",
+     "A 24 inch case is generally treated as checked baggage and fits most car boots, but it will not fit standard overhead bins. For trains and small cars, measure the space you have. If you plan to keep the case with you on board, a 20 inch cabin size is the safer choice."
+    ],
+    [
+     "What should I do if the case arrives damaged?",
+     "Inspect it before you discard the packaging and photograph any cracks, dents, or wheel damage straight away. Contact the seller through the platform's order page with the photos and ask for a replacement or refund. Keep the box until the issue is resolved, since returns usually require original packaging."
+    ]
    ]
   },
   "ar": {
@@ -10646,6 +11216,44 @@
     [
      "أيهما أفضل: PC أم ABS؟",
      "البولي كربونات عادة أخف وأكثر مقاومة للصدمات. ABS أرخص لكنه أكثر عرضة للتشقق تحت الضغط."
+    ]
+   ],
+   "more": [
+    [
+     "لمن تناسب الحقيبة الصلبة (ومن الأفضل أن يتجنبها)",
+     [
+      "تناسب الحقيبة الصلبة المسافر الذي يحزم أغراضاً عادية الحجم، ويغيّر الطائرات، ويريد هيكلاً يقاوم المطر والمناولة الخشنة. وهي مفيدة أيضاً لمن يحتفظ بالحقيبة سنوات ويفضّل سطحاً سهلاً المسح بدل القماش الذي يتلطخ.",
+      "تجنّبها إذا كنت تجلب عادة أغراضاً غريبة الشكل أو ضخمة، أو تحتاج إلى إضافة طبقة أخيرة عند العودة، أو تريد جيباً خارجياً لحاسوب أو أوراق. الحقائب القماشية تتمدد وتتسع، أما الصلبة فلا، فمن يعتمد على هذه المرونة يبحث عن نوع آخر."
+     ]
+    ],
+    [
+     "المواصفات التي تهم فعلاً وكيف تقرأها في صفحة المنتج",
+     [
+      "لا تكتفِ برقم السعة باللتر، بل قارن الأبعاد الداخلية التي تُذكر عادة منفصلة عن الخارجية. الحقيبة الموصوفة بمقاس 24 إنش قد تختلف أبعادها كثيراً بين علامة وأخرى بعد حساب العجلات والمقبض العلوي، فاقرأ المقاس الخارجي الكامل وقارنه بحدود شركة طيرانك بنفسك.",
+      "الوزن أهم مما يتوقع كثير من المشترين، خصوصاً في حقائب الشحن ذات الحدود الصارمة. ابحث عن وزن الحقيبة فارغة في الوصف؛ فحقيبتان بالمقاس نفسه قد تختلفان بشكل ملحوظ. تحقّق أيضاً من رمز مادة الهيكل (PC أو ABS أو خليط)، ونوع العجلات، وهل القفل مدمج أم يحتاج قفلاً منفصلاً.",
+      "اقرأ تفاصيل المقبض والسحّاب: الاهتزاز الخفيف في المقبض القابل للسحب أمر طبيعي، لكن تأكد من وجود أكثر من وضعية توقف إن كنت طويل القامة. أما السحّاب فابحث عن وصف يذكر سحّاباً مزدوجاً أو مقوّى، لأن السحّاب الرفيع المفرد هو نقطة العطل المعتادة في الهياكل الاقتصادية."
+     ]
+    ],
+    [
+     "أخطاء شائعة يقع فيها المشترون وكيف تتجنبها",
+     [
+      "الخطأ الأكثر شيوعاً هو الطلب في وقت متأخر. الشحن من AliExpress يستغرق غالباً أسابيع، وحقيبة تصل بعد موعد سفرك لا تنفع. اطلب قبل السفر بوقت كافٍ، وإن كان الموعد قريباً فاشترِ محلياً. تأكد أيضاً أن البائع يرسل المقاس الذي اخترته، فبعض الصفحات تخلط بين الخيارات.",
+      "خطأ آخر هو الثقة بالصورة بدل جدول المواصفات: الألوان تختلف على الشاشة، وقد يصل الهيكل لامعاً بينما يظهر في الصورة مطفأ. اقرأ سياسة الإرجاع قبل الشراء، واحتفظ بالتغليف حتى تفحص العجلات والمقبض، واختبر القفل والسحّاب في المنزل لا في المطار."
+     ]
+    ]
+   ],
+   "faq2": [
+    [
+     "هل الحقيبة الصلبة أثقل من القماشية؟",
+     "غالباً نعم، لكن الفارق تقلّص مع هياكل البولي كربونات والبولي بروبيلين. قارن الوزن الفارغ المذكور في الوصف بدل الافتراض، فحقيبة صلبة جيدة الصنع قد تزن أقل من قماشية بإطار ثقيل. الوزن يهم أكثر في الرحلات ذات حدود شحن ضيقة."
+    ],
+    [
+     "هل تدخل حقيبة 24 إنش في صندوق معظم السيارات والخزائن العلوية؟",
+     "حقيبة 24 إنش تُعد عادة من حقائب الشحن وتدخل في صندوق معظم السيارات، لكنها لن تدخل الخزائن العلوية القياسية. في القطارات والسيارات الصغيرة قِس المساحة المتاحة لديك. إن أردت إبقاء الحقيبة معك على متن الطائرة فمقاس 20 إنش للمقصورة هو الخيار الأسلم."
+    ],
+    [
+     "ماذا أفعل إذا وصلت الحقيبة متضررة؟",
+     "افحصها قبل التخلص من التغليف وصوّر أي شقوق أو انبعاجات أو تلف في العجلات فوراً. تواصل مع البائع عبر صفحة الطلب في المنصة مع الصور واطلب استبدالاً أو استرداداً. احتفظ بالصندوق حتى تُحل المشكلة، لأن الإرجاع يتطلب عادة التغليف الأصلي."
     ]
    ]
   },
@@ -10691,6 +11299,44 @@
      "Can a backpack count as my free personal item?",
      "Often yes, if it fits the airline's personal item size, usually around 40 x 30 x 15 to 20 cm. Check your airline's limits."
     ]
+   ],
+   "more": [
+    [
+     "Who it is for (and who should skip it)",
+     [
+      "This bag suits commuters and short-trip travellers who carry a laptop, a charger and a change of clothes in one place and want it to slide under a seat. It also works for students moving between classes and for day trips where a suitcase is overkill.",
+      "Skip it if you pack heavy for a week or more, carry camera gear with hard cases, or need a bag that stands up on its own when empty. A soft travel backpack collapses and offers little structure, so look at a small cabin case instead if that matters to you."
+     ]
+    ],
+    [
+     "The specs that really matter and how to read them",
+     [
+      "Start with the external dimensions in centimetres, not litres. Litres tell you volume but not shape, and a 30 L bag can be taller or wider than another. Compare the listed height, width and depth against your airline's personal item limit before anything else.",
+      "Then read the laptop sleeve measurement and the padding around it. A sleeve listed as fitting 15.6 inches often means the diagonal, so check the stated width and height. Look for a false bottom, meaning the sleeve sits above the bag floor, which protects the laptop corner if you set the bag down hard.",
+      "Fabric and hardware decide how long it lasts. Look for a stated denier number on the main fabric, YKK or similar named zips, and bar-tacked stitching at strap anchors. Water-resistant coating is common but not the same as waterproof, so treat any rain protection as light and short-lived."
+     ]
+    ],
+    [
+     "Common mistakes buyers make and how to avoid them",
+     [
+      "Buying by litre count alone is the usual error. A bag that holds a lot but is 5 cm too deep will not fit under a seat, and you find out at the gate. Measure your own laptop and your usual packing, then match those numbers to the listing rather than trusting the product title.",
+      "On shipping and returns, check the estimated delivery window and whether the seller accepts returns for change of mind, since many AliExpress listings only cover defects. Order well before a trip so a wrong size can be sorted out. Treat claims like waterproof or anti-theft as descriptions to verify in photos and reviews, not guarantees."
+     ]
+    ]
+   ],
+   "faq2": [
+    [
+     "How do I know if a backpack will fit under an airplane seat?",
+     "Compare the listed height, width and depth in centimetres with your airline's personal item limit, usually around 40 x 30 x 15 to 20 cm. Leave a small margin because a full bag bulges. Soft bags squeeze in more easily than structured ones, but only if you do not overpack them."
+    ],
+    [
+     "Is a 40 litre backpack too big for carry-on?",
+     "Often yes for a personal item, and sometimes for a cabin bag depending on the airline. A 40 L bag is usually taller than 50 cm when full, which exceeds many personal item limits. Check the exact dimensions of the model you want rather than the litre figure."
+    ],
+    [
+     "What should I check in reviews before buying a travel backpack?",
+     "Look for comments on zip quality, strap stitching and whether the stated dimensions matched what arrived. Photos from buyers show real proportions better than listing images. Mentions of the laptop sleeve being too tight or too loose are worth reading, since that is hard to judge from the description alone."
+    ]
    ]
   },
   "ar": {
@@ -10711,6 +11357,44 @@
     [
      "هل تُحسب حقيبة الظهر غرضاً شخصياً مجانياً؟",
      "غالباً نعم، إن كانت ضمن مقاس الغرض الشخصي للشركة، وهو عادة نحو 40×30×15 إلى 20 سم. تحقّق من حدود شركة طيرانك."
+    ]
+   ],
+   "more": [
+    [
+     "لمن تناسب هذه الحقيبة ومن الأفضل أن يتجنبها",
+     [
+      "تناسب هذه الحقيبة أصحاب التنقل اليومي والرحلات القصيرة الذين يحملون حاسوباً وشاحناً وملابس احتياطية في مكان واحد ويريدون وضعها تحت المقعد. تناسب أيضاً الطلاب بين المحاضرات، والرحلات اليومية التي تكون فيها حقيبة السفر الكبيرة زيادة لا داعي لها.",
+      "تجنّبها إن كنت تحزم لأسبوع كامل أو أكثر، أو تحمل معدات تصوير في علب صلبة، أو تحتاج حقيبة تقف وحدها وهي فارغة. حقيبة الظهر اللينة تنطبق على نفسها ولا توفر هيكلاً صلباً، فالأفضل حقيبة كابينة صغيرة إن كان هذا يهمك."
+     ]
+    ],
+    [
+     "المواصفات التي تهم فعلاً وكيف تقرأها في صفحة المنتج",
+     [
+      "ابدأ بالأبعاد الخارجية بالسنتيمتر لا باللتر. اللتر يخبرك بالحجم لا بالشكل، وقد تكون حقيبة 30 لتراً أطول أو أعرض من أخرى. قارن الطول والعرض والعمق المذكورة بحدّ الغرض الشخصي في شركة طيرانك قبل أي شيء آخر.",
+      "ثم اقرأ مقاس جيب الحاسوب والتبطين حوله. عبارة «يناسب 15.6 إنش» تعني غالباً القطر، لذا تحقق من العرض والارتفاع المذكورين. ابحث عن قاع واقٍ، أي أن الجيب يرتفع عن أرضية الحقيبة، وهذا يحمي زاوية الحاسوب إن وضعت الحقيبة بقوة.",
+      "القماش والمكوّنات المعدنية تحدد عمر الحقيبة. ابحث عن رقم دنير مذكور للقماش الأساسي، وسحّابات بعلامة معروفة مثل YKK، وخياطة معززة عند مثبتات الأحزمة. الطلاء المقاوم للماء شائع لكنه ليس waterproof، فاعتبر الحماية من المطر خفيفة وقصيرة الأمد."
+     ]
+    ],
+    [
+     "أخطاء شائعة يقع فيها المشترون وكيف تتجنبها",
+     [
+      "الشراء بعدد اللترات وحده هو الخطأ المعتاد. حقيبة تتسع كثيراً لكن عمقها يزيد 5 سم لن تدخل تحت المقعد، وتكتشف ذلك عند البوابة. قس حاسوبك وحزمك المعتاد، ثم طابق الأرقام مع الإعلان بدل الوثوق بعنوان المنتج.",
+      "في الشحن والإرجاع، تحقق من مدة التسليم المتوقعة وهل يقبل البائع الإرجاع لتغيير الرأي، فكثير من إعلانات AliExpress تغطي العيوب فقط. اطلب قبل الرحلة بوقت كافٍ لمعالجة مقاس خاطئ. وتعامل مع عبارات مثل مقاوم للماء أو مضاد للسرقة كأوصاف تتحقق منها في الصور والتقييمات لا كضمانات."
+     ]
+    ]
+   ],
+   "faq2": [
+    [
+     "كيف أعرف أن حقيبة الظهر ستدخل تحت مقعد الطائرة؟",
+     "قارن الطول والعرض والعمق المذكورة بالسنتيمتر بحدّ الغرض الشخصي في شركة طيرانك، وهو عادة نحو 40×30×15 إلى 20 سم. اترك هامشاً صغيراً لأن الحقيبة الممتلئة تنتفخ. الحقائب اللينة تنضغط أسهل من الصلبة، لكن فقط إن لم تفرط في الحزم."
+    ],
+    [
+     "هل حقيبة 40 لتراً كبيرة جداً للكابينة؟",
+     "غالباً نعم بالنسبة للغرض الشخصي، وأحياناً بالنسبة لحقيبة الكابينة حسب الشركة. حقيبة 40 لتراً تكون عادة أطول من 50 سم وهي ممتلئة، وهذا يتجاوز حدود الغرض الشخصي في شركات كثيرة. تحقق من الأبعاد الدقيقة للموديل الذي تريده لا من رقم اللتر."
+    ],
+    [
+     "ماذا أقرأ في التقييمات قبل شراء حقيبة ظهر للسفر؟",
+     "ابحث عن تعليقات على جودة السحّابات وخياطة الأحزمة وهل طابقت الأبعاد المذكورة ما وصل فعلاً. صور المشترين تُظهر النسب الحقيقية أفضل من صور الإعلان. وملاحظات ضيق جيب الحاسوب أو اتساعه تستحق القراءة، لأن الحكم عليها من الوصف وحده صعب."
     ]
    ]
   },
@@ -10756,6 +11440,44 @@
      "How many packing cubes do I need?",
      "For most trips, a set of three to six in mixed sizes is enough: one for tops, one for bottoms, one for underwear and small items."
     ]
+   ],
+   "more": [
+    [
+     "Who it is for (and who should skip it)",
+     [
+      "Packing cubes suit anyone who shares a suitcase, moves between hotels, or packs for several people at once. They help most on trips of three nights or more, where you unpack and repack repeatedly, and for families who need to separate each person's clothes quickly at the other end.",
+      "Skip them if you travel with a single small backpack, take one-night trips, or already pack by rolling everything tightly. Cubes add a little weight and bulk of their own, and on very strict cabin limits that trade-off may not be worth it. Compression versions help, but they are not weightless."
+     ]
+    ],
+    [
+     "The specs that really matter and how to read them on a product page",
+     [
+      "Look at the listed dimensions of each cube, not just the set name. A \"large\" cube from one seller can differ from another by several centimetres, and the useful number is the internal size once the zip is closed. Compare those figures with your suitcase's internal depth so the cubes lie flat instead of bulging.",
+      "Fabric weight and coating matter more than colour. Thin nylon packs small but creases and can snag; heavier ripstop or polyester holds shape better over years. A water-resistant coating helps with spills, but it is not waterproofing, so do not treat it as protection for electronics or documents.",
+      "Read the zip description closely. Two-way zips and YKK-style pulls are usually a sign of better hardware, though sellers vary. Mesh panels let air move and show contents, but mesh is the first part to tear, so check buyer photos of the mesh edges before ordering a set you plan to use often."
+     ]
+    ],
+    [
+     "Common mistakes buyers make and how to avoid them",
+     [
+      "The most common mistake is ordering a set without measuring the suitcase. Cubes that are too big for the shell force the lid to bow and waste the space you meant to save. Sketch your case's internal length, width and depth, then pick a set whose largest cube fits with a couple of centimetres to spare.",
+      "Another trap is assuming compression cubes shrink everything. They compress soft clothes, not shoes or stiff fabrics, and over-stuffing strains the second zip. Check the return window and shipping cost before buying, since returning a bulky set can cost more than the item; read recent reviews for zip and stitching complaints rather than trusting the main photo alone."
+     ]
+    ]
+   ],
+   "faq2": [
+    [
+     "Are packing cubes allowed in carry-on luggage?",
+     "Yes. Cubes are just organisers inside your bag, so they do not affect security rules. What matters is your airline's size and weight limit for the cabin bag itself, and compression cubes can push a full case over a weight limit even when it still fits the sizer."
+    ],
+    [
+     "Do packing cubes work for shoes and toiletries?",
+     "Partly. A dedicated shoe bag or cube keeps soles away from clothes, but stiff shoes do not compress and take the space they take. For toiletries, use a separate leak-resistant pouch rather than a fabric cube, since most cubes are only water-resistant and will not hold a spilled bottle."
+    ],
+    [
+     "How do I clean packing cubes?",
+     "Most fabric cubes can be hand-washed in cool water with mild soap and air-dried fully before storage. Empty every pocket, close the zips, and avoid a hot dryer, which can warp coatings and mesh. Wipe mesh panels gently, and check the care label on the listing before washing a coated cube."
+    ]
    ]
   },
   "ar": {
@@ -10776,6 +11498,44 @@
     [
      "كم منظّماً أحتاج؟",
      "لمعظم الرحلات يكفي طقم من 3 إلى 6 بمقاسات مختلفة: واحد للقمصان، وواحد للسراويل، وواحد للملابس الداخلية والأغراض الصغيرة."
+    ]
+   ],
+   "more": [
+    [
+     "لمن تناسب (ولمن يُفضّل تجنّبها)",
+     [
+      "تناسب منظّمات الحقيبة من يشارك حقيبته مع غيره، أو يتنقّل بين فنادق عدة، أو يحزم لأكثر من شخص في آن واحد. وتظهر فائدتها أكثر في الرحلات التي تمتد ثلاث ليالٍ أو أكثر، حيث تفكّ الحقيبة وتعاود حزمها مراراً، وفي رحلات العائلات التي تحتاج إلى فصل ملابس كل فرد بسرعة عند الوصول.",
+      "تجنّبها إن كنت تسافر بحقيبة ظهر صغيرة واحدة، أو تقوم برحلات لليلة واحدة، أو اعتدت لفّ كل شيء بإحكام. فالمنظّمات تضيف وزناً وحجماً بسيطين، وقد لا يستحق الأمر ذلك مع حدود وزن المقصورة الصارمة. النسخ الضاغطة تساعد، لكنها ليست بلا وزن."
+     ]
+    ],
+    [
+     "المواصفات التي تهم فعلاً وكيف تقرأها في صفحة المنتج",
+     [
+      "انظر إلى أبعاد كل كيس على حدة، لا إلى اسم الطقم فقط. فالكيس «الكبير» عند بائع قد يختلف عن آخر بعدة سنتيمترات، والرقم المفيد هو المقاس الداخلي بعد إغلاق السحّاب. قارن هذه الأرقام بالعمق الداخلي لحقيبتك كي تستقر الأكياس مسطّحة بدل أن تنتفخ.",
+      "وزن القماش وطبقته أهم من اللون. النايلون الرقيق يُحزم صغيراً لكنه يتجعّد وقد يتعلّق به شيء؛ أما الريبستوب أو البوليستر الأثقل فيحافظ على شكله سنوات أطول. الطبقة المقاومة للماء تساعد مع الانسكابات، لكنها ليست عازلة تماماً، فلا تعتمد عليها لحماية الإلكترونيات أو المستندات.",
+      "اقرأ وصف السحّاب بدقة. السحّابات ثنائية الاتجاه والمقابض من نوع YKK غالباً علامة على عتاد أفضل، وإن اختلف البائعون. النوافذ الشبكية تسمح بمرور الهواء وتُظهر المحتوى، لكن الشبك أول ما يتمزّق، فتحقّق من صور المشترين لحواف الشبك قبل طلب طقم تنوي استعماله كثيراً."
+     ]
+    ],
+    [
+     "أخطاء شائعة يقع فيها المشترون وكيف تتجنّبها",
+     [
+      "الخطأ الأكثر شيوعاً هو الطلب دون قياس الحقيبة. فالأكياس الأكبر من الهيكل تجعل الغطاء يتقوّس وتهدر المساحة التي أردت توفيرها. ارسم الطول والعرض والعمق الداخليين لحقيبتك، ثم اختر طقماً يدخل أكبر كيس فيه مع بضعة سنتيمترات فائضة.",
+      "فخّ آخر هو افتراض أن المنظّمات الضاغطة تُصغّر كل شيء. فهي تضغط الملابس اللينة، لا الأحذية أو الأقمشة الصلبة، والحشو الزائد يُجهد السحّاب الثاني. تحقّق من مدة الإرجاع وتكلفة الشحن قبل الشراء، فإرجاع طقم كبير قد يكلّف أكثر من ثمنه؛ واقرأ المراجعات الحديثة عن السحّابات والخياطة بدل الاعتماد على الصورة الرئيسية وحدها."
+     ]
+    ]
+   ],
+   "faq2": [
+    [
+     "هل تُسمح منظّمات الحقيبة في حقيبة المقصورة؟",
+     "نعم. المنظّمات مجرد أدوات تنظيم داخل حقيبتك، فلا تؤثر في قواعد الأمن. المهم هو حدّ الحجم والوزن الذي تفرضه شركتك على حقيبة المقصورة نفسها، والمنظّمات الضاغطة قد تدفع حقيبة ممتلئة إلى تجاوز حدّ الوزن حتى لو دخلت في المقياس."
+    ],
+    [
+     "هل تصلح المنظّمات للأحذية ومستحضرات العناية؟",
+     "جزئياً. كيس مخصص للأحذية يبقي النعل بعيداً عن الملابس، لكن الأحذية الصلبة لا تُضغط وتأخذ مساحتها كاملة. أما مستحضرات العناية فاستخدم لها حافظة منفصلة مقاومة للتسرّب بدل كيس قماشي، فمعظم الأكياس مقاومة للماء فقط ولا تحجز زجاجة انسكبت."
+    ],
+    [
+     "كيف أنظّف منظّمات الحقيبة؟",
+     "يمكن غسل معظم الأكياس القماشية يدوياً بماء بارد وصابون لطيف، وتجفيفها في الهواء تماماً قبل التخزين. أفرغ كل الجيوب، وأغلق السحّابات، وتجنّب المجفّف الساخن لأنه قد يشوّه الطلاء والشبك. امسح الشبك بلطف، وراجع إرشادات العناية في صفحة المنتج قبل غسل كيس مطلي."
     ]
    ]
   },
@@ -10821,6 +11581,44 @@
      "How do I set the code on a combination lock?",
      "Most models have a small reset button or a shackle position for changing the code. Follow the steps in the manual, test it twice before locking your bag."
     ]
+   ],
+   "more": [
+    [
+     "Who it is for, and who should skip it",
+     [
+      "A TSA lock suits anyone checking a bag on flights to, from or through the United States, and travellers who simply want zips held shut on trains, buses or hotel storage. It is also handy for soft-sided duffels and backpacks with two sliders that meet.",
+      "Skip it if you fly only domestically outside the US and want maximum resistance, since a keyed or heavier padlock may be sturdier. Also skip combination locks if you forget codes easily, and skip cable models if your bag has rigid latches rather than zips."
+     ]
+    ],
+    [
+     "The specs that really matter and how to read them",
+     [
+      "Check the shackle or cable diameter and the lock body size first; a thin cable passes through small zip pulls, while a thick shackle may not fit. Look for the material stated plainly, such as zinc alloy or brass, and treat vague words like \"metal\" as a sign to look elsewhere.",
+      "Combination type matters: three dials give more codes than two, and a resettable mechanism is easier to live with. For keyed models, confirm whether keys are included and whether spares are offered. Read the listing for the TSA logo shown on the product photo, not just in the title text.",
+      "Weight and dimensions are worth checking for carry-on travellers counting grams, and for anyone with a tightly packed bag where a bulky lock catches on belts. If the page lists no measurements at all, ask the seller before ordering rather than guessing."
+     ]
+    ],
+    [
+     "Common mistakes buyers make and how to avoid them",
+     [
+      "Buying on title alone is the usual error: many listings say TSA while the photo shows a plain lock. Zoom the images and confirm the red diamond mark. Also check the zip pull hole size against the cable or shackle, since a lock that does not thread through is useless.",
+      "On shipping and returns, read the stated delivery window and return policy before paying, and note that small accessories are often non-returnable once opened. Order a spare or a two-pack for a second bag, and test the code and reset function at home so a faulty unit can be raised within the return period."
+     ]
+    ]
+   ],
+   "faq2": [
+    [
+     "Can airport security open my TSA lock without damaging it?",
+     "At US checkpoints, officers hold master keys that open TSA-recognised locks, so the lock is opened rather than cut. Outside that system, staff may still cut a lock they cannot open, so keep valuables in your carry-on rather than relying on the lock."
+    ],
+    [
+     "Will a TSA lock fit my suitcase zips?",
+     "It depends on the pull hole and the lock's cable or shackle thickness. Flexible cables fit most standard zip pulls, while short rigid shackles may be too thick. Measure the hole on your bag and compare it with the dimensions listed on the product page."
+    ],
+    [
+     "Are cheap TSA locks from AliExpress reliable?",
+     "Quality varies by seller, so read recent reviews that mention the mechanism and the code reset. Look for clear photos of the TSA mark and stated materials. Treat any luggage lock as a deterrent rather than real security, and keep documents and valuables with you."
+    ]
    ]
   },
   "ar": {
@@ -10841,6 +11639,44 @@
     [
      "كيف أضبط الرمز في القفل الرقمي؟",
      "معظم الأقفال فيها زر صغير لإعادة الضبط أو وضعية خاصة لتغيير الرمز. اتّبع خطوات الدليل وجرّب الرمز مرتين قبل قفل حقيبتك."
+    ]
+   ],
+   "more": [
+    [
+     "لمن يناسب هذا القفل ومن الأفضل أن يتجنبه",
+     [
+      "قفل TSA يناسب من يسافر بحقيبة مسجّلة إلى الولايات المتحدة أو منها أو عبرها، وكذلك من يريد فقط إبقاء السحّابات مغلقة في القطارات والحافلات وخزائن الفنادق. وهو مفيد أيضاً للحقائب القماشية والظهرية ذات السحّابين المتقابلين.",
+      "تجنبه إذا كنت تسافر داخلياً خارج أمريكا وتريد أقصى مقاومة، فقد يكون القفل العادي الثقيل أمتن. وتجنب الأقفال الرقمية إن كنت تنسى الأرقام بسهولة، وتجنب أقفال الكابل إذا كانت حقيبتك بمشابك صلبة لا سحّابات."
+     ]
+    ],
+    [
+     "المواصفات التي تهم فعلاً وكيف تقرأها في صفحة المنتج",
+     [
+      "تحقق أولاً من قطر القوس أو الكابل وحجم جسم القفل؛ الكابل الرفيع يمر في حلقة السحّاب الصغيرة، أما القوس السميك فقد لا يناسبها. وابحث عن المادة مذكورة بوضوح كسبيكة الزنك أو النحاس الأصفر، واعتبر الكلمات المبهمة مثل «معدن» إشارة للبحث عن غيره.",
+      "نوع الرمز مهم: ثلاثة أقراص تمنح خيارات أكثر من قرصين، وآلية إعادة الضبط تجعل الاستخدام أسهل. وفي الأقفال بالمفتاح تأكد من ذكر المفاتيح ضمن المحتويات وهل تُقدَّم نسخ احتياطية. واقرأ الوصف للتأكد من ظهور شعار TSA على صورة المنتج لا في العنوان فقط.",
+      "الوزن والأبعاد يستحقان المراجعة لمن يعدّ كل غرام في حقيبة اليد، ولمن حقيبته ممتلئة حيث يعلق القفل الضخم في أحزمة النقل. وإذا لم تذكر الصفحة أي قياسات فاسأل البائع قبل الطلب بدل التخمين."
+     ]
+    ],
+    [
+     "أخطاء شائعة يقع فيها المشترون وكيف يتجنبونها",
+     [
+      "الشراء اعتماداً على العنوان هو الخطأ المعتاد: كثير من الصفحات تكتب TSA بينما تُظهر الصورة قفلاً عادياً. قرّب الصور وتأكد من المعيّن الأحمر. وتحقق أيضاً من حجم فتحة السحّاب مقابل الكابل أو القوس، فقفل لا يمر من الحلقة لا فائدة منه.",
+      "في الشحن والإرجاع، اقرأ مدة التسليم وسياسة الإرجاع قبل الدفع، ولاحظ أن الإكسسوارات الصغيرة غالباً غير قابلة للإرجاع بعد الفتح. اطلب قطعتين لحقيبة ثانية، وجرّب الرمز وإعادة الضبط في المنزل حتى تتمكن من المطالبة خلال فترة الإرجاع إن كان معيباً."
+     ]
+    ]
+   ],
+   "faq2": [
+    [
+     "هل يفتح أمن المطار قفل TSA دون إتلافه؟",
+     "في نقاط التفتيش الأمريكية يحمل الضباط مفاتيح رئيسية تفتح الأقفال المعترف بها من TSA، فيُفتح القفل بدل قطعه. خارج هذا النظام قد يقطع الموظفون قفلاً لا يستطيعون فتحه، لذا ضع الأشياء الثمينة في حقيبة اليد لا اعتماداً على القفل."
+    ],
+    [
+     "هل يناسب قفل TSA سحّابات حقيبتي؟",
+     "يعتمد ذلك على حجم فتحة السحّاب وسماكة الكابل أو القوس. الكابلات المرنة تناسب معظم حلقات السحّاب العادية، أما الأقواس القصيرة الصلبة فقد تكون سميكة. قس الفتحة في حقيبتك وقارنها بالأبعاد المذكورة في الصفحة."
+    ],
+    [
+     "هل أقفال TSA الرخيصة من AliExpress موثوقة؟",
+     "تتفاوت الجودة حسب البائع، لذا اقرأ التقييمات الحديثة التي تذكر الآلية وإعادة ضبط الرمز. وابحث عن صور واضحة لشعار TSA والمواد المذكورة. وتعامل مع أي قفل حقيبة كرادع لا كأمان حقيقي، واحتفظ بالوثائق والأشياء الثمينة معك."
     ]
    ]
   },
@@ -10886,6 +11722,44 @@
      "Why does my head still fall forward?",
      "Classic U-shaped pillows mostly support the sides. Models with chin support or a front strap help more if you sleep upright."
     ]
+   ],
+   "more": [
+    [
+     "Who it is for (and who should skip it)",
+     [
+      "A travel neck pillow is worth buying if you regularly sleep upright on flights, coaches or as a passenger in a car, and you want to reduce the head-droop that wakes you up. It also helps people who sit through long waiting times in airports or stations and want a short nap.",
+      "Skip it if you mostly travel short distances under an hour, if you already sleep fine with a hoodie or scarf behind your neck, or if you dislike carrying extra bulk. People with ongoing neck problems should ask a clinician first; a pillow is a comfort item, not a medical device."
+     ]
+    ],
+    [
+     "The specs that really matter and how to read them on a product page",
+     [
+      "Start with the fill type and density. Memory foam is often listed with a density figure in D (for example 45D to 60D); higher usually means firmer and slower to spring back. Inflatable models list material and valve type instead, so check whether the valve is one-way and whether a repair patch is included.",
+      "Look at the dimensions and the inner gap, not just the outer width. A pillow that is too tall for your neck pushes the chin up; one that is too shallow lets the head roll sideways. Compare the listed height with the distance from your shoulder to your jaw, and read the cover material and whether it zips off for washing.",
+      "Check the weight and packed size for inflatables, and the strap or clip details for both types. A snap clip that closes at the front changes how the pillow sits. Also look for a stated cover fabric (cotton blend, velour, polyester) because that affects warmth and how much you sweat against it."
+     ]
+    ],
+    [
+     "Common mistakes buyers make and how to avoid them",
+     [
+      "The most common mistake is ordering by photo alone. Product images are often stretched or shown on a mannequin, so the pillow looks bigger than it is. Read the measurements in the description and compare them with a pillow you already own. Also be wary of vague claims like \"ergonomic\" with no dimensions or fill details listed.",
+      "On shipping and returns, check the estimated delivery window and whether the seller accepts returns for a comfort item, since hygiene rules can limit this. Inflatable pillows can arrive with a plastic smell, so air them out. Confirm the valve and pump setup before a trip, and test-inflate at home so you are not learning on the plane."
+     ]
+    ]
+   ],
+   "faq2": [
+    [
+     "Does a neck pillow actually help you sleep on a plane?",
+     "It helps mainly by limiting how far your head drops or rolls sideways, which is what wakes you. It will not make an uncomfortable seat comfortable. Models with chin support or a front clip tend to help more than plain U-shapes for upright sleeping."
+    ],
+    [
+     "Can I wash a memory foam neck pillow?",
+     "Usually only the cover is washable, and the label should say so. The foam itself should not go in a machine; spot-clean it and let it air dry away from direct heat. Check the care instructions on the listing before buying if washing matters to you."
+    ],
+    [
+     "How do I choose between a U-shape and a wrap-around style?",
+     "A U-shape is simple and works for side support. A wrap-around or scarf-style pillow covers more of the neck and stays put when you lean, but can feel warm. If you turn a lot in your seat, the wrap style often holds position better."
+    ]
    ]
   },
   "ar": {
@@ -10906,6 +11780,44 @@
     [
      "لماذا يميل رأسي إلى الأمام رغم الوسادة؟",
      "الوسائد التقليدية على شكل U تسند الجانبين أساساً. الموديلات بسند للذقن أو بشريط أمامي تساعد أكثر إن كنت تنام جالساً."
+    ]
+   ],
+   "more": [
+    [
+     "لمن تناسب الوسادة ولمن لا تناسب",
+     [
+      "تستحق وسادة الرقبة الشراء إن كنت تنام جالساً بانتظام في الطائرة أو الحافلة أو كراكب في سيارة، وتريد تقليل سقوط الرأس الذي يوقظك. تفيد أيضاً من ينتظر طويلاً في المطارات أو المحطات ويريد غفوة قصيرة.",
+      "تجاهلها إن كانت رحلاتك قصيرة أقل من ساعة، أو إن كنت تنام مرتاحاً بوضع سترة أو وشاح خلف رقبتك، أو إن كنت تكره حمل أغراض إضافية. ومن لديه مشكلة مستمرة في الرقبة يستشير مختصاً أولاً؛ فالوسادة أداة راحة وليست جهازاً طبياً."
+     ]
+    ],
+    [
+     "المواصفات التي تهم فعلاً وكيف تقرأها في صفحة المنتج",
+     [
+      "ابدأ بنوع الحشوة وكثافتها. يُذكر الإسفنج الذكي غالباً برقم كثافة مثل 45D إلى 60D، والرقم الأعلى يعني عادة صلابة أكبر وبطءاً في العودة لشكله. أما القابلة للنفخ فتُذكر مادتها ونوع الصمام، فتحقق إن كان الصمام أحادي الاتجاه وهل تُرفق رقعة إصلاح.",
+      "انظر إلى الأبعاد والفتحة الداخلية لا إلى العرض الخارجي فقط. الوسادة العالية أكثر من اللازم على رقبتك ترفع الذقن، والمنخفضة تترك الرأس يتدحرج جانباً. قارن الارتفاع المذكور بالمسافة بين كتفك وفكك، واقرأ مادة الغطاء وهل يُنزع بسحّاب للغسل.",
+      "تحقق من الوزن والحجم بعد الطي في القابلة للنفخ، ومن تفاصيل الشريط أو المشبك في النوعين. المشبك الأمامي يغيّر طريقة جلوس الوسادة. وانظر أيضاً إلى قماش الغطاء المذكور (مزيج قطن أو مخمل أو بوليستر) لأنه يؤثر في الدفء وكمية التعرق عند ملامسته."
+     ]
+    ],
+    [
+     "أخطاء شائعة يقع فيها المشترون وكيف تتجنبها",
+     [
+      "الخطأ الأكثر شيوعاً هو الشراء من الصورة وحدها. صور المنتجات تُمدّد أحياناً أو تُعرض على مجسّم، فتبدو الوسادة أكبر من حقيقتها. اقرأ القياسات في الوصف وقارنها بوسادة تملكها. واحذر العبارات الغامضة مثل «مريحة تشريحياً» دون أبعاد أو تفاصيل حشوة.",
+      "في الشحن والإرجاع، تحقق من مدة التسليم التقديرية وهل يقبل البائع إرجاع وسادة راحة، لأن قواعد النظافة قد تحدّ ذلك. القابلة للنفخ قد تصل برائحة بلاستيك، فاتركها تهوّى. تأكد من الصمام وطريقة النفخ قبل السفر، وجرّب النفخ في البيت حتى لا تتعلم على الطائرة."
+     ]
+    ]
+   ],
+   "faq2": [
+    [
+     "هل تساعد وسادة الرقبة فعلاً على النوم في الطائرة؟",
+     "تساعد أساساً في تقليل مسافة سقوط الرأس أو تدحرجه جانباً، وهو ما يوقظك. لكنها لن تجعل مقعداً غير مريح مريحاً. الموديلات بسند للذقن أو مشبك أمامي تفيد أكثر من شكل U البسيط عند النوم جالساً."
+    ],
+    [
+     "هل يمكن غسل وسادة رقبة من الإسفنج الذكي؟",
+     "الغطاء وحده قابل للغسل عادة، ويجب أن يذكر ذلك على البطاقة. الإسفنج نفسه لا يُوضع في الغسالة؛ نظّفه موضعياً واتركه يجف بعيداً عن الحرارة المباشرة. راجع تعليمات العناية في الصفحة قبل الشراء إن كان الغسل مهماً لك."
+    ],
+    [
+     "كيف أختار بين شكل U والوسادة الملتفة حول الرقبة؟",
+     "شكل U بسيط ويسند الجانبين. أما الملتفة أو على شكل وشاح فتغطي مساحة أكبر من الرقبة وتبقى في مكانها عند الميل، لكنها قد تكون دافئة. إن كنت تتحرك كثيراً في مقعدك فالنمط الملتف يحافظ على وضعه أفضل غالباً."
     ]
    ]
   },
