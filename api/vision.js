@@ -20,19 +20,20 @@ async function voice(body, key, req, res) {
   const prompt = [
     'This is a short voice message from a shopper on an online shopping guide (tech, health and travel products).',
     'The visitor is on the ' + ({ ar: 'Arabic', fr: 'French', en: 'English' })[['ar','fr','en'].includes(body.lang) ? body.lang : 'ar'] + ' version of the site and almost always speaks Arabic, Algerian/Maghrebi darija, French or English (never Russian or other languages).',
-    'Transcribe exactly what is said, in the original language and script: Algerian or Maghrebi darija and Arabic in Arabic script, French in Latin script, English as is. Mixed languages are normal, keep them.',
+    'Transcribe exactly what is said, in the original language and script: Algerian or Maghrebi darija and Arabic in Arabic script, French in Latin script, English as is. Mixed languages are normal, keep them. Arabic and darija words must be written in Arabic letters, never in Latin letters.',
     'Do not translate, do not answer the question, do not add words. Fix only obvious spelling.',
     'Return JSON only: {"ok":true,"text":"<transcript>","lang":"ar|fr|en"}. If there is no clear speech, return {"ok":false}.'
   ].join('\n');
   try {
-    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent?key=${encodeURIComponent(key)}`, {
+    const call = () => fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent?key=${encodeURIComponent(key)}`, {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         contents: [{ role: 'user', parts: [{ text: prompt }, { inline_data: { mime_type: mime, data: m[2] } }] }],
         generationConfig: { temperature: 0, maxOutputTokens: 300, responseMimeType: 'application/json', thinkingConfig: { thinkingBudget: 0 } }
       })
-    });
-    const j = await r.json();
+    }).then(r => r.json());
+    let j = await call();
+    if (j.error && /UNAVAILABLE|RESOURCE_EXHAUSTED|INTERNAL|50\d/.test(String(j.error.status || j.error.code))) { await new Promise(r => setTimeout(r, 900)); j = await call(); }
     if (j.error) return res.status(502).json({ error: 'gemini', status: j.error.status || j.error.code });
     const txt = (((j.candidates || [])[0] || {}).content || {}).parts ? j.candidates[0].content.parts.map(p => p.text || '').join('') : '';
     const out = JSON.parse((txt.match(/\{[\s\S]*\}/) || ['{}'])[0]);
