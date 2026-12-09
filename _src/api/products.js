@@ -87,7 +87,21 @@ const NICHES = {
   airmouse:  'air mouse voice remote control',
   inkjet:    'wifi color inkjet printer',
   a4print:   'portable A4 thermal printer',
-  photoprn:  'mini photo printer bluetooth'
+  photoprn:  'mini photo printer bluetooth',
+  // 🩺 health & wellness
+  bpmonitor: 'upper arm blood pressure monitor digital',
+  scale:     'smart body fat scale bluetooth app',
+  oximeter:  'fingertip pulse oximeter',
+  thermo:    'infrared forehead thermometer digital',
+  posture:   'posture corrector back brace adjustable',
+  flosser:   'water flosser cordless rechargeable',
+  eyemassager: 'eye massager heat bluetooth',
+  // 🧳 travel & bags
+  suitcase:  'hardside suitcase spinner wheels 20 inch',
+  travelbp:  'travel backpack anti theft USB charging laptop',
+  packcubes: 'packing cubes travel organizer set',
+  tsalock:   'TSA luggage lock combination',
+  neckpillow: 'memory foam travel neck pillow',
 };
 
 // Never list spy / covert-surveillance gear (illegal in many countries, against our values)
@@ -161,7 +175,19 @@ const RULES = {
   airmouse: { min: 4, keep: /remote|air ?mouse|تحكم/i, drop: /cover|\bcase\b|silicone|sleeve|غطاء|حافظة/i },
   inkjet:   { min: 50, keep: /printer|طابعة/i, drop: PRN_DROP },
   a4print:  { min: 30, keep: /printer|طابعة/i, drop: PRN_DROP },
-  photoprn: { min: 15, keep: /(photo|picture|صور).*(printer|طابعة)|(printer|طابعة).*(photo|picture|صور)/i, drop: /\bA4\b|shipping label|zink paper|printer paper|\d+ ?sheets|photo paper(?! printer)|cartridge|refill|ribbon|^\d+ ?(sheets?|pcs|packs?)/i }
+  photoprn: { min: 15, keep: /(photo|picture|صور).*(printer|طابعة)|(printer|طابعة).*(photo|picture|صور)/i, drop: /\bA4\b|shipping label|zink paper|printer paper|\d+ ?sheets|photo paper(?! printer)|cartridge|refill|ribbon|^\d+ ?(sheets?|pcs|packs?)/i },
+  bpmonitor: { min: 10, keep: /blood pressure|sphygmomanometer|tonometer|ضغط/i, drop: /cuff only|replacement cuff|adapter only|\bbag\b|\bcase\b|كم بديل/i },
+  scale:     { min: 8, keep: /scale|ميزان/i, drop: /kitchen|luggage|jewel|food|pocket|baby|pet|battery only|مطبخ|حقائب/i },
+  oximeter:  { min: 5, keep: /oximeter|spo2|أكسجين|اكسجين/i, drop: /probe|sensor cable|\bcable\b|ring|watch|كابل/i },
+  thermo:    { min: 5, keep: /thermometer|حرارة/i, drop: /meat|kitchen|bbq|food|cooking|industrial|aquarium|fridge|hygrometer|weather|طبخ|لحم/i },
+  posture:   { min: 5, keep: /posture|back brace|ظهر|وضعية|قوام/i, drop: /\bdog\b|\bpet\b|knee|ankle|wrist/i },
+  flosser:   { min: 10, keep: /flosser|irrigator|خيط|منظف الأسنان المائي|مائي/i, drop: /tip only|\btips\b|nozzle|replacement|رؤوس|بديلة/i },
+  eyemassager: { min: 12, keep: /eye|عين|العين/i, drop: /mask only|sleep mask|eyelash|cream|serum|قناع نوم/i },
+  suitcase:  { min: 25, keep: /suitcase|luggage|trolley|حقيبة|حقائب/i, drop: /cover|protector|\btag\b|strap|scale|wheel only|replacement|lock only|organizer|غطاء|ميزان/i },
+  travelbp:  { min: 12, keep: /backpack|حقيبة ظهر/i, drop: /kids|children|keychain|\bmini\b|toy|أطفال/i },
+  packcubes: { min: 5, keep: /cube|organizer|organiser|منظم|منظّم/i, drop: /makeup only|jewel|drawer|closet|خزانة/i },
+  tsalock:   { min: 3, keep: /lock|قفل/i, drop: /bike|bicycle|door|cabinet|gun|دراجة|باب/i },
+  neckpillow: { min: 5, keep: /pillow|وسادة|مخدة/i, drop: /cover only|pillowcase|case only|غطاء/i },
 };
 
 // Free-text search: Arabic (or mixed) queries are turned into short English keywords,

@@ -3,6 +3,46 @@
 // browser falls back to on-device recognition. The photo is never stored.
 const MODEL = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
 
+// Voice search: transcribe a short spoken query (darija, Arabic, French, English). Audio is never stored.
+const HITS = new Map();
+function limited(req) {
+  const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'x';
+  const now = Date.now(), h = (HITS.get(ip) || []).filter(t => now - t < 10 * 60e3);
+  h.push(now); HITS.set(ip, h);
+  if (HITS.size > 5000) HITS.clear();
+  return h.length > 20;
+}
+async function voice(body, key, req, res) {
+  if (limited(req)) return res.status(429).json({ error: 'rate' });
+  const m = String(body.audio).match(/^data:(audio\/(?:webm|ogg|mp4|mpeg|aac|wav|x-m4a))(?:;[^,]*)?;base64,([A-Za-z0-9+/=]+)$/);
+  if (!m || m[2].length > 1000000) return res.status(400).json({ error: 'bad_audio' });
+  const mime = m[1] === 'audio/x-m4a' ? 'audio/mp4' : m[1];
+  const prompt = [
+    'This is a short voice message from a shopper on an online shopping guide (tech, health and travel products).',
+    'Transcribe exactly what is said, in the original language and script: Algerian or Maghrebi darija and Arabic in Arabic script, French in Latin script, English as is. Mixed languages are normal, keep them.',
+    'Do not translate, do not answer the question, do not add words. Fix only obvious spelling.',
+    'Return JSON only: {"ok":true,"text":"<transcript>","lang":"ar|fr|en"}. If there is no clear speech, return {"ok":false}.'
+  ].join('\n');
+  try {
+    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent?key=${encodeURIComponent(key)}`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        contents: [{ role: 'user', parts: [{ text: prompt }, { inline_data: { mime_type: mime, data: m[2] } }] }],
+        generationConfig: { temperature: 0, maxOutputTokens: 300, responseMimeType: 'application/json', thinkingConfig: { thinkingBudget: 0 } }
+      })
+    });
+    const j = await r.json();
+    if (j.error) return res.status(502).json({ error: 'gemini', status: j.error.status || j.error.code });
+    const txt = (((j.candidates || [])[0] || {}).content || {}).parts ? j.candidates[0].content.parts.map(p => p.text || '').join('') : '';
+    const out = JSON.parse((txt.match(/\{[\s\S]*\}/) || ['{}'])[0]);
+    const text = String(out.text || '').replace(/[<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 200);
+    if (!out.ok || text.length < 2) return res.status(200).json({ ok: false });
+    return res.status(200).json({ ok: true, text, lang: ['ar', 'fr', 'en'].includes(out.lang) ? out.lang : null });
+  } catch (e) {
+    return res.status(502).json({ error: 'upstream' });
+  }
+}
+
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   if (req.method !== 'POST') return res.status(405).json({ error: 'method' });
@@ -12,6 +52,7 @@ module.exports = async (req, res) => {
   if (typeof body === 'string') { try { body = JSON.parse(body); } catch (e) { body = {}; } }
   body = body || {};
   const lang = ['ar', 'en', 'fr'].includes(body.lang) ? body.lang : 'ar';
+  if (body.audio) return voice(body, key, req, res);
   const m = String(body.img || '').match(/^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/=]+)$/);
   if (!m || m[2].length > 1400000) return res.status(400).json({ error: 'bad_image' });
 

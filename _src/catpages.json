@@ -10150,5 +10150,785 @@
     ]
    ]
   }
+ },
+ "bpmonitor": {
+  "en": {
+   "title": "Home blood pressure monitors at today's prices",
+   "desc": "Compare upper-arm blood pressure monitors at live AliExpress prices: cuff size, memory and validation, explained honestly.",
+   "intro": "A home blood pressure monitor lets you take readings at the same time each day and show the history to your doctor. Upper-arm models are generally more reliable than wrist models. These are consumer devices for tracking at home, not a diagnosis: share unusual readings with your doctor.",
+   "tips": [
+    "Choose an upper-arm model and check the cuff range fits your arm circumference; a wrong cuff size is the most common cause of wrong readings.",
+    "Look for clear memory for two users, averages of several readings and an irregular heartbeat indicator.",
+    "Prefer models that state clinical validation (for example ESH or AAMI) in the listing and ask the seller if it is not clear."
+   ],
+   "avoid": "We avoid wrist and finger models with no validation information, and we never treat a home reading as a diagnosis.",
+   "faq": [
+    [
+     "Is an upper-arm or wrist monitor better?",
+     "Upper-arm monitors are usually more accurate and are what most doctors recommend for home use. Wrist models are smaller but more sensitive to arm position."
+    ],
+    [
+     "How do I get a reliable reading at home?",
+     "Sit quietly for five minutes, keep your back supported and arm at heart level, and do not talk. Take two readings a minute apart and note the average."
+    ]
+   ]
+  },
+  "ar": {
+   "title": "أجهزة قياس ضغط الدم المنزلية بأسعار اليوم",
+   "desc": "قارن أجهزة قياس الضغط من الذراع بأسعار حيّة من علي إكسبريس: مقاس الكُم والذاكرة والاعتماد، بشرح صادق.",
+   "intro": "جهاز قياس الضغط المنزلي يساعدك على أخذ القراءات في الوقت نفسه كل يوم وعرض سجلّها على طبيبك. أجهزة الذراع العلوية أدق عموماً من أجهزة المعصم. هذه أجهزة منزلية للمتابعة وليست للتشخيص: شارك أي قراءة غير معتادة مع طبيبك.",
+   "tips": [
+    "اختر جهازاً للذراع العلوية وتأكد أن مقاس الكُم يناسب محيط ذراعك، فالمقاس الخاطئ أكثر سبب للقراءات الخاطئة.",
+    "ابحث عن ذاكرة لمستخدمَين، ومتوسط عدة قراءات، ومؤشر عدم انتظام ضربات القلب.",
+    "فضّل الأجهزة التي تذكر اعتماداً سريرياً (مثل ESH أو AAMI) في وصفها، واسأل البائع إن لم يكن واضحاً."
+   ],
+   "avoid": "نتجنّب أجهزة المعصم والإصبع التي لا تذكر أي اعتماد، ولا نعتبر القراءة المنزلية تشخيصاً أبداً.",
+   "faq": [
+    [
+     "أيهما أفضل: جهاز الذراع أم المعصم؟",
+     "أجهزة الذراع العلوية أدق عادة، وهي ما ينصح به معظم الأطباء للاستعمال المنزلي. أجهزة المعصم أصغر لكنها تتأثر أكثر بوضعية اليد."
+    ],
+    [
+     "كيف أحصل على قراءة موثوقة في البيت؟",
+     "اجلس بهدوء خمس دقائق، وظهرك مسنود وذراعك بمستوى القلب، ولا تتكلم. خذ قراءتين بينهما دقيقة وسجّل المتوسط."
+    ]
+   ]
+  },
+  "fr": {
+   "title": "Home blood pressure monitors at today's prices",
+   "desc": "Compare upper-arm blood pressure monitors at live AliExpress prices: cuff size, memory and validation, explained honestly.",
+   "intro": "A home blood pressure monitor lets you take readings at the same time each day and show the history to your doctor. Upper-arm models are generally more reliable than wrist models. These are consumer devices for tracking at home, not a diagnosis: share unusual readings with your doctor.",
+   "tips": [
+    "Choose an upper-arm model and check the cuff range fits your arm circumference; a wrong cuff size is the most common cause of wrong readings.",
+    "Look for clear memory for two users, averages of several readings and an irregular heartbeat indicator.",
+    "Prefer models that state clinical validation (for example ESH or AAMI) in the listing and ask the seller if it is not clear."
+   ],
+   "avoid": "We avoid wrist and finger models with no validation information, and we never treat a home reading as a diagnosis.",
+   "faq": [
+    [
+     "Is an upper-arm or wrist monitor better?",
+     "Upper-arm monitors are usually more accurate and are what most doctors recommend for home use. Wrist models are smaller but more sensitive to arm position."
+    ],
+    [
+     "How do I get a reliable reading at home?",
+     "Sit quietly for five minutes, keep your back supported and arm at heart level, and do not talk. Take two readings a minute apart and note the average."
+    ]
+   ]
+  }
+ },
+ "scale": {
+  "en": {
+   "title": "Smart body scales at today's prices",
+   "desc": "Compare smart bathroom scales with app tracking at live AliExpress prices: what they measure well, and what they only estimate.",
+   "intro": "A smart scale records your weight in a phone app so you can follow the trend over weeks instead of a single number. Body fat and muscle figures are estimates; weight and the long-term trend are what they measure best.",
+   "tips": [
+    "Check the app works in your country and language, and whether it syncs with Google Fit or Apple Health if you use them.",
+    "Look for automatic recognition of several users so the whole family can share one scale.",
+    "A large, stable glass platform and a maximum capacity well above your weight give steadier readings."
+   ],
+   "avoid": "We avoid scales that promise medical-grade body analysis; treat fat and muscle percentages as rough guides only.",
+   "faq": [
+    [
+     "Are smart scale body fat readings accurate?",
+     "They are estimates based on a small electrical current and can change with hydration. Use them to follow your own trend, not to compare with other people."
+    ],
+    [
+     "When should I weigh myself?",
+     "At the same time each day, ideally in the morning after the bathroom and before eating, on a hard flat floor."
+    ]
+   ]
+  },
+  "ar": {
+   "title": "الموازين الذكية بأسعار اليوم",
+   "desc": "قارن موازين الحمّام الذكية المتصلة بالتطبيق بأسعار حيّة من علي إكسبريس: ما تقيسه بدقة وما تقدّره فقط.",
+   "intro": "الميزان الذكي يسجّل وزنك في تطبيق على الهاتف، فتتابع التغيّر عبر الأسابيع بدل رقم واحد. أرقام الدهون والعضلات تقديرية، أما الوزن واتجاهه على المدى الطويل فهما أفضل ما يقيسه.",
+   "tips": [
+    "تأكد أن التطبيق يعمل في بلدك وبلغتك، وهل يتزامن مع Google Fit أو Apple Health إن كنت تستعملهما.",
+    "ابحث عن التعرّف التلقائي على عدة مستخدمين، لتستعمل العائلة كلها ميزاناً واحداً.",
+    "سطح زجاجي كبير وثابت وحمولة قصوى أعلى بكثير من وزنك يعطيان قراءات أكثر ثباتاً."
+   ],
+   "avoid": "نتجنّب الموازين التي تَعِد بتحليل جسم بدقة طبية؛ اعتبر نسب الدهون والعضلات مؤشراً تقريبياً فقط.",
+   "faq": [
+    [
+     "هل قراءة الدهون في الميزان الذكي دقيقة؟",
+     "هي تقدير يعتمد على تيار كهربائي ضعيف، وتتغيّر مع كمية الماء في الجسم. استعملها لمتابعة تغيّرك أنت، لا للمقارنة مع غيرك."
+    ],
+    [
+     "متى أزن نفسي؟",
+     "في الوقت نفسه كل يوم، والأفضل صباحاً بعد دورة المياه وقبل الأكل، على أرضية صلبة ومستوية."
+    ]
+   ]
+  },
+  "fr": {
+   "title": "Smart body scales at today's prices",
+   "desc": "Compare smart bathroom scales with app tracking at live AliExpress prices: what they measure well, and what they only estimate.",
+   "intro": "A smart scale records your weight in a phone app so you can follow the trend over weeks instead of a single number. Body fat and muscle figures are estimates; weight and the long-term trend are what they measure best.",
+   "tips": [
+    "Check the app works in your country and language, and whether it syncs with Google Fit or Apple Health if you use them.",
+    "Look for automatic recognition of several users so the whole family can share one scale.",
+    "A large, stable glass platform and a maximum capacity well above your weight give steadier readings."
+   ],
+   "avoid": "We avoid scales that promise medical-grade body analysis; treat fat and muscle percentages as rough guides only.",
+   "faq": [
+    [
+     "Are smart scale body fat readings accurate?",
+     "They are estimates based on a small electrical current and can change with hydration. Use them to follow your own trend, not to compare with other people."
+    ],
+    [
+     "When should I weigh myself?",
+     "At the same time each day, ideally in the morning after the bathroom and before eating, on a hard flat floor."
+    ]
+   ]
+  }
+ },
+ "oximeter": {
+  "en": {
+   "title": "Fingertip pulse oximeters at today's prices",
+   "desc": "Compare fingertip pulse oximeters at live AliExpress prices: screen, accuracy limits and what the numbers mean.",
+   "intro": "A fingertip pulse oximeter clips onto a finger and shows your blood oxygen level (SpO2) and pulse in a few seconds. It is handy at home, during sport or at altitude. These are consumer devices for tracking at home, not a diagnosis: share unusual readings with your doctor.",
+   "tips": [
+    "A bright OLED screen that rotates is easier to read, including for older family members.",
+    "Check it shows a perfusion index or a signal bar, which tells you if the reading is stable.",
+    "Cold fingers, nail polish and movement can distort readings, so warm your hands and stay still."
+   ],
+   "avoid": "We avoid using an oximeter to decide on treatment alone; low or worrying readings always need a doctor.",
+   "faq": [
+    [
+     "What is a normal oxygen reading?",
+     "Most healthy people read around 95 to 100 percent at rest. If you get lower readings or feel unwell, contact a doctor rather than relying on the device."
+    ],
+    [
+     "Why does my reading jump around?",
+     "Usually because of cold hands, movement or nail polish. Rest your hand, keep still and wait until the number settles."
+    ]
+   ]
+  },
+  "ar": {
+   "title": "أجهزة قياس الأكسجين بالإصبع بأسعار اليوم",
+   "desc": "قارن أجهزة قياس الأكسجين والنبض بالإصبع بأسعار حيّة من علي إكسبريس: الشاشة وحدود الدقة ومعنى الأرقام.",
+   "intro": "جهاز قياس الأكسجين يُثبَّت على الإصبع ويعرض نسبة الأكسجين في الدم (SpO2) والنبض خلال ثوانٍ. مفيد في البيت وأثناء الرياضة وفي المرتفعات. هذه أجهزة منزلية للمتابعة وليست للتشخيص: شارك أي قراءة غير معتادة مع طبيبك.",
+   "tips": [
+    "شاشة OLED مضيئة تدور مع الجهاز أسهل في القراءة، خاصة لكبار السن في العائلة.",
+    "تأكد أنه يعرض مؤشر التروية أو شريط الإشارة، فهو يخبرك إن كانت القراءة مستقرة.",
+    "الأصابع الباردة وطلاء الأظافر والحركة تُفسد القراءة، فدفّئ يدك وابقَ ساكناً."
+   ],
+   "avoid": "نتجنّب الاعتماد على الجهاز وحده لاتخاذ قرار علاجي؛ القراءات المنخفضة أو المقلقة تحتاج دائماً إلى طبيب.",
+   "faq": [
+    [
+     "ما القراءة الطبيعية للأكسجين؟",
+     "معظم الأصحاء تكون قراءتهم بين 95 و100 بالمئة في الراحة. إن كانت قراءتك أقل أو شعرت بتعب، تواصل مع طبيب ولا تكتفِ بالجهاز."
+    ],
+    [
+     "لماذا تتغيّر القراءة باستمرار؟",
+     "غالباً بسبب برودة اليد أو الحركة أو طلاء الأظافر. أرِح يدك وابقَ ساكناً وانتظر حتى يستقر الرقم."
+    ]
+   ]
+  },
+  "fr": {
+   "title": "Fingertip pulse oximeters at today's prices",
+   "desc": "Compare fingertip pulse oximeters at live AliExpress prices: screen, accuracy limits and what the numbers mean.",
+   "intro": "A fingertip pulse oximeter clips onto a finger and shows your blood oxygen level (SpO2) and pulse in a few seconds. It is handy at home, during sport or at altitude. These are consumer devices for tracking at home, not a diagnosis: share unusual readings with your doctor.",
+   "tips": [
+    "A bright OLED screen that rotates is easier to read, including for older family members.",
+    "Check it shows a perfusion index or a signal bar, which tells you if the reading is stable.",
+    "Cold fingers, nail polish and movement can distort readings, so warm your hands and stay still."
+   ],
+   "avoid": "We avoid using an oximeter to decide on treatment alone; low or worrying readings always need a doctor.",
+   "faq": [
+    [
+     "What is a normal oxygen reading?",
+     "Most healthy people read around 95 to 100 percent at rest. If you get lower readings or feel unwell, contact a doctor rather than relying on the device."
+    ],
+    [
+     "Why does my reading jump around?",
+     "Usually because of cold hands, movement or nail polish. Rest your hand, keep still and wait until the number settles."
+    ]
+   ]
+  }
+ },
+ "thermo": {
+  "en": {
+   "title": "Digital and infrared thermometers at today's prices",
+   "desc": "Compare touch-free infrared and digital thermometers at live AliExpress prices, with honest advice for family use.",
+   "intro": "A touch-free infrared thermometer reads temperature from the forehead in about a second, which is practical with sleeping children. Classic digital stick thermometers are slower but very consistent.",
+   "tips": [
+    "Make sure it is a body thermometer and not an industrial or kitchen one; those use a different scale and are not meant for people.",
+    "A fever alarm with a colour screen and memory of recent readings helps when you follow a child through the night.",
+    "Check it can switch between Celsius and Fahrenheit and which batteries it uses."
+   ],
+   "avoid": "We avoid industrial infrared guns sold as medical thermometers, and we recommend calling a doctor for high or lasting fever, especially in babies.",
+   "faq": [
+    [
+     "Are forehead thermometers accurate?",
+     "They are accurate enough for home checks when used as the manual says, at the right distance and on dry skin. If in doubt, confirm with a second reading."
+    ],
+    [
+     "Which thermometer is best for babies?",
+     "Many parents use a touch-free forehead thermometer for quick checks. For babies, follow your paediatrician's advice on the method and when to call."
+    ]
+   ]
+  },
+  "ar": {
+   "title": "موازين الحرارة الرقمية وبالأشعة بأسعار اليوم",
+   "desc": "قارن موازين الحرارة بلا لمس والرقمية بأسعار حيّة من علي إكسبريس، مع نصائح صادقة للاستعمال العائلي.",
+   "intro": "ميزان الحرارة بالأشعة تحت الحمراء يقيس الحرارة من الجبهة في ثانية تقريباً دون لمس، وهو عملي مع الأطفال النائمين. الموازين الرقمية العادية أبطأ لكنها ثابتة جداً.",
+   "tips": [
+    "تأكد أنه ميزان حرارة للجسم وليس صناعياً أو للمطبخ، فتلك بمقياس مختلف وليست للإنسان.",
+    "إنذار الحمّى مع شاشة ملوّنة وذاكرة لآخر القراءات يساعدك عند متابعة طفل طوال الليل.",
+    "تحقّق أنه يتحوّل بين المئوية والفهرنهايت، وأي نوع من البطاريات يستعمل."
+   ],
+   "avoid": "نتجنّب مسدسات الحرارة الصناعية المعروضة كأجهزة طبية، وننصح بالاتصال بطبيب عند ارتفاع الحرارة أو استمرارها، خاصة عند الرضّع.",
+   "faq": [
+    [
+     "هل موازين الجبهة دقيقة؟",
+     "دقيقة بما يكفي للفحص المنزلي إذا استُعملت كما في الدليل، من المسافة الصحيحة وعلى جلد جاف. إن شككت، أعد القياس مرة ثانية."
+    ],
+    [
+     "أي ميزان حرارة أفضل للرضّع؟",
+     "كثير من الأولياء يستعملون ميزان الجبهة بلا لمس للفحص السريع. أما للرضّع فاتّبع نصيحة طبيب الأطفال في الطريقة ومتى تتصل به."
+    ]
+   ]
+  },
+  "fr": {
+   "title": "Digital and infrared thermometers at today's prices",
+   "desc": "Compare touch-free infrared and digital thermometers at live AliExpress prices, with honest advice for family use.",
+   "intro": "A touch-free infrared thermometer reads temperature from the forehead in about a second, which is practical with sleeping children. Classic digital stick thermometers are slower but very consistent.",
+   "tips": [
+    "Make sure it is a body thermometer and not an industrial or kitchen one; those use a different scale and are not meant for people.",
+    "A fever alarm with a colour screen and memory of recent readings helps when you follow a child through the night.",
+    "Check it can switch between Celsius and Fahrenheit and which batteries it uses."
+   ],
+   "avoid": "We avoid industrial infrared guns sold as medical thermometers, and we recommend calling a doctor for high or lasting fever, especially in babies.",
+   "faq": [
+    [
+     "Are forehead thermometers accurate?",
+     "They are accurate enough for home checks when used as the manual says, at the right distance and on dry skin. If in doubt, confirm with a second reading."
+    ],
+    [
+     "Which thermometer is best for babies?",
+     "Many parents use a touch-free forehead thermometer for quick checks. For babies, follow your paediatrician's advice on the method and when to call."
+    ]
+   ]
+  }
+ },
+ "posture": {
+  "en": {
+   "title": "Posture correctors at today's prices",
+   "desc": "Compare adjustable posture correctors and smart posture trainers at live AliExpress prices, with honest advice on how to use them.",
+   "intro": "A posture corrector is a light brace or a small vibrating trainer that reminds you to pull your shoulders back while you work or study. It is a reminder, not a cure, and works best with regular movement and simple exercises.",
+   "tips": [
+    "Measure your chest or shoulder size and follow the seller's size chart; a brace that is too tight is uncomfortable and you will stop wearing it.",
+    "Breathable, padded straps matter if you plan to wear it under clothes for several hours.",
+    "Smart trainers that vibrate when you slouch can build the habit without wearing a full brace."
+   ],
+   "avoid": "We avoid wearing a brace all day from the start; begin with short periods and see a doctor or physiotherapist for real back pain.",
+   "faq": [
+    [
+     "How long should I wear a posture corrector each day?",
+     "Start with 15 to 30 minutes and increase slowly. The goal is to build the habit of sitting well, not to depend on the brace."
+    ],
+    [
+     "Can a posture corrector fix back pain?",
+     "It can remind you to sit better, but it does not treat the cause of pain. Persistent pain needs a doctor or physiotherapist."
+    ]
+   ]
+  },
+  "ar": {
+   "title": "مصحّحات وضعية الظهر بأسعار اليوم",
+   "desc": "قارن مصحّحات وضعية الظهر القابلة للتعديل والمدرّبات الذكية بأسعار حيّة من علي إكسبريس، مع نصائح صادقة لاستعمالها.",
+   "intro": "مصحّح الوضعية حزام خفيف أو جهاز صغير يهتز ليذكّرك بإرجاع كتفيك إلى الخلف أثناء العمل أو الدراسة. هو مذكّر وليس علاجاً، ويعطي أفضل نتيجة مع الحركة المنتظمة وتمارين بسيطة.",
+   "tips": [
+    "قِس محيط صدرك أو كتفيك واتّبع جدول المقاسات عند البائع؛ الحزام الضيّق مزعج وستتوقف عن لبسه.",
+    "الأشرطة المبطّنة التي تسمح بالتهوية مهمة إن كنت ستلبسه تحت الملابس لساعات.",
+    "المدرّبات الذكية التي تهتز عند الانحناء تبني العادة دون لبس حزام كامل."
+   ],
+   "avoid": "نتجنّب لبس الحزام طوال اليوم من البداية؛ ابدأ بفترات قصيرة، وراجع طبيباً أو مختصاً في العلاج الطبيعي عند ألم حقيقي في الظهر.",
+   "faq": [
+    [
+     "كم ساعة ألبس مصحّح الوضعية يومياً؟",
+     "ابدأ بـ15 إلى 30 دقيقة وزِد تدريجياً. الهدف بناء عادة الجلوس الصحيح، لا الاعتماد على الحزام."
+    ],
+    [
+     "هل يعالج مصحّح الوضعية ألم الظهر؟",
+     "يذكّرك بالجلوس الصحيح، لكنه لا يعالج سبب الألم. الألم المستمر يحتاج طبيباً أو مختصاً في العلاج الطبيعي."
+    ]
+   ]
+  },
+  "fr": {
+   "title": "Posture correctors at today's prices",
+   "desc": "Compare adjustable posture correctors and smart posture trainers at live AliExpress prices, with honest advice on how to use them.",
+   "intro": "A posture corrector is a light brace or a small vibrating trainer that reminds you to pull your shoulders back while you work or study. It is a reminder, not a cure, and works best with regular movement and simple exercises.",
+   "tips": [
+    "Measure your chest or shoulder size and follow the seller's size chart; a brace that is too tight is uncomfortable and you will stop wearing it.",
+    "Breathable, padded straps matter if you plan to wear it under clothes for several hours.",
+    "Smart trainers that vibrate when you slouch can build the habit without wearing a full brace."
+   ],
+   "avoid": "We avoid wearing a brace all day from the start; begin with short periods and see a doctor or physiotherapist for real back pain.",
+   "faq": [
+    [
+     "How long should I wear a posture corrector each day?",
+     "Start with 15 to 30 minutes and increase slowly. The goal is to build the habit of sitting well, not to depend on the brace."
+    ],
+    [
+     "Can a posture corrector fix back pain?",
+     "It can remind you to sit better, but it does not treat the cause of pain. Persistent pain needs a doctor or physiotherapist."
+    ]
+   ]
+  }
+ },
+ "flosser": {
+  "en": {
+   "title": "Water flossers at today's prices",
+   "desc": "Compare cordless water flossers at live AliExpress prices: tank size, pressure modes and tips, explained honestly.",
+   "intro": "A water flosser cleans between teeth and around braces with a thin jet of water. Many people find it easier than string floss, especially with braces, bridges or sensitive gums.",
+   "tips": [
+    "A tank of around 200 ml or more is enough for a full session without refilling.",
+    "Several pressure modes let you start gently if your gums are sensitive.",
+    "Check the waterproof rating, USB charging and that replacement tips are easy to find."
+   ],
+   "avoid": "We avoid using a water flosser as a replacement for brushing; it complements your toothbrush and regular dental check-ups.",
+   "faq": [
+    [
+     "Does a water flosser replace string floss?",
+     "For many people it is an easier alternative that cleans well between teeth. Ask your dentist what suits your teeth best."
+    ],
+    [
+     "Is a water flosser good with braces?",
+     "Yes, it is one of the easiest ways to clean around brackets and wires. Start with low pressure."
+    ]
+   ]
+  },
+  "ar": {
+   "title": "منظّفات الأسنان المائية بأسعار اليوم",
+   "desc": "قارن منظّفات الأسنان المائية اللاسلكية بأسعار حيّة من علي إكسبريس: سعة الخزان وأوضاع الضغط والرؤوس، بشرح صادق.",
+   "intro": "منظّف الأسنان المائي ينظّف ما بين الأسنان وحول التقويم بنفث رفيع من الماء. كثيرون يجدونه أسهل من الخيط العادي، خاصة مع التقويم والجسور واللثة الحساسة.",
+   "tips": [
+    "خزان بسعة 200 مل تقريباً أو أكثر يكفي لجلسة كاملة دون إعادة تعبئة.",
+    "عدة أوضاع للضغط تسمح لك بالبدء بلطف إن كانت لثتك حساسة.",
+    "تحقّق من مقاومة الماء والشحن عبر USB وسهولة إيجاد رؤوس بديلة."
+   ],
+   "avoid": "نتجنّب استعماله بديلاً عن الفرشاة؛ هو مكمّل لفرشاة الأسنان ولزيارات طبيب الأسنان المنتظمة.",
+   "faq": [
+    [
+     "هل يغني المنظّف المائي عن خيط الأسنان؟",
+     "هو بديل أسهل عند كثيرين وينظّف ما بين الأسنان جيداً. اسأل طبيب أسنانك عمّا يناسب أسنانك."
+    ],
+    [
+     "هل يناسب أصحاب التقويم؟",
+     "نعم، هو من أسهل الطرق لتنظيف ما حول الأسلاك والحاصرات. ابدأ بضغط منخفض."
+    ]
+   ]
+  },
+  "fr": {
+   "title": "Water flossers at today's prices",
+   "desc": "Compare cordless water flossers at live AliExpress prices: tank size, pressure modes and tips, explained honestly.",
+   "intro": "A water flosser cleans between teeth and around braces with a thin jet of water. Many people find it easier than string floss, especially with braces, bridges or sensitive gums.",
+   "tips": [
+    "A tank of around 200 ml or more is enough for a full session without refilling.",
+    "Several pressure modes let you start gently if your gums are sensitive.",
+    "Check the waterproof rating, USB charging and that replacement tips are easy to find."
+   ],
+   "avoid": "We avoid using a water flosser as a replacement for brushing; it complements your toothbrush and regular dental check-ups.",
+   "faq": [
+    [
+     "Does a water flosser replace string floss?",
+     "For many people it is an easier alternative that cleans well between teeth. Ask your dentist what suits your teeth best."
+    ],
+    [
+     "Is a water flosser good with braces?",
+     "Yes, it is one of the easiest ways to clean around brackets and wires. Start with low pressure."
+    ]
+   ]
+  }
+ },
+ "eyemassager": {
+  "en": {
+   "title": "Eye massagers at today's prices",
+   "desc": "Compare heated eye massagers at live AliExpress prices: heat, pressure modes and comfort, with honest advice.",
+   "intro": "An eye massager combines gentle warmth, air pressure and sometimes music to help you relax after long hours in front of screens. It is a comfort and relaxation device, not a treatment for eye conditions.",
+   "tips": [
+    "Adjustable heat and pressure levels and an automatic shut-off timer make it safer and more comfortable.",
+    "A foldable design and a soft, washable lining help if you plan to use it while travelling.",
+    "Check the battery life and that it charges over USB-C."
+   ],
+   "avoid": "We avoid using it with eye infections, after eye surgery or with conditions like glaucoma without asking an eye doctor first.",
+   "faq": [
+    [
+     "How long should I use an eye massager?",
+     "Most models run for 10 to 15 minutes per session, which is enough to relax. Stop if you feel any discomfort."
+    ],
+    [
+     "Can I use it with contact lenses?",
+     "Remove contact lenses before using an eye massager, and remove make-up around the eyes."
+    ]
+   ]
+  },
+  "ar": {
+   "title": "مدلّكات العين بأسعار اليوم",
+   "desc": "قارن مدلّكات العين الحرارية بأسعار حيّة من علي إكسبريس: الحرارة وأوضاع الضغط والراحة، مع نصائح صادقة.",
+   "intro": "مدلّك العين يجمع دفئاً لطيفاً وضغط هواء وأحياناً موسيقى ليساعدك على الاسترخاء بعد ساعات طويلة أمام الشاشات. هو جهاز راحة واسترخاء، وليس علاجاً لأمراض العين.",
+   "tips": [
+    "مستويات قابلة للتعديل للحرارة والضغط مع مؤقت إطفاء تلقائي تجعله أكثر أماناً وراحة.",
+    "التصميم القابل للطي والبطانة الناعمة القابلة للغسل مفيدان إن كنت ستستعمله في السفر.",
+    "تحقّق من مدة البطارية وأنه يُشحن عبر USB-C."
+   ],
+   "avoid": "نتجنّب استعماله مع التهابات العين أو بعد عمليات العين أو مع أمراض مثل الغلوكوما دون سؤال طبيب العيون أولاً.",
+   "faq": [
+    [
+     "كم دقيقة أستعمل مدلّك العين؟",
+     "معظم الأجهزة تعمل 10 إلى 15 دقيقة في الجلسة، وهذا كافٍ للاسترخاء. توقف إن شعرت بأي انزعاج."
+    ],
+    [
+     "هل أستعمله مع العدسات اللاصقة؟",
+     "انزع العدسات اللاصقة قبل الاستعمال، وأزل مستحضرات التجميل حول العينين."
+    ]
+   ]
+  },
+  "fr": {
+   "title": "Eye massagers at today's prices",
+   "desc": "Compare heated eye massagers at live AliExpress prices: heat, pressure modes and comfort, with honest advice.",
+   "intro": "An eye massager combines gentle warmth, air pressure and sometimes music to help you relax after long hours in front of screens. It is a comfort and relaxation device, not a treatment for eye conditions.",
+   "tips": [
+    "Adjustable heat and pressure levels and an automatic shut-off timer make it safer and more comfortable.",
+    "A foldable design and a soft, washable lining help if you plan to use it while travelling.",
+    "Check the battery life and that it charges over USB-C."
+   ],
+   "avoid": "We avoid using it with eye infections, after eye surgery or with conditions like glaucoma without asking an eye doctor first.",
+   "faq": [
+    [
+     "How long should I use an eye massager?",
+     "Most models run for 10 to 15 minutes per session, which is enough to relax. Stop if you feel any discomfort."
+    ],
+    [
+     "Can I use it with contact lenses?",
+     "Remove contact lenses before using an eye massager, and remove make-up around the eyes."
+    ]
+   ]
+  }
+ },
+ "suitcase": {
+  "en": {
+   "title": "Hard-shell suitcases at today's prices",
+   "desc": "Compare hard-shell travel suitcases with spinner wheels at live AliExpress prices: sizes, materials and airline limits.",
+   "intro": "A hard-shell suitcase protects your belongings and rolls easily on four 360° wheels. Choosing the right size for your airline's cabin or checked baggage rules saves fees and stress at the airport.",
+   "tips": [
+    "Check the exact dimensions including wheels and handle against your airline's limits; 20 inch is usually cabin size, 24 to 28 inch is checked.",
+    "Polycarbonate (PC) shells are lighter and more flexible than cheap ABS, which can crack.",
+    "Look for double spinner wheels, a sturdy telescopic handle and a built-in TSA lock."
+   ],
+   "avoid": "We avoid very cheap cases with thin shells and single wheels; with long shipping times, order well before your trip.",
+   "faq": [
+    [
+     "What size suitcase is allowed in the cabin?",
+     "Many airlines accept about 55 x 40 x 20 cm, often sold as 20 inch, but limits differ. Always check your airline's website before you buy."
+    ],
+    [
+     "PC or ABS: which is better?",
+     "Polycarbonate is usually lighter and more resistant to impacts. ABS is cheaper but more likely to crack under pressure."
+    ]
+   ]
+  },
+  "ar": {
+   "title": "حقائب السفر الصلبة بأسعار اليوم",
+   "desc": "قارن حقائب السفر الصلبة بعجلات دوّارة بأسعار حيّة من علي إكسبريس: المقاسات والمواد وحدود شركات الطيران.",
+   "intro": "حقيبة السفر الصلبة تحمي أغراضك وتنزلق بسهولة على أربع عجلات تدور 360°. اختيار المقاس المناسب لقواعد المقصورة أو الشحن في شركة طيرانك يوفّر عليك الرسوم والتوتر في المطار.",
+   "tips": [
+    "قارن الأبعاد الكاملة مع العجلات والمقبض بحدود شركة طيرانك؛ مقاس 20 إنش غالباً للمقصورة، ومن 24 إلى 28 إنش للشحن.",
+    "هيكل البولي كربونات (PC) أخف وأكثر مرونة من ABS الرخيص الذي قد يتشقق.",
+    "ابحث عن عجلات مزدوجة دوّارة، ومقبض متين قابل للسحب، وقفل TSA مدمج."
+   ],
+   "avoid": "نتجنّب الحقائب الرخيصة جداً ذات الهيكل الرقيق والعجلات المفردة؛ ومع طول مدة الشحن، اطلبها قبل سفرك بوقت كافٍ.",
+   "faq": [
+    [
+     "ما مقاس الحقيبة المسموح في المقصورة؟",
+     "كثير من الشركات تقبل نحو 55×40×20 سم، وتُباع غالباً بمقاس 20 إنش، لكن الحدود تختلف. تحقّق دائماً من موقع شركة طيرانك قبل الشراء."
+    ],
+    [
+     "أيهما أفضل: PC أم ABS؟",
+     "البولي كربونات عادة أخف وأكثر مقاومة للصدمات. ABS أرخص لكنه أكثر عرضة للتشقق تحت الضغط."
+    ]
+   ]
+  },
+  "fr": {
+   "title": "Hard-shell suitcases at today's prices",
+   "desc": "Compare hard-shell travel suitcases with spinner wheels at live AliExpress prices: sizes, materials and airline limits.",
+   "intro": "A hard-shell suitcase protects your belongings and rolls easily on four 360° wheels. Choosing the right size for your airline's cabin or checked baggage rules saves fees and stress at the airport.",
+   "tips": [
+    "Check the exact dimensions including wheels and handle against your airline's limits; 20 inch is usually cabin size, 24 to 28 inch is checked.",
+    "Polycarbonate (PC) shells are lighter and more flexible than cheap ABS, which can crack.",
+    "Look for double spinner wheels, a sturdy telescopic handle and a built-in TSA lock."
+   ],
+   "avoid": "We avoid very cheap cases with thin shells and single wheels; with long shipping times, order well before your trip.",
+   "faq": [
+    [
+     "What size suitcase is allowed in the cabin?",
+     "Many airlines accept about 55 x 40 x 20 cm, often sold as 20 inch, but limits differ. Always check your airline's website before you buy."
+    ],
+    [
+     "PC or ABS: which is better?",
+     "Polycarbonate is usually lighter and more resistant to impacts. ABS is cheaper but more likely to crack under pressure."
+    ]
+   ]
+  }
+ },
+ "travelbp": {
+  "en": {
+   "title": "Travel backpacks at today's prices",
+   "desc": "Compare travel and anti-theft laptop backpacks at live AliExpress prices: size, laptop space and USB ports, explained honestly.",
+   "intro": "A good travel backpack carries your laptop, chargers and essentials in one bag that fits under the seat. Anti-theft models hide the zips against your back, which helps in crowded stations and markets.",
+   "tips": [
+    "Check the laptop compartment size in centimetres against your own laptop, not only the inch number.",
+    "A USB port is just a pass-through cable: you still need your own power bank inside the bag.",
+    "Look for water-resistant fabric, padded shoulder straps and a luggage strap to slide it over your suitcase handle."
+   ],
+   "avoid": "We avoid backpacks that are too big for your airline's personal item limit if you plan to fly with it as a free extra bag.",
+   "faq": [
+    [
+     "Does the USB port charge my phone by itself?",
+     "No. The port is only a cable to a power bank you put inside the bag. Without a power bank it does nothing."
+    ],
+    [
+     "Can a backpack count as my free personal item?",
+     "Often yes, if it fits the airline's personal item size, usually around 40 x 30 x 15 to 20 cm. Check your airline's limits."
+    ]
+   ]
+  },
+  "ar": {
+   "title": "حقائب الظهر للسفر بأسعار اليوم",
+   "desc": "قارن حقائب الظهر للسفر والمضادة للسرقة بأسعار حيّة من علي إكسبريس: الحجم ومكان الحاسوب ومنفذ USB، بشرح صادق.",
+   "intro": "حقيبة الظهر الجيدة للسفر تحمل حاسوبك وشواحنك وأغراضك الأساسية في حقيبة واحدة تدخل تحت المقعد. الموديلات المضادة للسرقة تُخفي السحّابات من جهة ظهرك، وهذا مفيد في المحطات والأسواق المزدحمة.",
+   "tips": [
+    "قارن مقاس جيب الحاسوب بالسنتيمتر مع حاسوبك أنت، لا برقم الإنش فقط.",
+    "منفذ USB مجرد كابل تمرير: ما زلت تحتاج بطارية محمولة خاصة بك داخل الحقيبة.",
+    "ابحث عن قماش مقاوم للماء، وأحزمة كتف مبطّنة، وشريط خلفي لتثبيتها على مقبض حقيبة السفر."
+   ],
+   "avoid": "نتجنّب الحقائب الكبيرة جداً على حدّ «الغرض الشخصي» في شركة طيرانك، إن كنت تنوي حملها مجاناً على متن الطائرة.",
+   "faq": [
+    [
+     "هل يشحن منفذ USB هاتفي وحده؟",
+     "لا. المنفذ مجرد كابل يصل إلى بطارية محمولة تضعها داخل الحقيبة، وبدونها لا يفعل شيئاً."
+    ],
+    [
+     "هل تُحسب حقيبة الظهر غرضاً شخصياً مجانياً؟",
+     "غالباً نعم، إن كانت ضمن مقاس الغرض الشخصي للشركة، وهو عادة نحو 40×30×15 إلى 20 سم. تحقّق من حدود شركة طيرانك."
+    ]
+   ]
+  },
+  "fr": {
+   "title": "Travel backpacks at today's prices",
+   "desc": "Compare travel and anti-theft laptop backpacks at live AliExpress prices: size, laptop space and USB ports, explained honestly.",
+   "intro": "A good travel backpack carries your laptop, chargers and essentials in one bag that fits under the seat. Anti-theft models hide the zips against your back, which helps in crowded stations and markets.",
+   "tips": [
+    "Check the laptop compartment size in centimetres against your own laptop, not only the inch number.",
+    "A USB port is just a pass-through cable: you still need your own power bank inside the bag.",
+    "Look for water-resistant fabric, padded shoulder straps and a luggage strap to slide it over your suitcase handle."
+   ],
+   "avoid": "We avoid backpacks that are too big for your airline's personal item limit if you plan to fly with it as a free extra bag.",
+   "faq": [
+    [
+     "Does the USB port charge my phone by itself?",
+     "No. The port is only a cable to a power bank you put inside the bag. Without a power bank it does nothing."
+    ],
+    [
+     "Can a backpack count as my free personal item?",
+     "Often yes, if it fits the airline's personal item size, usually around 40 x 30 x 15 to 20 cm. Check your airline's limits."
+    ]
+   ]
+  }
+ },
+ "packcubes": {
+  "en": {
+   "title": "Packing cubes at today's prices",
+   "desc": "Compare packing cube sets and suitcase organisers at live AliExpress prices, with honest tips to pack smarter.",
+   "intro": "Packing cubes are zipped pouches that sort clothes by type or by person, so your suitcase stays tidy and you find things without unpacking everything. Compression cubes also squeeze out extra room.",
+   "tips": [
+    "Sets with different sizes and a mesh window let you see what is inside each cube.",
+    "Compression cubes with a second zip save space but make the case heavier, so watch your weight limit.",
+    "Check the stitching and zips in buyer photos; cheap zips are the first thing to break."
+   ],
+   "avoid": "We avoid sets with many tiny pouches you will never use; three to six cubes cover most trips.",
+   "faq": [
+    [
+     "Do packing cubes really save space?",
+     "Normal cubes mostly keep things organised; compression cubes save real space. Rolling clothes inside them helps too."
+    ],
+    [
+     "How many packing cubes do I need?",
+     "For most trips, a set of three to six in mixed sizes is enough: one for tops, one for bottoms, one for underwear and small items."
+    ]
+   ]
+  },
+  "ar": {
+   "title": "منظّمات حقيبة السفر بأسعار اليوم",
+   "desc": "قارن أطقم منظّمات الحقيبة (Packing cubes) بأسعار حيّة من علي إكسبريس، مع نصائح صادقة لترتيب أذكى.",
+   "intro": "منظّمات الحقيبة أكياس بسحّاب تفرز الملابس حسب النوع أو حسب كل فرد، فتبقى حقيبتك مرتّبة وتجد ما تريد دون إفراغ كل شيء. المنظّمات الضاغطة توفّر مساحة إضافية أيضاً.",
+   "tips": [
+    "الأطقم بمقاسات مختلفة مع نافذة شبكية تريك ما في كل كيس.",
+    "المنظّمات الضاغطة بسحّاب ثانٍ توفّر المساحة لكنها تزيد الوزن، فانتبه لحدّ الوزن.",
+    "تفحّص الخياطة والسحّابات في صور المشترين؛ السحّاب الرخيص أول ما ينكسر."
+   ],
+   "avoid": "نتجنّب الأطقم التي فيها أكياس صغيرة كثيرة لن تستعملها؛ من 3 إلى 6 أكياس تكفي لمعظم الرحلات.",
+   "faq": [
+    [
+     "هل توفّر المنظّمات المساحة فعلاً؟",
+     "المنظّمات العادية للترتيب غالباً، أما الضاغطة فتوفّر مساحة حقيقية. لفّ الملابس داخلها يساعد أيضاً."
+    ],
+    [
+     "كم منظّماً أحتاج؟",
+     "لمعظم الرحلات يكفي طقم من 3 إلى 6 بمقاسات مختلفة: واحد للقمصان، وواحد للسراويل، وواحد للملابس الداخلية والأغراض الصغيرة."
+    ]
+   ]
+  },
+  "fr": {
+   "title": "Packing cubes at today's prices",
+   "desc": "Compare packing cube sets and suitcase organisers at live AliExpress prices, with honest tips to pack smarter.",
+   "intro": "Packing cubes are zipped pouches that sort clothes by type or by person, so your suitcase stays tidy and you find things without unpacking everything. Compression cubes also squeeze out extra room.",
+   "tips": [
+    "Sets with different sizes and a mesh window let you see what is inside each cube.",
+    "Compression cubes with a second zip save space but make the case heavier, so watch your weight limit.",
+    "Check the stitching and zips in buyer photos; cheap zips are the first thing to break."
+   ],
+   "avoid": "We avoid sets with many tiny pouches you will never use; three to six cubes cover most trips.",
+   "faq": [
+    [
+     "Do packing cubes really save space?",
+     "Normal cubes mostly keep things organised; compression cubes save real space. Rolling clothes inside them helps too."
+    ],
+    [
+     "How many packing cubes do I need?",
+     "For most trips, a set of three to six in mixed sizes is enough: one for tops, one for bottoms, one for underwear and small items."
+    ]
+   ]
+  }
+ },
+ "tsalock": {
+  "en": {
+   "title": "TSA luggage locks at today's prices",
+   "desc": "Compare TSA-approved luggage locks at live AliExpress prices: combination, cable and key models explained.",
+   "intro": "A TSA lock can be opened by airport security in the United States with a master key, so your bag is checked without the lock being cut. It also keeps zips closed against casual theft on any trip.",
+   "tips": [
+    "Look for the red diamond TSA logo on the lock itself, not only in the title.",
+    "Three-digit combination locks avoid losing a key; set your code before the trip and write it down somewhere safe.",
+    "Cable locks fit more zip types than short shackles."
+   ],
+   "avoid": "We avoid expecting a small luggage lock to stop a determined thief; it is a deterrent and keeps zips closed.",
+   "faq": [
+    [
+     "Do I need a TSA lock outside the United States?",
+     "It is only required to avoid cut locks on flights to or through the US, but it is a practical lock for any trip."
+    ],
+    [
+     "How do I set the code on a combination lock?",
+     "Most models have a small reset button or a shackle position for changing the code. Follow the steps in the manual, test it twice before locking your bag."
+    ]
+   ]
+  },
+  "ar": {
+   "title": "أقفال الحقائب TSA بأسعار اليوم",
+   "desc": "قارن أقفال الحقائب المعتمدة من TSA بأسعار حيّة من علي إكسبريس: بالأرقام وبالكابل وبالمفتاح.",
+   "intro": "قفل TSA يمكن لأمن المطار في الولايات المتحدة فتحه بمفتاح رئيسي، فتُفحص حقيبتك دون كسر القفل. وهو يبقي السحّابات مغلقة ضد السرقة العابرة في أي رحلة.",
+   "tips": [
+    "ابحث عن شعار TSA (المعيّن الأحمر) على القفل نفسه، لا في العنوان فقط.",
+    "الأقفال بثلاثة أرقام تُغنيك عن المفتاح الذي قد يضيع؛ اضبط رمزك قبل السفر واحفظه في مكان آمن.",
+    "أقفال الكابل تناسب أنواعاً أكثر من السحّابات مقارنة بالأقفال القصيرة."
+   ],
+   "avoid": "نتجنّب الظن بأن قفل الحقيبة الصغير يوقف سارقاً مصمّماً؛ هو رادع ويبقي السحّابات مغلقة.",
+   "faq": [
+    [
+     "هل أحتاج قفل TSA خارج الولايات المتحدة؟",
+     "هو مطلوب فقط لتجنّب كسر القفل في الرحلات إلى أمريكا أو عبرها، لكنه قفل عملي لأي سفر."
+    ],
+    [
+     "كيف أضبط الرمز في القفل الرقمي؟",
+     "معظم الأقفال فيها زر صغير لإعادة الضبط أو وضعية خاصة لتغيير الرمز. اتّبع خطوات الدليل وجرّب الرمز مرتين قبل قفل حقيبتك."
+    ]
+   ]
+  },
+  "fr": {
+   "title": "TSA luggage locks at today's prices",
+   "desc": "Compare TSA-approved luggage locks at live AliExpress prices: combination, cable and key models explained.",
+   "intro": "A TSA lock can be opened by airport security in the United States with a master key, so your bag is checked without the lock being cut. It also keeps zips closed against casual theft on any trip.",
+   "tips": [
+    "Look for the red diamond TSA logo on the lock itself, not only in the title.",
+    "Three-digit combination locks avoid losing a key; set your code before the trip and write it down somewhere safe.",
+    "Cable locks fit more zip types than short shackles."
+   ],
+   "avoid": "We avoid expecting a small luggage lock to stop a determined thief; it is a deterrent and keeps zips closed.",
+   "faq": [
+    [
+     "Do I need a TSA lock outside the United States?",
+     "It is only required to avoid cut locks on flights to or through the US, but it is a practical lock for any trip."
+    ],
+    [
+     "How do I set the code on a combination lock?",
+     "Most models have a small reset button or a shackle position for changing the code. Follow the steps in the manual, test it twice before locking your bag."
+    ]
+   ]
+  }
+ },
+ "neckpillow": {
+  "en": {
+   "title": "Travel neck pillows at today's prices",
+   "desc": "Compare memory foam and inflatable travel neck pillows at live AliExpress prices, with honest comfort tips.",
+   "intro": "A travel neck pillow supports your head so you can rest on planes, buses and long car trips without waking up with a stiff neck. Memory foam is the most comfortable; inflatable pillows pack the smallest.",
+   "tips": [
+    "Memory foam with a removable, washable cover is the most comfortable choice for long trips.",
+    "Inflatable models fold to the size of a hand, which suits light packers.",
+    "Look for a raised chin support or a strap that clips to the seat if your head tends to fall forward."
+   ],
+   "avoid": "We avoid pillows that are too thick for your neck length, as they push your head forward instead of supporting it.",
+   "faq": [
+    [
+     "Memory foam or inflatable: which is better?",
+     "Memory foam is usually more comfortable; inflatable pillows take almost no space. Choose by how you travel."
+    ],
+    [
+     "Why does my head still fall forward?",
+     "Classic U-shaped pillows mostly support the sides. Models with chin support or a front strap help more if you sleep upright."
+    ]
+   ]
+  },
+  "ar": {
+   "title": "وسائد الرقبة للسفر بأسعار اليوم",
+   "desc": "قارن وسائد الرقبة للسفر من الإسفنج الذكي والقابلة للنفخ بأسعار حيّة من علي إكسبريس، مع نصائح صادقة للراحة.",
+   "intro": "وسادة الرقبة تسند رأسك لترتاح في الطائرة والحافلة ورحلات السيارة الطويلة دون أن تستيقظ برقبة متصلّبة. الإسفنج الذكي (Memory foam) هو الأريح، والقابلة للنفخ هي الأصغر عند الحمل.",
+   "tips": [
+    "الإسفنج الذكي مع غطاء قابل للنزع والغسل هو الخيار الأريح للرحلات الطويلة.",
+    "الوسائد القابلة للنفخ تُطوى بحجم كف اليد، وتناسب من يسافر بأغراض قليلة.",
+    "ابحث عن سند مرتفع للذقن أو شريط يُثبَّت بالمقعد إن كان رأسك يميل إلى الأمام."
+   ],
+   "avoid": "نتجنّب الوسائد السميكة جداً على طول رقبتك، لأنها تدفع رأسك إلى الأمام بدل أن تسنده.",
+   "faq": [
+    [
+     "أيهما أفضل: الإسفنج الذكي أم القابلة للنفخ؟",
+     "الإسفنج الذكي أريح عادة، والقابلة للنفخ لا تأخذ مساحة تقريباً. اختر حسب طريقة سفرك."
+    ],
+    [
+     "لماذا يميل رأسي إلى الأمام رغم الوسادة؟",
+     "الوسائد التقليدية على شكل U تسند الجانبين أساساً. الموديلات بسند للذقن أو بشريط أمامي تساعد أكثر إن كنت تنام جالساً."
+    ]
+   ]
+  },
+  "fr": {
+   "title": "Travel neck pillows at today's prices",
+   "desc": "Compare memory foam and inflatable travel neck pillows at live AliExpress prices, with honest comfort tips.",
+   "intro": "A travel neck pillow supports your head so you can rest on planes, buses and long car trips without waking up with a stiff neck. Memory foam is the most comfortable; inflatable pillows pack the smallest.",
+   "tips": [
+    "Memory foam with a removable, washable cover is the most comfortable choice for long trips.",
+    "Inflatable models fold to the size of a hand, which suits light packers.",
+    "Look for a raised chin support or a strap that clips to the seat if your head tends to fall forward."
+   ],
+   "avoid": "We avoid pillows that are too thick for your neck length, as they push your head forward instead of supporting it.",
+   "faq": [
+    [
+     "Memory foam or inflatable: which is better?",
+     "Memory foam is usually more comfortable; inflatable pillows take almost no space. Choose by how you travel."
+    ],
+    [
+     "Why does my head still fall forward?",
+     "Classic U-shaped pillows mostly support the sides. Models with chin support or a front strap help more if you sleep upright."
+    ]
+   ]
+  }
  }
 }

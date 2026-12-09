@@ -6,6 +6,8 @@ CATS5 = [("tvbox","📺","تي في بوكس","TV boxes"),("laptop","💻","حو
          ("tablet","📲","تابلت","Tablets"),("inkjet","🖨️","طابعات","Printers")]
 
 def hero_v13(lang, search_html, url, fallback):
+    import json as _j, os as _o
+    NSEC = len(_j.load(open(_o.path.join(_o.path.dirname(_o.path.abspath(__file__)), "catpages.json"), encoding="utf-8")))
     """fallback: list of up to 3 dicts {img, name, cat} from the reviewed picks (shown until /api/today loads)."""
     ar = lang == "ar"
     L = (lambda a, b: a if ar else b)
@@ -18,13 +20,13 @@ def hero_v13(lang, search_html, url, fallback):
     return f"""<div class="hx">
 <div class="hx-txt">
  <span class="hx-eyebrow"><i class="hx-dot" aria-hidden="true"></i>{e(L("أسعار حيّة من علي إكسبريس · تتحدث كل ساعة","Live AliExpress prices · updated hourly"))}</span>
- <h1 class="hx-h">{e(L("أفضل التقنية من علي إكسبريس،","The best tech on AliExpress,"))}<br><span class="hx-grad">{e(L("مختارة لك بالأرقام.","picked for you by the numbers."))}</span></h1>
+ <h1 class="hx-h">{e(L("اختيارات ذكية لحياتك:","Smart picks for your life:"))}<br><span class="hx-grad">{e(L("تقنية، صحة وسفر، مختارة بالأرقام.","tech, health and travel, picked by the numbers."))}</span></h1>
  <p class="hx-p">{e(L("نقارن التقييم والمبيعات والسعر الحقيقي، ونقول لك بصدق لمن يناسب كل منتج ولمن لا يناسب.","We compare real ratings, sales and prices, and tell you honestly who each product suits, and who it does not."))}</p>
  {search_html}
  <nav class="hx-cats" aria-label="{e(L("أقسام سريعة","Quick sections"))}">{cats}</nav>
  <ul class="hx-stats">
   <li><b>85%+</b><span>{e(L("حدّ أدنى للتقييم","minimum rating"))}</span></li>
-  <li><b>72</b><span>{e(L("قسماً تقنياً","tech sections"))}</span></li>
+  <li><b>{NSEC}</b><span>{e(L("قسماً","sections"))}</span></li>
   <li><b>3</b><span>{e(L("لغات","languages"))}</span></li>
   <li><b>24/7</b><span>{e(L("أسعار محدّثة","fresh prices"))}</span></li>
  </ul>

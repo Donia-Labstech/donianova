@@ -48,7 +48,8 @@ def overlays(lang):
 <li><i aria-hidden="true">🔥</i><div><b>{e(L('الأكثر رواجاً','Trending'))}</b><span>{e(L('ما يطلبه الناس الآن، بأسعار تتحدث كل ساعة','What people want now, prices refreshed hourly'))}</span></div></li>
 <li><i aria-hidden="true">💯</i><div><b>{e(L('بصدق','Honestly'))}</b><span>{e(L('نذكر العيوب ولمن لا يناسب المنتج','We name the downsides and who it does not suit'))}</span></div></li></ul>
 <div class="wc-b"><a class="btn btn-gold" href="/{lang}/#hot" data-close>{e(L('🔥 شاهد الأكثر طلباً','🔥 See the most wanted'))}</a><button type="button" class="btn btn-ghost" data-close>{e(L('ابدأ التصفح','Start browsing'))}</button></div>
-<small class="wc-new">{e(L('💡 جديد: ابحث بصورة المنتج أو بالكاميرا 📷','💡 New: search with a product photo or your camera 📷'))}</small>
+<p class="wc-lang" id="wl-lang" hidden></p>
+<small class="wc-new">{e(L('💡 جديد: ابحث بصوتك 🎙️ أو بصورة المنتج 📷، واسأل نوفا ليجيبك بالصوت 🔊','💡 New: search by voice 🎙️ or with a product photo 📷, and Nova can read its answers aloud 🔊'))}</small>
 </div></div>"""
     imgs = f"""<div class="ovl" id="imgs" hidden role="dialog" aria-modal="true" aria-labelledby="imgs-h"><div class="ovl-card imgs-card">
 <button type="button" class="ovl-x" data-close aria-label="{e(L('إغلاق','Close'))}">×</button>
@@ -64,7 +65,8 @@ def overlays(lang):
 <span hidden id="imgs-s-done">{e(L('هذا ما نراه في صورتك، اختر الأقرب:','This is what we see in your photo. Pick the closest:'))}</span>
 <span hidden id="imgs-s-fail">{e(L('لم نتمكن من التعرّف على الصورة. اكتب اسم المنتج وسنبحث لك.','We could not recognise this photo. Type the product name and we will search for you.'))}</span>
 </div></div>"""
-    return welcome + imgs
+    back = f"""<div class="wb" id="wb" hidden role="status"><span class="wb-i" aria-hidden="true">👋</span><div><b>{e(L('مرحباً بعودتك','Welcome back'))}</b><span>{e(L('تجدّد اختيار اليوم والعروض منذ زيارتك الأخيرة.','Today’s pick and deals were refreshed since your last visit.'))}</span></div><a class="btn btn-gold" href="/{lang}/#hot">{e(L('شاهد الجديد','See what’s new'))}</a><button type="button" class="wb-x" aria-label="{e(L('إغلاق','Close'))}">×</button></div>"""
+    return welcome + imgs + back
 
 def imgbtn(lang):
     t = "ابحث بالصورة أو الكاميرا" if lang == "ar" else "Search by photo or camera"
@@ -83,9 +85,29 @@ V10_JS = r"""
   });
   document.addEventListener('keydown',function(ev){if(ev.key==='Escape')document.querySelectorAll('.ovl.in').forEach(close)});
 
-  /* welcome: once per browser */
+  /* welcome: first visit (with a language offer when the phone speaks another of our languages);
+     returning visitors (6h+ later) get a small "welcome back" note instead */
   var W=$('welcome');
-  try{ if(W && !localStorage.getItem('dn-wel') && !/[?&]q=/.test(location.search)){ setTimeout(function(){open(W)},1400); localStorage.setItem('dn-wel','1'); } }catch(e){}
+  try{
+    var seen=localStorage.getItem('dn-wel'), last=+localStorage.getItem('dn-last')||0, now=Date.now();
+    var nav=(navigator.language||'').slice(0,2), want=(nav==='ar'||nav==='fr')?nav:'en';
+    if(W && !seen && !/[?&]q=/.test(location.search)){
+      if(want!==LG && !localStorage.getItem('dn-lang')){
+        var LT={ar:['تفضّل الموقع بالعربية؟','العربية'],fr:['Vous préférez le site en français ?','Français'],en:['Prefer the site in English?','English']}[want];
+        var wl=$('wl-lang'), a=document.createElement('a');
+        a.href=location.pathname.replace(/^\/(ar|en|fr)\//,'/'+want+'/')+location.search; a.textContent='🌐 '+LT[1]; a.lang=want;
+        a.addEventListener('click',function(){try{localStorage.setItem('dn-lang',want)}catch(e){}});
+        var sp=document.createElement('span'); sp.textContent=LT[0]; sp.lang=want; wl.appendChild(sp); wl.appendChild(a); wl.hidden=false;
+      }
+      setTimeout(function(){open(W)},1400); localStorage.setItem('dn-wel','1');
+    } else if(seen && last && now-last>6*36e5){
+      var B=$('wb');
+      if(B){ setTimeout(function(){B.hidden=false;requestAnimationFrame(function(){B.classList.add('in')})},1600);
+        var hide=function(){B.classList.remove('in');setTimeout(function(){B.hidden=true},300)};
+        B.querySelector('.wb-x').addEventListener('click',hide); setTimeout(hide,12000); }
+    }
+    localStorage.setItem('dn-last',String(now));
+  }catch(e){}
 
   /* most wanted */
   var grid=$('hotGrid'), tpl=$('hotTpl'), data=[];
@@ -224,6 +246,13 @@ V10_JS = r"""
 """
 
 CSS_V10 = r"""
+.wc-lang{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:center;margin:14px 0 0;padding:10px 12px;border-radius:14px;background:rgba(255,207,92,.1);border:1px solid rgba(255,207,92,.35);font-size:14px}
+.wc-lang a{font-weight:800;color:var(--gold,#ffcf5c);text-decoration:none}
+.wb{position:fixed;inset-inline:12px;bottom:14px;z-index:60;max-width:520px;margin:0 auto;display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:18px;background:var(--surface,#151a30);border:1px solid var(--line,#2a3050);box-shadow:0 18px 50px rgba(0,0,0,.35);transform:translateY(130%);opacity:0;transition:transform .35s ease,opacity .35s ease}
+.wb.in{transform:none;opacity:1}.wb-i{font-size:26px}.wb div{flex:1;display:grid;gap:2px;font-size:13px}.wb div b{font-size:15px}
+.wb .btn{white-space:nowrap;padding:8px 12px;font-size:13px}.wb-x{background:none;border:0;color:inherit;font-size:22px;cursor:pointer;opacity:.7}
+@media (max-width:480px){.wb{flex-wrap:wrap}.wb .btn{flex:1;text-align:center}}
+@media (max-width:760px){.wb{bottom:calc(86px + env(safe-area-inset-bottom))}}
 /* ---------- v10 ---------- */
 .imgs-btn{flex:none;display:inline-grid;place-items:center;width:40px;height:40px;border-radius:12px;border:0;cursor:pointer;background:rgba(124,92,255,.12);color:var(--violet,#6B4BEF);transition:transform .2s,background .2s}
 .imgs-btn:hover{transform:scale(1.07);background:rgba(124,92,255,.22)}

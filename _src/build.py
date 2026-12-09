@@ -176,12 +176,12 @@ footer{background:linear-gradient(165deg,#1B1155,var(--night) 60%,#07041A);paddi
 UI = {
  "en": dict(dir="ltr", other="ar", label="EN", home="Home", view="View on AliExpress", details="Details",
             best="Best for", back="All picks", related="More picks in", disc_short="Affiliate link: we may earn a small commission at no extra cost to you.",
-            site_title="DoniaNova — The best of tech: top-rated, best-selling, live prices",
-            site_desc="Only the top-rated, best-selling and trending tech from AliExpress, honestly reviewed, with live prices. In Arabic, English and French."),
+            site_title="DoniaNova — Smart picks for your life: top-rated, best-selling, live prices",
+            site_desc="Only the top-rated, best-selling and trending tech, health and travel gear from AliExpress, honestly reviewed, with live prices. In Arabic, English and French."),
  "ar": dict(dir="rtl", other="en", label="عربي", home="الرئيسية", view="عرض على علي إكسبريس", details="التفاصيل",
             best="الأنسب لـ", back="كل المختارات", related="مختارات أخرى في", disc_short="رابط عمولة: قد نحصل على عمولة صغيرة دون أي تكلفة إضافية عليك.",
-            site_title="دنيا نوفا | أفضل التقنية: الأعلى تقييماً والأكثر مبيعاً بأسعار حيّة",
-            site_desc="نعرض لك فقط الأعلى تقييماً والأكثر مبيعاً والأكثر رواجاً من تقنيات علي إكسبريس، بمراجعة صادقة وأسعار حيّة. بالعربية والإنجليزية والفرنسية."),
+            site_title="دنيا نوفا | اختيارات ذكية لحياتك: الأعلى تقييماً والأكثر مبيعاً بأسعار حيّة",
+            site_desc="نعرض لك فقط الأعلى تقييماً والأكثر مبيعاً والأكثر رواجاً من التقنية والصحة والسفر على علي إكسبريس، بمراجعة صادقة وأسعار حيّة. بالعربية والإنجليزية والفرنسية."),
 }
 
 def _L(lang):
@@ -241,7 +241,7 @@ def head(lang, title, desc, path, image=None, jsonld=None):
 <body>
 """
 
-WORLD_TONE = ["rose","violet","gold","cyan","teal","violet","gold","rose","blue","blue","blue","gold"]
+WORLD_TONE = ["rose","violet","gold","cyan","teal","violet","gold","rose","blue","blue","blue","teal","gold"]
 def worlds(lang):
     out = []
     for i,(g,items) in enumerate(DEALS_T[_L(lang)]["tabs"]):
@@ -354,6 +354,7 @@ def card(p, lang):
   </div>
 </article>"""
 
+from v14 import VOICE_JS, CSS_VOICE
 from v10 import hot_section, promise_band, overlays, imgbtn, V10_JS, CSS_V10, promo_bar, PROMO_JS, CSS_PROMO, CSS_GLOW
 from catcards import CARD
 from v11 import devices_band, ph_rotator, V11_JS, CSS_V11
@@ -607,7 +608,8 @@ DEALS_T = {
          ("📽️ العرض (داتاشو)",[("projector","بروجكتور داتاشو"),("projscreen","شاشات العرض"),("hdmiwifi","HDMI لاسلكي"),("monitor","شاشات محمولة"),("doccam","كاميرا المستندات")]),
          ("🎙️ التسجيل والتصوير",[("recorder","مسجّل صوت"),("ringlight","إضاءة وحامل"),("gimbal","مثبّت الهاتف"),("actioncam","كاميرا أكشن")]),
          ("🌐 الترجمة",[("translator","جهاز ترجمة فورية"),("transbuds","سماعات الترجمة"),("scanpen","قلم الترجمة الماسح")]),
-         ("✈️ السفر",[("travel","محوّلات السفر"),("luggage","ميزان الحقائب"),("organizer","منظّم الإلكترونيات")])],
+         ("🩺 الصحة والعافية",[("bpmonitor","أجهزة قياس الضغط"),("scale","موازين ذكية"),("oximeter","مقياس الأكسجين"),("thermo","موازين الحرارة"),("posture","مصحّح وضعية الظهر"),("flosser","منظّف الأسنان المائي"),("eyemassager","مدلّك العين"),("massager","مسدس التدليك"),("toothbrush","فرشاة أسنان كهربائية")]),
+         ("✈️ السفر والحقائب",[("suitcase","حقائب السفر"),("travelbp","حقائب الظهر للسفر"),("packcubes","منظّمات الحقيبة"),("tsalock","أقفال الحقائب TSA"),("neckpillow","وسائد السفر"),("travel","محوّلات السفر"),("luggage","ميزان الحقائب"),("organizer","منظّم الإلكترونيات")])],
    loading="جارٍ تحميل العروض…", fail="تعذّر تحميل العروض الآن. جرّب بعد قليل، أو تصفّح مختاراتنا.", empty="لا توجد عروض في هذا القسم حالياً.",
    go="🛒 اشترِ الآن", sold="بيع", updated="آخر تحديث", back="← مختاراتنا المراجَعة",
    sph="ابحث عن أي منتج: قارئ باركود، SSD 1TB، داتاشو…", sbtn="ابحث",
@@ -624,7 +626,8 @@ DEALS_T = {
          ("📽️ Display & projection",[("projector","Projectors"),("projscreen","Projector screens"),("hdmiwifi","Wireless HDMI"),("monitor","Portable monitors"),("doccam","Document cameras")]),
          ("🎙️ Recording & camera",[("recorder","Voice recorders"),("ringlight","Ring lights"),("gimbal","Phone gimbals"),("actioncam","Action cameras")]),
          ("🌐 Translation",[("translator","AI translators"),("transbuds","Translation earbuds"),("scanpen","Translation pens")]),
-         ("✈️ Travel",[("travel","Travel adapters"),("luggage","Luggage scales"),("organizer","Tech organizers")])],
+         ("🩺 Health & wellness",[("bpmonitor","Blood pressure monitors"),("scale","Smart scales"),("oximeter","Pulse oximeters"),("thermo","Thermometers"),("posture","Posture correctors"),("flosser","Water flossers"),("eyemassager","Eye massagers"),("massager","Massage guns"),("toothbrush","Electric toothbrushes")]),
+         ("✈️ Travel & bags",[("suitcase","Suitcases"),("travelbp","Travel backpacks"),("packcubes","Packing cubes"),("tsalock","TSA luggage locks"),("neckpillow","Travel neck pillows"),("travel","Travel adapters"),("luggage","Luggage scales"),("organizer","Tech organizers")])],
    loading="Loading deals…", fail="Deals could not load right now. Try again shortly, or browse our picks.", empty="No deals in this section right now.",
    go="🛒 Buy now", sold="sold", updated="Updated", back="← Our reviewed picks",
    sph="Search any product: barcode scanner, 1TB SSD, projector…", sbtn="Search",
@@ -642,6 +645,7 @@ def deals(lang):
     names = {k:n for _,items in d["tabs"] for k,n in items}
     icons = {k:ic for ic,_,k in HOME_CATS[_L(lang)][2]}
     icons.update({"wcombo":"⌨️","btreceiver":"📻","wifi":"📶","smartring":"💍","dashcam":"📹","seccam":"🛡️","ledstrip":"🌈","carvac":"🧹","gamepad":"🎮","massager":"💆","trimmer":"✂️","toothbrush":"🪥","neckfan":"🌀","smartphone":"📱","rugged":"🛡️","tablet":"📲","kidstab":"🧸","ereader":"📖","laptop":"💻","minipc":"🖥️","tvbox":"📺","tvstick":"📡","airmouse":"🎛️","inkjet":"🖨️","a4print":"📄","photoprn":"🖼️","labelprn":"🏷️"})
+    icons.update({"bpmonitor": "🩺", "scale": "⚖️", "oximeter": "🫁", "thermo": "🌡️", "posture": "🧍", "flosser": "💧", "eyemassager": "😌", "suitcase": "🧳", "travelbp": "🎒", "packcubes": "🧩", "tsalock": "🔐", "neckpillow": "😴"})
     B = {"ar":{"off":"خصم","best":"⭐ الأكثر مبيعاً","top":"👍 تقييم","save":"وفّر","cdT":"تخفيضات 11.11 تبدأ خلال","cdS":"جهّز سلّتك الآن، الأسعار تنخفض في موعدها","liveT":"تخفيضات 11.11 جارية الآن 🎉","liveS":"حتى 18 نوفمبر، اغتنم الفرصة قبل انتهائها","d":"ي","h":"س","m":"د","s":"ث"},
          "en":{"off":"off","best":"⭐ Best seller","top":"👍 Rated","save":"Save","cdT":"11.11 sale starts in","cdS":"Fill your cart now, prices drop on time","liveT":"11.11 sale is live 🎉","liveS":"Until Nov 18, grab it before it ends","d":"d","h":"h","m":"m","s":"s"}}[_L(lang)]
     cfg = json.dumps({"lang":lang,"go":d["go"],"hooks":hooks,"tones":tones,"names":names,"icons":icons,"B":B,"sold":d["sold"],"fail":d["fail"],"empty":d["empty"],"loading":d["loading"],"updated":d["updated"],"home":url(lang),"S":d["S"]}, ensure_ascii=False)
@@ -1324,7 +1328,7 @@ JS = """
 """
 
 ROOT = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DoniaNova — The best of tech: top-rated, best-selling, live prices</title>
+<title>DoniaNova — Smart picks for your life: top-rated, best-selling, live prices</title>
 <meta name="description" content="{e(UI['en']['site_desc'])}">
 <link rel="canonical" href="{BASE}/en/">
 <link rel="alternate" hreflang="en" href="{BASE}/en/"><link rel="alternate" hreflang="ar" href="{BASE}/ar/"><link rel="alternate" hreflang="fr" href="{BASE}/fr/"><link rel="alternate" hreflang="x-default" href="{BASE}/en/">
@@ -1345,7 +1349,7 @@ def main():
     write("deals.js", DEALS_JS); shutil.copytree("api", os.path.join(OUT, "api"))
     cat = [{"slug":p["slug"],"cat":p["cat"],"ar":{"name":p["ar"][0],"why":p["ar"][1],"best":p["ar"][2]},"en":{"name":p["en"][0],"why":p["en"][1],"best":p["en"][2]}} for p in PRODUCTS]
     write("api/_catalog.js", "module.exports = " + json.dumps(cat, ensure_ascii=False, indent=1) + ";\n")
-    write("style.css", CSS + CSS_V4 + CSS_V5 + CSS_V6 + CSS_V7 + CSS_V8 + CSS_V9 + CSS_V10 + CSS_PROMO + CSS_GLOW + CSS_V11 + CSS_CAT + CSS_FOOT + CSS_HERO + "\n@media (max-width:560px){.lang a{padding:4px 7px;font-size:12px}.lang{gap:0;padding:2px}.tright{gap:6px}}\n@media (max-width:380px){.lang a{padding:4px 6px}}\n"); write("site.js", JS + NOVA_JS + TILT_JS + NAV_JS + V10_JS + PROMO_JS + V11_JS + HERO_JS); shutil.copy("promos.json", os.path.join(OUT, "promos.json")); shutil.copy("labels.json", os.path.join(OUT, "img", "labels.json")); write("favicon.svg", FAVICON); write("index.html", ROOT)
+    write("style.css", CSS + CSS_V4 + CSS_V5 + CSS_V6 + CSS_V7 + CSS_V8 + CSS_V9 + CSS_V10 + CSS_PROMO + CSS_GLOW + CSS_V11 + CSS_CAT + CSS_FOOT + CSS_HERO + CSS_VOICE + "\n@media (max-width:560px){.lang a{padding:4px 7px;font-size:12px}.lang{gap:0;padding:2px}.tright{gap:6px}}\n@media (max-width:380px){.lang a{padding:4px 6px}}\n"); write("site.js", JS + NOVA_JS + TILT_JS + NAV_JS + V10_JS + PROMO_JS + V11_JS + HERO_JS + VOICE_JS); shutil.copy("promos.json", os.path.join(OUT, "promos.json")); shutil.copy("labels.json", os.path.join(OUT, "img", "labels.json")); write("favicon.svg", FAVICON); write("index.html", ROOT)
     for g in os.listdir("."):
         if g.startswith("google") and g.endswith(".html"): shutil.copy(g, os.path.join(OUT, g))
     urls = []
@@ -1378,7 +1382,7 @@ def main():
     dump_missing()
     with open(os.path.join(OUT,"api","_names.js"),"w",encoding="utf-8") as f: f.write("module.exports = "+json.dumps(names,ensure_ascii=False)+";\n")
     write("vercel.json", json.dumps({"cleanUrls": False, "trailingSlash": True, "redirects": [{"source": "/_src/:path*", "destination": "/", "permanent": False}, {"source": "/_build/:path*", "destination": "/", "permanent": False}, {"source": "/_cat/:path*", "destination": "/", "permanent": False}],
-        "rewrites":[{"source":"/daily.xml","destination":"/api/feed"},{"source":"/:lang(ar|en|fr)/c/:niche([a-z0-9]+)/","destination":"/api/cat?lang=:lang&niche=:niche"}],
+        "rewrites":[{"source":"/go","destination":"/api/feed?go=1"},{"source":"/daily.xml","destination":"/api/feed"},{"source":"/:lang(ar|en|fr)/c/:niche([a-z0-9]+)/","destination":"/api/cat?lang=:lang&niche=:niche"}],
         "functions":{"api/telegram.js":{"maxDuration":60},"api/cat.js":{"includeFiles":"_cat/**","maxDuration":30}},
         "crons":[{"path":"/api/telegram?daily=1","schedule":"30 7 * * *"},{"path":"/api/indexnow","schedule":"0 6 * * 1"}],
         "headers":[{"source":"/img/(.*)","headers":[{"key":"Cache-Control","value":"public, max-age=604800"}]}]}, indent=1))
