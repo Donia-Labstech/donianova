@@ -10151,147 +10151,6 @@
    ]
   }
  },
- "bpmonitor": {
-  "en": {
-   "title": "Home blood pressure monitors at today's prices",
-   "desc": "Compare upper-arm blood pressure monitors at live AliExpress prices: cuff size, memory and validation, explained honestly.",
-   "intro": "A home blood pressure monitor lets you take readings at the same time each day and show the history to your doctor. Upper-arm models are generally more reliable than wrist models. These are consumer devices for tracking at home, not a diagnosis: share unusual readings with your doctor.",
-   "tips": [
-    "Choose an upper-arm model and check the cuff range fits your arm circumference; a wrong cuff size is the most common cause of wrong readings.",
-    "Look for clear memory for two users, averages of several readings and an irregular heartbeat indicator.",
-    "Prefer models that state clinical validation (for example ESH or AAMI) in the listing and ask the seller if it is not clear."
-   ],
-   "avoid": "We avoid wrist and finger models with no validation information, and we never treat a home reading as a diagnosis.",
-   "faq": [
-    [
-     "Is an upper-arm or wrist monitor better?",
-     "Upper-arm monitors are usually more accurate and are what most doctors recommend for home use. Wrist models are smaller but more sensitive to arm position."
-    ],
-    [
-     "How do I get a reliable reading at home?",
-     "Sit quietly for five minutes, keep your back supported and arm at heart level, and do not talk. Take two readings a minute apart and note the average."
-    ]
-   ],
-   "more": [
-    [
-     "Who it is for (and who should skip it)",
-     [
-      "A home monitor suits anyone whose doctor has asked them to track blood pressure between visits, people adjusting to a new routine who want a record over weeks, and anyone who feels anxious in a clinic and wants calmer readings at home. It also helps family members who check an older relative's readings regularly.",
-      "Skip it if you need a one-off measurement, if you want a device to diagnose or treat anything, or if you cannot commit to sitting still for a few minutes twice a day. A monitor only helps when readings are taken consistently and shared with a clinician who can interpret them."
-     ]
-    ],
-    [
-     "The specs that really matter and how to read them on a product page",
-     [
-      "Cuff range is the first number to check. Listings usually state a circumference range in centimetres; measure your upper arm midway and confirm you fall inside it, not at the edge. A cuff that is too small often reads high, and one that is too large can read low, so the range matters more than the brand.",
-      "Memory and averaging are the next useful details. Two-user memory helps households where two people track readings, and averaging over several stored readings smooths out single odd results. An irregular heartbeat indicator is a flag to repeat the reading and mention it to a doctor, not a diagnosis on its own.",
-      "Look at how the listing describes validation and power. A clear statement of clinical validation plus a model number you can check is more useful than a logo alone. Check whether it runs on batteries, mains power or both, since a mains adapter is often sold separately, and confirm the display shows systolic, diastolic and pulse together."
-     ]
-    ],
-    [
-     "Common mistakes buyers make and how to avoid them",
-     [
-      "The most common mistake is ordering before measuring the arm, then discovering the cuff does not fit. Others buy a wrist model for convenience and later find readings vary with hand position. Read the listing's cuff range, box contents and power source carefully, and message the seller before ordering if the validation or included accessories are unclear.",
-      "On shipping and returns, check the estimated delivery window and whether the seller accepts returns in your country, because returning a medical-style device can be restricted. Keep the packaging until you have tested the monitor against a clinic reading. Treat unusually cheap listings with vague specs and no model number as a warning sign rather than a bargain."
-     ]
-    ]
-   ],
-   "faq2": [
-    [
-     "Do I need to calibrate a new blood pressure monitor?",
-     "Most home monitors do not have a user calibration step. A practical check is to take your device to a clinic visit and compare a reading taken there with your own, minutes apart. If the two differ a lot, ask your doctor before relying on the home numbers."
-    ],
-    [
-     "Can two people use the same blood pressure monitor?",
-     "Yes, if the model has two-user memory or you keep separate written logs. Sharing one cuff is fine as long as it fits both arms; the reading is stored per user, so each person's history stays separate. Without that feature, record readings manually."
-    ],
-    [
-     "Why do my readings change so much between measurements?",
-     "Blood pressure moves constantly with posture, talking, stress, caffeine and how long you rested. That is why guidelines suggest sitting quietly first and averaging two or three readings a minute apart. A single high number is less meaningful than a pattern over days."
-    ]
-   ]
-  },
-  "ar": {
-   "title": "أجهزة قياس ضغط الدم المنزلية بأسعار اليوم",
-   "desc": "قارن أجهزة قياس الضغط من الذراع بأسعار حيّة من علي إكسبريس: مقاس الكُم والذاكرة والاعتماد، بشرح صادق.",
-   "intro": "جهاز قياس الضغط المنزلي يساعدك على أخذ القراءات في الوقت نفسه كل يوم وعرض سجلّها على طبيبك. أجهزة الذراع العلوية أدق عموماً من أجهزة المعصم. هذه أجهزة منزلية للمتابعة وليست للتشخيص: شارك أي قراءة غير معتادة مع طبيبك.",
-   "tips": [
-    "اختر جهازاً للذراع العلوية وتأكد أن مقاس الكُم يناسب محيط ذراعك، فالمقاس الخاطئ أكثر سبب للقراءات الخاطئة.",
-    "ابحث عن ذاكرة لمستخدمَين، ومتوسط عدة قراءات، ومؤشر عدم انتظام ضربات القلب.",
-    "فضّل الأجهزة التي تذكر اعتماداً سريرياً (مثل ESH أو AAMI) في وصفها، واسأل البائع إن لم يكن واضحاً."
-   ],
-   "avoid": "نتجنّب أجهزة المعصم والإصبع التي لا تذكر أي اعتماد، ولا نعتبر القراءة المنزلية تشخيصاً أبداً.",
-   "faq": [
-    [
-     "أيهما أفضل: جهاز الذراع أم المعصم؟",
-     "أجهزة الذراع العلوية أدق عادة، وهي ما ينصح به معظم الأطباء للاستعمال المنزلي. أجهزة المعصم أصغر لكنها تتأثر أكثر بوضعية اليد."
-    ],
-    [
-     "كيف أحصل على قراءة موثوقة في البيت؟",
-     "اجلس بهدوء خمس دقائق، وظهرك مسنود وذراعك بمستوى القلب، ولا تتكلم. خذ قراءتين بينهما دقيقة وسجّل المتوسط."
-    ]
-   ],
-   "more": [
-    [
-     "لمن يناسب هذا الجهاز (ومن الأفضل أن يتجنبه)",
-     [
-      "يناسب جهاز الضغط المنزلي من طلب منه طبيبه متابعة ضغطه بين الزيارات، ومن يريد سجلاً على مدى أسابيع، ومن يشعر بالتوتر في العيادة فتكون قراءاته في البيت أهدأ. ويفيد أيضاً من يتابعون قراءات أحد كبار السن في الأسرة بانتظام.",
-      "لا حاجة له إن كنت تريد قياساً لمرة واحدة، أو تنتظر من الجهاز تشخيصاً أو علاجاً، أو لا تستطيع الجلوس بهدوء دقائق مرتين يومياً. الجهاز يفيد فقط عندما تُؤخذ القراءات بانتظام وتُعرض على طبيب يستطيع تفسيرها."
-     ]
-    ],
-    [
-     "المواصفات التي تهم فعلاً وكيف تقرأها في صفحة المنتج",
-     [
-      "أول رقم يجب التحقق منه هو نطاق مقاس الكُم. تذكر معظم الصفحات مدى محيط الذراع بالسنتيمتر؛ قِس ذراعك في المنتصف وتأكد أنك داخل المدى لا على طرفه. الكُم الأصغر من اللازم قد يعطي قراءة أعلى، والأكبر قد يعطي قراءة أقل، فالمدى أهم من الماركة.",
-      "الذاكرة وحساب المتوسط من التفاصيل المفيدة التالية. ذاكرة مستخدمَين تناسب بيتاً يتابع فيه شخصان قراءاتهما، ومتوسط عدة قراءات مخزنة يخفف أثر القراءة الشاذة الواحدة. مؤشر عدم انتظام ضربات القلب إشارة لإعادة القياس وذكره للطبيب، وليس تشخيصاً بحد ذاته.",
-      "انظر كيف تصف الصفحة الاعتماد السريري ومصدر الطاقة. عبارة واضحة عن اعتماد سريري مع رقم طراز يمكن التحقق منه أنفع من شعار وحده. تحقق إن كان الجهاز يعمل بالبطاريات أو الكهرباء أو بهما، فمحول الكهرباء يُباع منفصلاً غالباً، وتأكد أن الشاشة تعرض الانقباضي والانبساطي والنبض معاً."
-     ]
-    ],
-    [
-     "أخطاء شائعة يقع فيها المشترون وكيف يتجنبونها",
-     [
-      "أشيع خطأ هو الطلب قبل قياس الذراع ثم اكتشاف أن الكُم لا يناسب. وآخرون يشترون جهاز معصم للراحة ثم يجدون القراءات تتغير بتغير وضع اليد. اقرأ نطاق الكُم ومحتويات العلبة ومصدر الطاقة بعناية، وراسل البائع قبل الطلب إن كان الاعتماد أو الملحقات غير واضحة.",
-      "بخصوص الشحن والإرجاع، تحقق من مدة التوصيل المتوقعة وهل يقبل البائع الإرجاع في بلدك، فقد تكون إعادة أجهزة من هذا النوع مقيّدة. احتفظ بالتغليف حتى تجرب الجهاز وتقارنه بقراءة في العيادة. الإعلانات الرخيصة جداً بمواصفات غامضة وبلا رقم طراز إشارة تحذير لا صفقة."
-     ]
-    ]
-   ],
-   "faq2": [
-    [
-     "هل أحتاج إلى معايرة جهاز الضغط الجديد؟",
-     "معظم الأجهزة المنزلية لا تتطلب معايرة يدوية. الفحص العملي أن تأخذ الجهاز معك إلى موعد طبي وتقارن قراءة الجهاز بقراءة العيادة بفارق دقائق. إن اختلفت القراءتان كثيراً فاسأل طبيبك قبل الاعتماد على أرقام البيت."
-    ],
-    [
-     "هل يمكن لشخصين استخدام الجهاز نفسه؟",
-     "نعم، إن كان فيه ذاكرة لمستخدمَين أو احتفظ كل واحد بسجل مكتوب. مشاركة الكُم نفسه ممكنة ما دام يناسب ذراعيهما، فالقراءة تُخزَّن لكل مستخدم ويبقى سجل كل واحد منفصلاً. وإن لم تتوفر هذه الميزة فسجّل القراءات يدوياً."
-    ],
-    [
-     "لماذا تتغير قراءاتي كثيراً بين قياس وآخر؟",
-     "ضغط الدم يتغير باستمرار مع الوضعية والكلام والتوتر والكافيين ومدة الراحة. لذلك يُنصح بالجلوس بهدوء أولاً وحساب متوسط قراءتين أو ثلاث بينها دقيقة. الرقم المرتفع مرة واحدة أقل دلالة من نمط متكرر على مدى أيام."
-    ]
-   ]
-  },
-  "fr": {
-   "title": "Home blood pressure monitors at today's prices",
-   "desc": "Compare upper-arm blood pressure monitors at live AliExpress prices: cuff size, memory and validation, explained honestly.",
-   "intro": "A home blood pressure monitor lets you take readings at the same time each day and show the history to your doctor. Upper-arm models are generally more reliable than wrist models. These are consumer devices for tracking at home, not a diagnosis: share unusual readings with your doctor.",
-   "tips": [
-    "Choose an upper-arm model and check the cuff range fits your arm circumference; a wrong cuff size is the most common cause of wrong readings.",
-    "Look for clear memory for two users, averages of several readings and an irregular heartbeat indicator.",
-    "Prefer models that state clinical validation (for example ESH or AAMI) in the listing and ask the seller if it is not clear."
-   ],
-   "avoid": "We avoid wrist and finger models with no validation information, and we never treat a home reading as a diagnosis.",
-   "faq": [
-    [
-     "Is an upper-arm or wrist monitor better?",
-     "Upper-arm monitors are usually more accurate and are what most doctors recommend for home use. Wrist models are smaller but more sensitive to arm position."
-    ],
-    [
-     "How do I get a reliable reading at home?",
-     "Sit quietly for five minutes, keep your back supported and arm at heart level, and do not talk. Take two readings a minute apart and note the average."
-    ]
-   ]
-  }
- },
  "scale": {
   "en": {
    "title": "Smart body scales at today's prices",
@@ -10570,147 +10429,6 @@
     [
      "Why does my reading jump around?",
      "Usually because of cold hands, movement or nail polish. Rest your hand, keep still and wait until the number settles."
-    ]
-   ]
-  }
- },
- "thermo": {
-  "en": {
-   "title": "Digital and infrared thermometers at today's prices",
-   "desc": "Compare touch-free infrared and digital thermometers at live AliExpress prices, with honest advice for family use.",
-   "intro": "A touch-free infrared thermometer reads temperature from the forehead in about a second, which is practical with sleeping children. Classic digital stick thermometers are slower but very consistent.",
-   "tips": [
-    "Make sure it is a body thermometer and not an industrial or kitchen one; those use a different scale and are not meant for people.",
-    "A fever alarm with a colour screen and memory of recent readings helps when you follow a child through the night.",
-    "Check it can switch between Celsius and Fahrenheit and which batteries it uses."
-   ],
-   "avoid": "We avoid industrial infrared guns sold as medical thermometers, and we recommend calling a doctor for high or lasting fever, especially in babies.",
-   "faq": [
-    [
-     "Are forehead thermometers accurate?",
-     "They are accurate enough for home checks when used as the manual says, at the right distance and on dry skin. If in doubt, confirm with a second reading."
-    ],
-    [
-     "Which thermometer is best for babies?",
-     "Many parents use a touch-free forehead thermometer for quick checks. For babies, follow your paediatrician's advice on the method and when to call."
-    ]
-   ],
-   "more": [
-    [
-     "Who it is for (and who should skip it)",
-     [
-      "A touch-free forehead thermometer suits households with young children, light sleepers or anyone who dislikes holding still for a couple of minutes. It is also handy for quick checks on visitors or when several people share one device and you want to avoid contact.",
-      "Skip it if you need a clinical-grade reading for a newborn or a person with a weakened immune system; ask a clinician which method they trust. Also skip cheap infrared if you mainly want one very consistent reading over time, since a simple digital stick thermometer is easier to compare day to day."
-     ]
-    ],
-    [
-     "The specs that really matter and how to read them",
-     [
-      "Look for the measuring mode first: body mode, not surface or object mode. A page that lists only a wide range like -50 to 400 degrees is describing an industrial gun. A body thermometer usually shows a narrow human range, often around 32 to 43 degrees, and states the distance, commonly a few centimetres from the forehead.",
-      "Check the display and memory: backlight, last-reading recall and a fever colour alarm are genuinely useful at night. Battery type matters too, since button cells are common and easy to forget. Response time is usually quoted in seconds for infrared and under a minute for digital sticks.",
-      "For digital stick thermometers, look at tip flexibility, waterproof claims and whether it beeps at the end. A flexible tip is easier with children. Ignore vague claims like hospital grade unless the listing explains what that means in practice."
-     ]
-    ],
-    [
-     "Common mistakes buyers make and how to avoid them",
-     [
-      "The most common mistake is ordering an industrial infrared gun by accident, because photos look similar. Read the title and the measuring range carefully before paying. Another is expecting lab accuracy from a budget device; home thermometers vary slightly, so judge by repeatability rather than one reading.",
-      "On shipping and returns, check the estimated delivery window and whether the seller accepts returns for hygiene products, since opened thermometers are often excluded. Confirm the battery is included and the manual language. Keep the packaging until you have tested it, and compare a new device against one you already trust before relying on it."
-     ]
-    ]
-   ],
-   "faq2": [
-    [
-     "Do I need to calibrate a new thermometer?",
-     "Most home thermometers are not user-calibratable. Instead, take a few readings on a healthy person and compare with a thermometer you trust. If readings differ a lot, contact the seller. Do not open the device or adjust it yourself, as that usually voids returns."
-    ],
-    [
-     "Can I use a forehead thermometer on a sweaty or cold forehead?",
-     "No, moisture, sweat, direct sun or a cold room can shift the reading. Wipe the forehead dry, wait a few minutes after coming indoors and follow the distance stated in the manual. Repeat once if the first reading looks odd."
-    ],
-    [
-     "Is a digital stick thermometer slower but more reliable?",
-     "It is slower, often under a minute, but it gives a steady reading that is easy to compare over days. Many households keep both: infrared for quick night checks and a stick thermometer to confirm. Neither replaces a doctor's advice for a sick child."
-    ]
-   ]
-  },
-  "ar": {
-   "title": "موازين الحرارة الرقمية وبالأشعة بأسعار اليوم",
-   "desc": "قارن موازين الحرارة بلا لمس والرقمية بأسعار حيّة من علي إكسبريس، مع نصائح صادقة للاستعمال العائلي.",
-   "intro": "ميزان الحرارة بالأشعة تحت الحمراء يقيس الحرارة من الجبهة في ثانية تقريباً دون لمس، وهو عملي مع الأطفال النائمين. الموازين الرقمية العادية أبطأ لكنها ثابتة جداً.",
-   "tips": [
-    "تأكد أنه ميزان حرارة للجسم وليس صناعياً أو للمطبخ، فتلك بمقياس مختلف وليست للإنسان.",
-    "إنذار الحمّى مع شاشة ملوّنة وذاكرة لآخر القراءات يساعدك عند متابعة طفل طوال الليل.",
-    "تحقّق أنه يتحوّل بين المئوية والفهرنهايت، وأي نوع من البطاريات يستعمل."
-   ],
-   "avoid": "نتجنّب مسدسات الحرارة الصناعية المعروضة كأجهزة طبية، وننصح بالاتصال بطبيب عند ارتفاع الحرارة أو استمرارها، خاصة عند الرضّع.",
-   "faq": [
-    [
-     "هل موازين الجبهة دقيقة؟",
-     "دقيقة بما يكفي للفحص المنزلي إذا استُعملت كما في الدليل، من المسافة الصحيحة وعلى جلد جاف. إن شككت، أعد القياس مرة ثانية."
-    ],
-    [
-     "أي ميزان حرارة أفضل للرضّع؟",
-     "كثير من الأولياء يستعملون ميزان الجبهة بلا لمس للفحص السريع. أما للرضّع فاتّبع نصيحة طبيب الأطفال في الطريقة ومتى تتصل به."
-    ]
-   ],
-   "more": [
-    [
-     "لمن يناسب هذا الجهاز ومن الأفضل أن يتجنبه",
-     [
-      "ميزان الجبهة بلا لمس يناسب البيوت التي فيها أطفال صغار أو نومهم خفيف، أو من لا يحب الثبات دقيقتين للقياس. وهو مفيد أيضاً للفحص السريع للزوار أو عندما يستعمل الجهاز أكثر من شخص وتريد تجنّب التلامس.",
-      "تجنّبه إن كنت تحتاج قراءة دقيقة لرضيع أو لشخص مناعته ضعيفة؛ اسأل الطبيب عن الطريقة التي يثق بها. وتجنّب الأجهزة الرخيصة إن كان همّك قراءة ثابتة تُقارن يوماً بيوم، فميزان الحرارة الرقمي العادي أسهل في المقارنة."
-     ]
-    ],
-    [
-     "المواصفات التي تهم فعلاً وكيف تقرأها في صفحة المنتج",
-     [
-      "ابحث أولاً عن وضع القياس: وضع الجسم لا وضع السطح أو الأشياء. الصفحة التي تعرض مدى واسعاً مثل -50 إلى 400 درجة تصف مسدساً صناعياً. ميزان الجسم يعرض عادة مدى بشرياً ضيقاً، غالباً حول 32 إلى 43 درجة، ويذكر المسافة، وهي عادة بضعة سنتيمترات من الجبهة.",
-      "انظر إلى الشاشة والذاكرة: إضاءة خلفية وتذكّر آخر قراءة وإنذار لوني للحمّى أمور مفيدة ليلاً. ونوع البطارية مهم أيضاً، فبطاريات الأزرار شائعة وسهلة النسيان. زمن الاستجابة يُذكر عادة بالثواني للأشعة وبأقل من دقيقة للموازين الرقمية.",
-      "في الموازين الرقمية، تحقّق من مرونة الرأس ومقاومة الماء وهل يصدر صوتاً عند انتهاء القياس. الرأس المرن أسهل مع الأطفال. وتجاهل عبارات مثل درجة المستشفى إن لم تشرح الصفحة معناها عملياً."
-     ]
-    ],
-    [
-     "أخطاء شائعة عند الشراء وكيف تتجنبها",
-     [
-      "أشيع خطأ هو طلب مسدس أشعة صناعي بالخطأ لأن الصور متشابهة. اقرأ العنوان ومدى القياس جيداً قبل الدفع. وخطأ آخر هو توقّع دقة مخبرية من جهاز اقتصادي؛ موازين المنزل تتفاوت قليلاً، فاحكم بالثبات لا بقراءة واحدة.",
-      "بخصوص الشحن والإرجاع، تحقّق من مدة التسليم المتوقعة وهل يقبل البائع الإرجاع للمنتجات الصحية، فالموازين المفتوحة غالباً مستثناة. تأكد من وجود البطارية ولغة الدليل. واحتفظ بالتغليف حتى تجرّب الجهاز وقارنه بجهاز تثق به قبل الاعتماد عليه."
-     ]
-    ]
-   ],
-   "faq2": [
-    [
-     "هل أحتاج إلى معايرة الميزان الجديد؟",
-     "معظم موازين المنزل لا تُعاير من المستخدم. بدلاً من ذلك خذ عدة قراءات لشخص سليم وقارنها بميزان تثق به. إن اختلفت كثيراً تواصل مع البائع. لا تفتح الجهاز ولا تعدّله بنفسك، فذلك غالباً يلغي الإرجاع."
-    ],
-    [
-     "هل أستعمل ميزان الجبهة على جبهة متعرقة أو باردة؟",
-     "لا، فالرطوبة والعرق والشمس المباشرة أو الغرفة الباردة قد تغيّر القراءة. جفّف الجبهة وانتظر دقائق بعد الدخول من الخارج والتزم بالمسافة المذكورة في الدليل. أعد القياس مرة إن بدت القراءة غريبة."
-    ],
-    [
-     "هل الميزان الرقمي أبطأ لكنه أوثق؟",
-     "هو أبطأ، غالباً أقل من دقيقة، لكنه يعطي قراءة ثابتة يسهل مقارنتها على مدى أيام. كثير من البيوت تحتفظ بالاثنين: الأشعة للفحص الليلي السريع والرقمي للتأكيد. ولا يغني أي منهما عن نصيحة الطبيب لطفل مريض."
-    ]
-   ]
-  },
-  "fr": {
-   "title": "Digital and infrared thermometers at today's prices",
-   "desc": "Compare touch-free infrared and digital thermometers at live AliExpress prices, with honest advice for family use.",
-   "intro": "A touch-free infrared thermometer reads temperature from the forehead in about a second, which is practical with sleeping children. Classic digital stick thermometers are slower but very consistent.",
-   "tips": [
-    "Make sure it is a body thermometer and not an industrial or kitchen one; those use a different scale and are not meant for people.",
-    "A fever alarm with a colour screen and memory of recent readings helps when you follow a child through the night.",
-    "Check it can switch between Celsius and Fahrenheit and which batteries it uses."
-   ],
-   "avoid": "We avoid industrial infrared guns sold as medical thermometers, and we recommend calling a doctor for high or lasting fever, especially in babies.",
-   "faq": [
-    [
-     "Are forehead thermometers accurate?",
-     "They are accurate enough for home checks when used as the manual says, at the right distance and on dry skin. If in doubt, confirm with a second reading."
-    ],
-    [
-     "Which thermometer is best for babies?",
-     "Many parents use a touch-free forehead thermometer for quick checks. For babies, follow your paediatrician's advice on the method and when to call."
     ]
    ]
   }
@@ -11839,6 +11557,136 @@
     [
      "Why does my head still fall forward?",
      "Classic U-shaped pillows mostly support the sides. Models with chin support or a front strap help more if you sleep upright."
+    ]
+   ]
+  }
+ },
+ "neckmassager": {
+  "en": {
+   "title": "Neck and shoulder massagers at today's prices",
+   "desc": "Compare electric neck and shoulder massagers with heat at live AliExpress prices: modes, comfort and safety, explained honestly.",
+   "intro": "An electric neck and shoulder massager kneads or pulses tired muscles, often with gentle heat, after long hours at a desk or behind the wheel. It is a relaxation device, not a treatment for injuries or chronic pain.",
+   "tips": [
+    "Adjustable intensity, an optional heat setting and an automatic shut-off after about 15 minutes make it safer and more comfortable.",
+    "Check the shape: U-shaped models rest on the shoulders hands-free, pillow models work best when sitting back.",
+    "Battery models are easier to use anywhere; check the battery life and charging port."
+   ],
+   "avoid": "We avoid strong massage on a painful or injured neck, and we recommend asking a doctor first if you are pregnant, have a pacemaker or a neck condition.",
+   "faq": [
+    [
+     "How long can I use a neck massager?",
+     "Most models are designed for sessions of 10 to 15 minutes. Start on a low level and stop if you feel pain or dizziness."
+    ],
+    [
+     "Is heat safe on the neck?",
+     "Gentle heat is fine for most people, but do not fall asleep with it on and avoid it on swollen or injured areas."
+    ]
+   ]
+  },
+  "ar": {
+   "title": "مدلّكات الرقبة والكتفين بأسعار اليوم",
+   "desc": "قارن مدلّكات الرقبة والكتفين الكهربائية بالحرارة بأسعار حيّة من علي إكسبريس: الأوضاع والراحة والسلامة، بشرح صادق.",
+   "intro": "مدلّك الرقبة والكتفين الكهربائي يعجن العضلات المتعبة أو ينبضها، غالباً مع دفء لطيف، بعد ساعات طويلة على المكتب أو خلف المقود. هو جهاز استرخاء، وليس علاجاً للإصابات أو الآلام المزمنة.",
+   "tips": [
+    "شدّة قابلة للتعديل، وخيار للحرارة، وإطفاء تلقائي بعد نحو 15 دقيقة تجعله أكثر أماناً وراحة.",
+    "انتبه للشكل: الموديلات على شكل U تستقر على الكتفين دون استعمال اليدين، وموديلات الوسادة أفضل عند الاتكاء.",
+    "الموديلات بالبطارية أسهل في أي مكان؛ تحقّق من مدة البطارية ونوع منفذ الشحن."
+   ],
+   "avoid": "نتجنّب التدليك القوي على رقبة مؤلمة أو مصابة، وننصح بسؤال الطبيب أولاً للحامل أو من لديه منظّم ضربات القلب أو مشكلة في الرقبة.",
+   "faq": [
+    [
+     "كم دقيقة أستعمل مدلّك الرقبة؟",
+     "معظم الأجهزة مصمّمة لجلسات من 10 إلى 15 دقيقة. ابدأ بمستوى منخفض وتوقّف إن شعرت بألم أو دوار."
+    ],
+    [
+     "هل الحرارة آمنة على الرقبة؟",
+     "الدفء اللطيف مناسب لمعظم الناس، لكن لا تنم والجهاز يعمل، وتجنّبه على المناطق المتورّمة أو المصابة."
+    ]
+   ]
+  },
+  "fr": {
+   "title": "Neck and shoulder massagers at today's prices",
+   "desc": "Compare electric neck and shoulder massagers with heat at live AliExpress prices: modes, comfort and safety, explained honestly.",
+   "intro": "An electric neck and shoulder massager kneads or pulses tired muscles, often with gentle heat, after long hours at a desk or behind the wheel. It is a relaxation device, not a treatment for injuries or chronic pain.",
+   "tips": [
+    "Adjustable intensity, an optional heat setting and an automatic shut-off after about 15 minutes make it safer and more comfortable.",
+    "Check the shape: U-shaped models rest on the shoulders hands-free, pillow models work best when sitting back.",
+    "Battery models are easier to use anywhere; check the battery life and charging port."
+   ],
+   "avoid": "We avoid strong massage on a painful or injured neck, and we recommend asking a doctor first if you are pregnant, have a pacemaker or a neck condition.",
+   "faq": [
+    [
+     "How long can I use a neck massager?",
+     "Most models are designed for sessions of 10 to 15 minutes. Start on a low level and stop if you feel pain or dizziness."
+    ],
+    [
+     "Is heat safe on the neck?",
+     "Gentle heat is fine for most people, but do not fall asleep with it on and avoid it on swollen or injured areas."
+    ]
+   ]
+  }
+ },
+ "sleepmask": {
+  "en": {
+   "title": "Bluetooth sleep masks at today's prices",
+   "desc": "Compare Bluetooth sleep masks and sleep headbands with thin speakers at live AliExpress prices, with honest comfort tips.",
+   "intro": "A Bluetooth sleep mask blocks light and has thin, flat speakers so you can fall asleep to calm sound or white noise without earbuds pressing into your ears. It suits light sleepers, travellers and anyone who shares a room.",
+   "tips": [
+    "Look for flat speakers that can be moved to match your ears and a 3D shape that does not press on your eyes.",
+    "A washable fabric with removable speakers keeps it clean.",
+    "Check the battery life covers a full night and that it charges over USB-C."
+   ],
+   "avoid": "We avoid playing sound loudly all night; keep the volume low to protect your hearing.",
+   "faq": [
+    [
+     "Can I sleep on my side with a Bluetooth sleep mask?",
+     "Most models use thin, flat speakers that are much more comfortable on the side than earbuds, though very thick models can still press a little."
+    ],
+    [
+     "Can I wash a Bluetooth sleep mask?",
+     "Usually yes, after removing the speakers and battery. Follow the care label and let it dry fully before use."
+    ]
+   ]
+  },
+  "ar": {
+   "title": "أقنعة النوم بسماعات بلوتوث بأسعار اليوم",
+   "desc": "قارن أقنعة النوم وعصابات الرأس بسماعات رقيقة بلوتوث بأسعار حيّة من علي إكسبريس، مع نصائح صادقة للراحة.",
+   "intro": "قناع النوم بسماعات بلوتوث يحجب الضوء وفيه سماعات مسطّحة رقيقة، فتنام على صوت هادئ أو ضوضاء بيضاء دون سماعات تضغط على أذنيك. يناسب من نومه خفيف والمسافرين ومن يشارك غرفته.",
+   "tips": [
+    "ابحث عن سماعات مسطّحة يمكن تحريكها لتطابق مكان أذنيك، وتصميم ثلاثي الأبعاد لا يضغط على العينين.",
+    "قماش قابل للغسل مع سماعات قابلة للنزع يبقيه نظيفاً.",
+    "تحقّق أن البطارية تكفي ليلة كاملة وأنه يُشحن عبر USB-C."
+   ],
+   "avoid": "نتجنّب تشغيل الصوت بقوة طوال الليل؛ أبقِ مستوى الصوت منخفضاً لحماية سمعك.",
+   "faq": [
+    [
+     "هل يمكن النوم على الجنب مع قناع البلوتوث؟",
+     "معظم الموديلات تستعمل سماعات مسطّحة رقيقة أريح بكثير على الجنب من السماعات العادية، وإن كانت الموديلات السميكة قد تضغط قليلاً."
+    ],
+    [
+     "هل يُغسل قناع النوم بالبلوتوث؟",
+     "غالباً نعم بعد نزع السماعات والبطارية. اتّبع تعليمات الغسل واتركه يجف تماماً قبل الاستعمال."
+    ]
+   ]
+  },
+  "fr": {
+   "title": "Bluetooth sleep masks at today's prices",
+   "desc": "Compare Bluetooth sleep masks and sleep headbands with thin speakers at live AliExpress prices, with honest comfort tips.",
+   "intro": "A Bluetooth sleep mask blocks light and has thin, flat speakers so you can fall asleep to calm sound or white noise without earbuds pressing into your ears. It suits light sleepers, travellers and anyone who shares a room.",
+   "tips": [
+    "Look for flat speakers that can be moved to match your ears and a 3D shape that does not press on your eyes.",
+    "A washable fabric with removable speakers keeps it clean.",
+    "Check the battery life covers a full night and that it charges over USB-C."
+   ],
+   "avoid": "We avoid playing sound loudly all night; keep the volume low to protect your hearing.",
+   "faq": [
+    [
+     "Can I sleep on my side with a Bluetooth sleep mask?",
+     "Most models use thin, flat speakers that are much more comfortable on the side than earbuds, though very thick models can still press a little."
+    ],
+    [
+     "Can I wash a Bluetooth sleep mask?",
+     "Usually yes, after removing the speakers and battery. Follow the care label and let it dry fully before use."
     ]
    ]
   }

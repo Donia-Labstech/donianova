@@ -608,7 +608,7 @@ DEALS_T = {
          ("📽️ العرض (داتاشو)",[("projector","بروجكتور داتاشو"),("projscreen","شاشات العرض"),("hdmiwifi","HDMI لاسلكي"),("monitor","شاشات محمولة"),("doccam","كاميرا المستندات")]),
          ("🎙️ التسجيل والتصوير",[("recorder","مسجّل صوت"),("ringlight","إضاءة وحامل"),("gimbal","مثبّت الهاتف"),("actioncam","كاميرا أكشن")]),
          ("🌐 الترجمة",[("translator","جهاز ترجمة فورية"),("transbuds","سماعات الترجمة"),("scanpen","قلم الترجمة الماسح")]),
-         ("🩺 الصحة والعافية",[("bpmonitor","أجهزة قياس الضغط"),("scale","موازين ذكية"),("oximeter","مقياس الأكسجين"),("thermo","موازين الحرارة"),("posture","مصحّح وضعية الظهر"),("flosser","منظّف الأسنان المائي"),("eyemassager","مدلّك العين"),("massager","مسدس التدليك"),("toothbrush","فرشاة أسنان كهربائية")]),
+         ("🩺 الصحة والعافية",[("neckmassager","مدلّك الرقبة والكتفين"),("scale","موازين ذكية"),("oximeter","مقياس الأكسجين"),("sleepmask","قناع النوم بسماعات"),("posture","مصحّح وضعية الظهر"),("flosser","منظّف الأسنان المائي"),("eyemassager","مدلّك العين"),("massager","مسدس التدليك"),("toothbrush","فرشاة أسنان كهربائية")]),
          ("✈️ السفر والحقائب",[("suitcase","حقائب السفر"),("travelbp","حقائب الظهر للسفر"),("packcubes","منظّمات الحقيبة"),("tsalock","أقفال الحقائب TSA"),("neckpillow","وسائد السفر"),("travel","محوّلات السفر"),("luggage","ميزان الحقائب"),("organizer","منظّم الإلكترونيات")])],
    loading="جارٍ تحميل العروض…", fail="تعذّر تحميل العروض الآن. جرّب بعد قليل، أو تصفّح مختاراتنا.", empty="لا توجد عروض في هذا القسم حالياً.",
    go="🛒 اشترِ الآن", sold="بيع", updated="آخر تحديث", back="← مختاراتنا المراجَعة",
@@ -626,7 +626,7 @@ DEALS_T = {
          ("📽️ Display & projection",[("projector","Projectors"),("projscreen","Projector screens"),("hdmiwifi","Wireless HDMI"),("monitor","Portable monitors"),("doccam","Document cameras")]),
          ("🎙️ Recording & camera",[("recorder","Voice recorders"),("ringlight","Ring lights"),("gimbal","Phone gimbals"),("actioncam","Action cameras")]),
          ("🌐 Translation",[("translator","AI translators"),("transbuds","Translation earbuds"),("scanpen","Translation pens")]),
-         ("🩺 Health & wellness",[("bpmonitor","Blood pressure monitors"),("scale","Smart scales"),("oximeter","Pulse oximeters"),("thermo","Thermometers"),("posture","Posture correctors"),("flosser","Water flossers"),("eyemassager","Eye massagers"),("massager","Massage guns"),("toothbrush","Electric toothbrushes")]),
+         ("🩺 Health & wellness",[("neckmassager","Neck & shoulder massagers"),("scale","Smart scales"),("oximeter","Pulse oximeters"),("sleepmask","Sleep masks with headphones"),("posture","Posture correctors"),("flosser","Water flossers"),("eyemassager","Eye massagers"),("massager","Massage guns"),("toothbrush","Electric toothbrushes")]),
          ("✈️ Travel & bags",[("suitcase","Suitcases"),("travelbp","Travel backpacks"),("packcubes","Packing cubes"),("tsalock","TSA luggage locks"),("neckpillow","Travel neck pillows"),("travel","Travel adapters"),("luggage","Luggage scales"),("organizer","Tech organizers")])],
    loading="Loading deals…", fail="Deals could not load right now. Try again shortly, or browse our picks.", empty="No deals in this section right now.",
    go="🛒 Buy now", sold="sold", updated="Updated", back="← Our reviewed picks",
@@ -645,7 +645,7 @@ def deals(lang):
     names = {k:n for _,items in d["tabs"] for k,n in items}
     icons = {k:ic for ic,_,k in HOME_CATS[_L(lang)][2]}
     icons.update({"wcombo":"⌨️","btreceiver":"📻","wifi":"📶","smartring":"💍","dashcam":"📹","seccam":"🛡️","ledstrip":"🌈","carvac":"🧹","gamepad":"🎮","massager":"💆","trimmer":"✂️","toothbrush":"🪥","neckfan":"🌀","smartphone":"📱","rugged":"🛡️","tablet":"📲","kidstab":"🧸","ereader":"📖","laptop":"💻","minipc":"🖥️","tvbox":"📺","tvstick":"📡","airmouse":"🎛️","inkjet":"🖨️","a4print":"📄","photoprn":"🖼️","labelprn":"🏷️"})
-    icons.update({"bpmonitor": "🩺", "scale": "⚖️", "oximeter": "🫁", "thermo": "🌡️", "posture": "🧍", "flosser": "💧", "eyemassager": "😌", "suitcase": "🧳", "travelbp": "🎒", "packcubes": "🧩", "tsalock": "🔐", "neckpillow": "😴"})
+    icons.update({"neckmassager": "💆‍♂️", "scale": "⚖️", "oximeter": "🫁", "sleepmask": "🌙", "posture": "🧍", "flosser": "💧", "eyemassager": "😌", "suitcase": "🧳", "travelbp": "🎒", "packcubes": "🧩", "tsalock": "🔐", "neckpillow": "😴"})
     B = {"ar":{"off":"خصم","best":"⭐ الأكثر مبيعاً","top":"👍 تقييم","save":"وفّر","cdT":"تخفيضات 11.11 تبدأ خلال","cdS":"جهّز سلّتك الآن، الأسعار تنخفض في موعدها","liveT":"تخفيضات 11.11 جارية الآن 🎉","liveS":"حتى 18 نوفمبر، اغتنم الفرصة قبل انتهائها","d":"ي","h":"س","m":"د","s":"ث"},
          "en":{"off":"off","best":"⭐ Best seller","top":"👍 Rated","save":"Save","cdT":"11.11 sale starts in","cdS":"Fill your cart now, prices drop on time","liveT":"11.11 sale is live 🎉","liveS":"Until Nov 18, grab it before it ends","d":"d","h":"h","m":"m","s":"s"}}[_L(lang)]
     cfg = json.dumps({"lang":lang,"go":d["go"],"hooks":hooks,"tones":tones,"names":names,"icons":icons,"B":B,"sold":d["sold"],"fail":d["fail"],"empty":d["empty"],"loading":d["loading"],"updated":d["updated"],"home":url(lang),"S":d["S"]}, ensure_ascii=False)
