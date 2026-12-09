@@ -869,6 +869,42 @@ body.ovl-on{overflow:hidden}
 .say-btn{display:inline-flex;align-items:center;gap:4px;margin-top:6px;padding:4px 10px;border-radius:999px;border:1px solid var(--line,#2a3050);background:transparent;color:inherit;font-size:12px;cursor:pointer}
 .say-btn.on{background:rgba(255,207,92,.15);border-color:var(--gold,#ffcf5c)}
 @media (prefers-reduced-motion:reduce){.mic-btn.rec{animation:none}}
+@media (max-width:760px){.msearch .mic-btn{display:none}}
+
+/* ---------- v14: welcome sheet, four-colour aurora ---------- */
+.ovl .wc{--g:#F2C266;--r:#FF6FA8;--v:#8B6CFF;--c:#3DD6F5;isolation:isolate;overflow:hidden auto;color:#F4F1FF;border:0;border-radius:28px;padding:30px 22px 22px;
+  background:radial-gradient(120% 70% at 100% 0%,rgba(255,111,168,.28),transparent 60%),radial-gradient(110% 70% at 0% 0%,rgba(61,214,245,.24),transparent 60%),radial-gradient(120% 80% at 50% 110%,rgba(139,108,255,.42),transparent 65%),radial-gradient(80% 50% at 50% 55%,rgba(242,194,102,.10),transparent 70%),#140C3D;
+  box-shadow:0 40px 90px -30px rgba(139,108,255,.75),0 0 0 1px rgba(255,255,255,.06) inset}
+.ovl .wc::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;padding:2px;pointer-events:none;
+  background:conic-gradient(from var(--wa,0deg),var(--g),var(--r),var(--v),var(--c),var(--g));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:wcspin 6s linear infinite}
+.ovl .wc::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.9;
+  background-image:radial-gradient(1.6px 1.6px at 12% 18%,#fff,transparent),radial-gradient(1.2px 1.2px at 82% 12%,var(--g),transparent),radial-gradient(1.4px 1.4px at 70% 38%,#fff,transparent),radial-gradient(1.2px 1.2px at 22% 62%,var(--c),transparent),radial-gradient(1.6px 1.6px at 90% 72%,var(--r),transparent),radial-gradient(1.2px 1.2px at 40% 88%,#fff,transparent),radial-gradient(1.3px 1.3px at 8% 92%,var(--g),transparent);
+  animation:wctw 3.2s ease-in-out infinite alternate}
+@property --wa{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes wcspin{to{--wa:360deg}}
+@keyframes wctw{from{opacity:.35}to{opacity:1}}
+.ovl .wc .wc-star{position:relative;width:70px;height:70px;border-radius:50%;font-size:34px;color:#fff;margin-bottom:12px;
+  background:radial-gradient(circle at 35% 30%,#3B22B8,#1B1155 70%);box-shadow:0 0 0 3px rgba(255,255,255,.08),0 0 40px -4px var(--v),0 0 70px -10px var(--r);text-shadow:0 0 18px var(--g)}
+.ovl .wc .wc-star::before{content:"";position:absolute;inset:-6px;border-radius:50%;z-index:-1;background:conic-gradient(var(--g),var(--r),var(--v),var(--c),var(--g));filter:blur(6px);opacity:.9;animation:wcspin 4s linear infinite}
+.ovl .wc h2{font-size:26px;line-height:1.35;margin:4px 0 8px;background:linear-gradient(90deg,var(--g),var(--r),var(--v),var(--c),var(--g));background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:wcsh 6s linear infinite}
+@keyframes wcsh{to{background-position:220% 0}}
+.ovl .wc>p{color:rgba(244,241,255,.78);margin-bottom:16px}
+.ovl .wc .wc-l li{position:relative;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.09);backdrop-filter:blur(4px);opacity:0;transform:translateY(10px);animation:wcin .5s cubic-bezier(.2,.8,.2,1) forwards}
+.ovl .wc .wc-l li:nth-child(1){--k:var(--g);animation-delay:.15s}.ovl .wc .wc-l li:nth-child(2){--k:var(--r);animation-delay:.27s}
+.ovl .wc .wc-l li:nth-child(3){--k:var(--v);animation-delay:.39s}.ovl .wc .wc-l li:nth-child(4){--k:var(--c);animation-delay:.51s}
+.ovl .wc .wc-l li::before{content:"";position:absolute;inset-block:12px;inset-inline-start:0;width:3px;border-radius:3px;background:var(--k)}
+.ovl .wc .wc-l i{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--k) 22%,transparent);box-shadow:0 0 22px -6px var(--k)}
+.ovl .wc .wc-l b{color:#fff}.ovl .wc .wc-l span{color:rgba(244,241,255,.7)}
+@keyframes wcin{to{opacity:1;transform:none}}
+.ovl .wc .btn-gold{background:linear-gradient(135deg,#FFE3A0,var(--g) 45%,#FF9F7A);color:#1A1250;box-shadow:0 12px 30px -10px var(--g),0 0 24px -8px var(--r)}
+.ovl .wc .btn-ghost{color:#fff;background:rgba(255,255,255,.06);box-shadow:none;border:1px solid transparent;
+  background:linear-gradient(#1B1250,#1B1250) padding-box,linear-gradient(90deg,var(--c),var(--v),var(--r)) border-box}
+.ovl .wc .ovl-x{color:#fff;background:rgba(255,255,255,.1)}
+.ovl .wc .wc-new{color:rgba(244,241,255,.72)}
+.ovl .wc .wc-lang{background:rgba(61,214,245,.08);border-color:rgba(61,214,245,.35)}
+.ovl .wc .wc-lang a{color:var(--c)}
+@media (prefers-reduced-motion:reduce){.ovl .wc::before,.ovl .wc::after,.ovl .wc .wc-star::before,.ovl .wc h2{animation:none}.ovl .wc .wc-l li{animation:none;opacity:1;transform:none}}
 
 @media (max-width:560px){.lang a{padding:4px 7px;font-size:12px}.lang{gap:0;padding:2px}.tright{gap:6px}}
 @media (max-width:380px){.lang a{padding:4px 6px}}

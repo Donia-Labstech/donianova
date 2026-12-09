@@ -97,7 +97,7 @@ V10_JS = r"""
         var wl=$('wl-lang'), a=document.createElement('a');
         a.href=location.pathname.replace(/^\/(ar|en|fr)\//,'/'+want+'/')+location.search; a.textContent='🌐 '+LT[1]; a.lang=want;
         a.addEventListener('click',function(){try{localStorage.setItem('dn-lang',want)}catch(e){}});
-        var sp=document.createElement('span'); sp.textContent=LT[0]; sp.lang=want; wl.appendChild(sp); wl.appendChild(a); wl.hidden=false;
+        var sp=document.createElement('span'); sp.textContent=LT[0]; sp.lang=want; sp.dir=want==='ar'?'rtl':'ltr'; a.dir=sp.dir; wl.appendChild(sp); wl.appendChild(a); wl.hidden=false;
       }
       setTimeout(function(){open(W)},1400); localStorage.setItem('dn-wel','1');
     } else if(seen && last && now-last>6*36e5){
