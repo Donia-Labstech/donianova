@@ -20,7 +20,7 @@
  ],
  "rewrites": [
   {
-   "source": "/go",
+   "source": "/go/",
    "destination": "/api/feed?go=1"
   },
   {

@@ -13,7 +13,7 @@ function goPage(q, res) {
   const img = OK_IMG.test(q.i || '') ? q.i : `${SITE}/img/og.jpg`;
   const t = String(q.t || 'DoniaNova · اختيار اليوم').slice(0, 160);
   const d = String(q.d || 'مقارنة يومية صادقة: الأعلى تقييماً والأكثر مبيعاً بأفضل سعر على علي إكسبريس').slice(0, 300);
-  const e = (x) => daily.esc(x).replace(/"/g, '&quot;').replace(/'/g, '&#39;'), self = `${SITE}/go?` + new URLSearchParams({ u, i: img, t }).toString();
+  const e = (x) => daily.esc(x).replace(/"/g, '&quot;').replace(/'/g, '&#39;'), self = `${SITE}/go/?` + new URLSearchParams({ u, i: img, t }).toString();
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
   res.setHeader('Cache-Control', 'public, s-maxage=86400');
   res.setHeader('X-Robots-Tag', 'noindex');
@@ -41,7 +41,7 @@ module.exports = async (req, res) => {
     const t = await daily.buildToday();
     if (!t.skipped) {
       const title = (t.post.split('\n')[0] || 'مقارنة اليوم').replace(/[#*]/g, '').trim();
-      const go = `${SITE}/go?` + new URLSearchParams({ u: t.winner.link, i: t.winner.img || '', t: title }).toString();
+      const go = `${SITE}/go/?` + new URLSearchParams({ u: t.winner.link, i: t.winner.img || '', t: title }).toString();
       item = `<item><title>${daily.esc(title)}</title><link>${daily.esc(go)}</link>` +
         `<guid isPermaLink="false">donianova-${day}-${t.niche}</guid><pubDate>${now.toUTCString()}</pubDate>` +
         `<description>${daily.esc(t.message)}</description>` +
