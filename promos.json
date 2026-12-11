@@ -1,19 +1,19 @@
 {
- "updated": "2026-12-04",
- "source": "AliExpress Affiliate Program newsletter (2026-12-04T04:03:14.000Z 【AliExpress Affiliate Program】Christmas Sale/Gift Season is coming!)",
+ "updated": "2026-12-11",
+ "source": "AliExpress Affiliate Program newsletter (2026-12-10T12:03:42.000Z 【AliExpress Affiliate Program】Available Promo Codes for Christmas Sale/Gift Season！)",
  "campaigns": [
   {
-   "id": "christmas-gift-season-2026",
+   "id": "christmas-gift-2026",
    "start": "2026-12-07T08:00:00Z",
    "end": "2026-12-14T07:59:59Z",
    "name": {
     "ar": "تخفيضات الكريسماس وموسم الهدايا",
-    "en": "Christmas Sale & Gift Season",
+    "en": "Christmas Sale / Gift Season",
     "fr": "Promo de Noël et saison des cadeaux"
    },
    "benefit": {
     "ar": "وفّر أكثر مع أكواد الخصم على المنتجات المختارة",
-    "en": "Save more with promo codes on selected items",
+    "en": "Save more with coupon codes on selected items",
     "fr": "Économisez plus avec des codes promo sur les articles sélectionnés"
    },
    "regions": {
@@ -63,9 +63,9 @@
      "start": "2026-12-06T21:00:00Z",
      "end": "2026-12-13T20:59:59Z",
      "name": {
-      "ar": "موسم الهدايا",
-      "en": "Gift Season",
-      "fr": "Saison des cadeaux"
+      "ar": "موسم الهدايا - الخليج",
+      "en": "Gift Season - GCC",
+      "fr": "Saison des cadeaux - Golfe"
      },
      "cur": "SAR",
      "codes": [
@@ -110,9 +110,9 @@
      "start": "2026-12-06T23:00:00Z",
      "end": "2026-12-13T22:59:59Z",
      "name": {
-      "ar": "تخفيضات الكريسماس",
-      "en": "Christmas Sale",
-      "fr": "Promo de Noël"
+      "ar": "تخفيضات الكريسماس - فرنسا",
+      "en": "Christmas Sale - France",
+      "fr": "Promo de Noël - France"
      },
      "cur": "€",
      "codes": [
