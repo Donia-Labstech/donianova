@@ -392,7 +392,7 @@ def catcard(ic, n, k, lang):
 
 def stats_band(lang):
     ar = lang == "ar"
-    S = [(str(sum(len(i) for _, i in DEALS_T["en"]["tabs"])),"قسماً حيّاً","live sections"),("600+","عرض تتحدث أسعاره كل ساعة","deals refreshed hourly"),("85%+","أدنى تقييم نقبل عرضه","minimum rating we list"),("1","مقارنة جديدة صادقة كل يوم","honest comparison every day")]
+    S = [(str(len({k for _, i in DEALS_T["en"]["tabs"] for k, _ in i})),"قسماً حيّاً","live sections"),("600+","عرض تتحدث أسعاره كل ساعة","deals refreshed hourly"),("85%+","أدنى تقييم نقبل عرضه","minimum rating we list"),("1","مقارنة جديدة صادقة كل يوم","honest comparison every day")]
     cells = "".join(f'<div><b>{n}</b><span>{e(a if ar else b)}</span></div>' for n,a,b in S)
     return f'<div class="wrap"><div class="stats">{cells}</div></div>'
 
@@ -418,8 +418,9 @@ var others=top.filter(function(p){{return p.title!==w.title}}).slice(0,2);
 var lines=String((t.posts&&t.posts[L])||t.post||'').split('\\n').filter(Boolean);
 var box=document.getElementById('todayBox');
 box.innerHTML='<article class="tw card"><span class="tw-badge">'+x(T.win)+'</span><img src="'+x(w.img)+'" alt="" loading="lazy"><div class="tw-b"><h3>'+x(((t.names&&t.names[L]&&t.names[L][t.wi])||w.title).slice(0,90))+'</h3><div class="tw-m"><b>$'+x(w.price)+'</b><span>⭐ '+x(w.rating||'—')+'</span><span>🛒 '+x(w.sold)+' '+x(T.sold)+'</span></div><a class="go buy" href="'+x(w.link)+'" target="_blank" rel="sponsored nofollow noopener">'+x(T.buy)+'</a></div></article>'
-+'<div class="tl"><div class="tpost">'+lines.slice(0,6).map(function(l){{return '<p>'+x(l)+'</p>'}}).join('')+'</div>'
-+'<div class="tmini">'+others.map(function(p){{return '<div class="card"><img src="'+x(p.img)+'" alt="" loading="lazy"><span>$'+x(p.price)+' · ⭐ '+x(p.rating||'—')+'</span></div>'}}).join('')+'</div>'
++'<div class="tl"><ol class="tcmp">'+top.map(function(p,i){{var ln=lines.filter(function(l){{return l.indexOf((i+1)+'\uFE0F\u20E3')===0}})[0]||'',seg=ln.split(' — '),note=seg.length>4?seg[seg.length-1]:'',o=(ln.match(/\$([0-9.]+)\s*\)?\s*(?:بدل|au lieu de|instead of|vs|was)?\s*\$([0-9.]+)/)||[])[2],off=o?Math.round(100-100*parseFloat(p.price)/parseFloat(o)):0,win=p.title===w.title,nm=((t.names&&t.names[L]&&t.names[L][i])||p.title).slice(0,48);
+return '<li class="tc'+(win?' win':'')+'"><span class="tc-n">'+(i+1)+'</span><img src="'+x(p.img)+'" alt="" loading="lazy" width="64" height="64"><div class="tc-b"><b>'+x(nm)+(win?' <em>🏆 '+x(T.win)+'</em>':'')+'</b><div class="tc-m"><strong>$'+x(p.price)+'</strong>'+(o?'<s>$'+x(o)+'</s>':'')+(off>0?'<i>-'+off+'%</i>':'')+'<span>⭐ '+x(p.rating||'—')+'</span><span>🛒 '+x(p.sold)+'</span></div>'+(note?'<small>'+x(note)+'</small>':'')+'</div><a class="tc-go" href="'+x(p.link)+'" target="_blank" rel="sponsored nofollow noopener" aria-label="'+x(T.buy)+'">↗</a></li>'}}).join('')+'</ol>'
++(function(){{var v=lines.filter(function(l){{return l.indexOf('🏆')===0}})[1];return v?'<p class="tverdict">'+x(v)+'</p>':''}})()
 +'<a class="btn btn-ghost tmore" href="/'+L+'/deals/#'+x(t.niche)+'">'+x(T.more)+' →</a></div>';
 document.getElementById('today').hidden=false;}}).catch(function(){{}});}})();</script>"""
 
@@ -935,6 +936,21 @@ CSS_V7 = r"""
 .tw h3{margin:0;font-size:17px;line-height:1.45}
 .tw-m{display:flex;flex-wrap:wrap;gap:12px;align-items:center;font-size:14px;color:var(--muted)}.tw-m b{font-size:24px;color:var(--ink)}
 .tl{display:flex;flex-direction:column;gap:14px;min-width:0}
+.tcmp{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.tc{position:relative;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:18px;background:var(--card,#fff);border:1px solid var(--line);box-shadow:0 8px 24px -18px rgba(27,17,85,.45);transition:transform .2s,box-shadow .2s}
+.tc:hover{transform:translateY(-2px);box-shadow:0 14px 30px -18px rgba(27,17,85,.55)}
+.tc.win{border:0;background:linear-gradient(var(--card,#fff),var(--card,#fff)) padding-box,linear-gradient(120deg,#F2C266,#FF6FA8,#8B6CFF,#3DD6F5) border-box;border:2px solid transparent;box-shadow:0 14px 34px -16px rgba(242,194,102,.7)}
+.tc-n{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;color:#1B1155;background:var(--violet-soft)}
+.tc.win .tc-n{background:linear-gradient(135deg,#FFE3A0,#F2C266)}
+.tc img{flex:none;width:64px;height:64px;border-radius:14px;object-fit:cover;background:#f4f2fb}
+.tc-b{flex:1;min-width:0;display:grid;gap:3px}
+.tc-b b{font-size:15px;line-height:1.35}.tc-b b em{font-style:normal;font-size:11.5px;font-weight:800;color:#9a6a00;background:var(--gold-soft);padding:2px 8px;border-radius:999px;margin-inline-start:4px;white-space:nowrap}
+.tc-m{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;font-size:13px;color:var(--muted)}
+.tc-m strong{font-size:17px;color:var(--ink,#140D42)}.tc-m s{opacity:.7}.tc-m i{font-style:normal;font-weight:800;color:#e5484d;direction:ltr;unicode-bidi:isolate}
+.tl .tmore{display:inline-flex;margin-top:12px;opacity:1;color:#1B1155;background:var(--card,#fff);border:1px solid var(--line);font-weight:700}
+.tc-b small{color:var(--muted);font-size:12.5px}
+.tc-go{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;text-decoration:none;font-weight:800;color:#1B1155;background:var(--gold-soft)}
+.tverdict{margin:12px 0 0;padding:14px 16px;border-radius:16px;font-weight:700;line-height:1.6;background:linear-gradient(135deg,var(--violet-soft),var(--gold-soft));border:1px solid var(--line)}
 .tpost{padding:18px 20px;border-radius:20px;background:linear-gradient(135deg,var(--violet-soft),var(--gold-soft));border:1px solid var(--line);font-size:14.5px;line-height:1.75}
 .tpost p{margin:0}.tpost p:first-child{font-weight:700;font-size:16px;margin-bottom:4px}
 .tmini{display:grid;grid-template-columns:1fr 1fr;gap:12px}
