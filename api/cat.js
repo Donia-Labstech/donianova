@@ -33,14 +33,20 @@ function card(p, t, i) {
     + `<div style="margin-top:auto"><a class="go buy" href="${esc(p.link)}" target="_blank" rel="sponsored nofollow noopener">${t.go}</a></div></article>`;
 }
 
+const RETIRED = new Set(['bpmonitor', 'thermo']);
+
 module.exports = async (req, res) => {
   const q = req.query || {};
   const lang = ['ar', 'en', 'fr'].includes(q.lang) ? q.lang : 'en';
   const niche = String(q.niche || '').replace(/[^a-z0-9]/g, '');
   const tpl = products.NICHES[niche] ? readTpl(lang, niche) : null;
   if (!tpl) {
-    res.setHeader('Location', `/${lang}/c/`);
-    return res.status(302).end();
+    // retired sections move permanently to the sections index; unknown ones are a real 404 (no soft-404 for Google)
+    if (RETIRED.has(niche)) { res.setHeader('Location', `/${lang}/c/`); return res.status(301).end(); }
+    res.setHeader('Content-Type', 'text/html; charset=utf-8');
+    res.setHeader('Cache-Control', 'public, s-maxage=86400');
+    const msg = { ar: ['الصفحة غير موجودة', 'تصفّح كل الأقسام'], en: ['Page not found', 'Browse all sections'], fr: ['Page introuvable', 'Voir toutes les rubriques'] }[lang];
+    return res.status(404).send(`<!doctype html><html lang="${lang}"${lang === 'ar' ? ' dir="rtl"' : ''}><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>404 · DoniaNova</title></head><body style="font-family:system-ui;background:#140C3D;color:#fff;text-align:center;padding:60px 16px"><h1>${msg[0]}</h1><p><a style="color:#F2C266" href="/${lang}/c/">${msg[1]}</a></p></body></html>`);
   }
   let html = '';
   try {
