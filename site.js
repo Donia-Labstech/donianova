@@ -525,3 +525,104 @@
   }).observe(document.body,{childList:true,subtree:true});
   window.addEventListener('pagehide',function(){if(canSpeak)speechSynthesis.cancel()});
 })();
+
+/* ---------- v15 Nova Night: engagement ---------- */
+(function(){
+  var LG=(document.documentElement.lang||'en').slice(0,2), K=LG==='ar'?'ar':LG==='fr'?'fr':'en';
+  var T={
+    ar:{next:'الاختيار التالي بعد',saved:'محفوظاتي',save:'احفظ المنتج',unsave:'أزل من المحفوظات',remove:'إزالة',
+        empty:'لم تحفظ شيئاً بعد. اضغط القلب على أي منتج يعجبك، وستجده هنا في زيارتك القادمة.',
+        added:'حُفظ في محفوظاتك',back:'مرحباً بعودتك! هذه زيارتك رقم {n} على التوالي',close:'إغلاق',
+        tgT:'لا تفوّت اختيار الغد',tgP:'مقارنة جديدة صادقة كل صباح على قناتنا في تيليغرام، مجاناً.',tgGo:'انضم للقناة',tgNo:'لاحقاً'},
+    en:{next:'Next pick in',saved:'My saved items',save:'Save item',unsave:'Remove from saved',remove:'Remove',
+        empty:'Nothing saved yet. Tap the heart on any product you like and it will be here on your next visit.',
+        added:'Saved to your list',back:'Welcome back! Day {n} in a row',close:'Close',
+        tgT:"Don't miss tomorrow's pick",tgP:'A fresh, honest comparison every morning on our Telegram channel. Free.',tgGo:'Join the channel',tgNo:'Later'},
+    fr:{next:'Prochain choix dans',saved:'Mes favoris',save:'Ajouter aux favoris',unsave:'Retirer des favoris',remove:'Retirer',
+        empty:"Aucun favori pour l'instant. Touchez le cœur d'un produit qui vous plaît : il vous attendra à votre prochaine visite.",
+        added:'Ajouté à vos favoris',back:'Bon retour ! {n} jours de suite',close:'Fermer',
+        tgT:'Ne manquez pas le choix de demain',tgP:'Une comparaison honnête chaque matin sur notre chaîne Telegram. Gratuit.',tgGo:'Rejoindre la chaîne',tgNo:'Plus tard'}
+  }[K];
+  var LS={get:function(k,d){try{var v=localStorage.getItem('dn_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},
+          set:function(k,v){try{localStorage.setItem('dn_'+k,JSON.stringify(v))}catch(e){}}};
+  var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var HEART='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.7 4 7.3 4c2 0 3.6 1.1 4.7 2.7C13.1 5.1 14.7 4 16.7 4c3.6 0 5.9 3.6 4.6 7.1-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg>';
+  function el(t,c,h){var n=document.createElement(t);if(c)n.className=c;if(h!=null)n.innerHTML=h;return n}
+  function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+
+  /* scroll progress */
+  var bar=el('div','nv-prog');bar.setAttribute('aria-hidden','true');document.body.appendChild(bar);
+  var tick=false;function prog(){tick=false;var h=document.documentElement,m=h.scrollHeight-h.clientHeight;bar.style.transform='scaleX('+(m>0?Math.min(1,h.scrollTop/m):0)+')'}
+  addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(prog)}},{passive:true});
+
+  /* toast */
+  var toast=el('div','nv-toast');toast.setAttribute('role','status');document.body.appendChild(toast);var tt;
+  function say(msg){toast.textContent=msg;toast.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('show')},3200)}
+
+  /* countdown to the next pick of the day (the comparison changes at UTC midnight) */
+  var main=document.getElementById('hxMain');
+  if(main){
+    var cd=el('div','nv-cd','<span>'+esc(T.next)+'</span><b>--:--:--</b>');var badge=main.querySelector('.hx-badge');
+    if(badge)badge.insertAdjacentElement('afterend',cd);var cb=cd.querySelector('b');
+    var pad=function(n){return(n<10?'0':'')+n};
+    var run=function(){var now=new Date(),end=Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate()+1),s=Math.max(0,Math.floor((end-now)/1000));
+      cb.textContent=pad(Math.floor(s/3600))+':'+pad(Math.floor(s%3600/60))+':'+pad(s%60)};
+    run();setInterval(run,1000);
+  }
+
+  /* wishlist */
+  var W=LS.get('wish',[]);
+  function has(u){for(var i=0;i<W.length;i++)if(W[i].u===u)return true;return false}
+  function save(){LS.set('wish',W);count();renderList();syncHearts()}
+  var wl=el('button','nv-wl',HEART+'<i></i>');wl.type='button';wl.setAttribute('aria-label',T.saved);wl.title=T.saved;
+  var tr=document.querySelector('.tright');if(tr)tr.insertBefore(wl,tr.firstChild);
+  function count(){var i=wl.querySelector('i');i.textContent=W.length?String(W.length):''}
+  var scrim=el('div','nv-scrim'),dr=el('aside','nv-drawer');dr.setAttribute('aria-label',T.saved);dr.setAttribute('aria-hidden','true');
+  dr.innerHTML='<div class="nv-dh"><h2>'+esc(T.saved)+'</h2><button type="button" class="nv-x" aria-label="'+esc(T.close)+'">×</button></div><ul class="nv-list"></ul>';
+  document.body.appendChild(scrim);document.body.appendChild(dr);
+  var list=dr.querySelector('.nv-list'),lastF=null;
+  function renderList(){
+    if(!W.length){list.innerHTML='<li class="nv-empty" style="display:block;background:none;border:0">'+esc(T.empty)+'</li>';return}
+    list.innerHTML=W.map(function(p,i){return '<li><img src="'+esc(p.i)+'" alt="" loading="lazy"><a href="'+esc(p.u)+'"'+(/^https?:/.test(p.u)&&p.u.indexOf(location.host)<0?' target="_blank" rel="sponsored nofollow noopener"':'')+'>'+esc(p.t)+'</a><button type="button" data-i="'+i+'">'+esc(T.remove)+'</button></li>'}).join('')}
+  function openD(o){dr.classList.toggle('open',o);scrim.classList.toggle('open',o);dr.setAttribute('aria-hidden',o?'false':'true');
+    if(o){lastF=document.activeElement;renderList();dr.querySelector('.nv-x').focus()}else if(lastF)lastF.focus()}
+  wl.addEventListener('click',function(){openD(true)});scrim.addEventListener('click',function(){openD(false)});
+  dr.querySelector('.nv-x').addEventListener('click',function(){openD(false)});
+  addEventListener('keydown',function(e){if(e.key==='Escape'&&dr.classList.contains('open'))openD(false)});
+  list.addEventListener('click',function(e){var b=e.target.closest('button[data-i]');if(!b)return;W.splice(+b.getAttribute('data-i'),1);save()});
+
+  function info(card){
+    var h=card.querySelector('h3 a')||card.querySelector('a.go,a.buy,a[href]');var t=(card.querySelector('h3')||{}).textContent||'';
+    var u=h&&h.getAttribute('href');var im=card.querySelector('img');
+    return u?{u:h.href||u,t:t.trim().slice(0,140),i:im?(im.currentSrc||im.src):''}:null}
+  function syncHearts(){document.querySelectorAll('.nv-heart').forEach(function(b){var on=has(b.getAttribute('data-u'));
+    b.setAttribute('aria-pressed',on?'true':'false');b.setAttribute('aria-label',on?T.unsave:T.save);b.title=on?T.unsave:T.save})}
+  function arm(card){
+    if(card.querySelector('.nv-heart'))return;var p=info(card);if(!p||!p.t)return;
+    var b=el('button','nv-heart',HEART);b.type='button';b.setAttribute('data-u',p.u);card.appendChild(b);
+    b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();var q=info(card)||p;
+      if(has(q.u)){W=W.filter(function(x){return x.u!==q.u})}else{W.unshift(q);W=W.slice(0,60);if(!RM){b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}say(T.added)}
+      save()});
+  }
+  function scan(root){(root||document).querySelectorAll('article.card').forEach(arm);syncHearts()}
+  count();scan();
+  if('MutationObserver' in window){var mt;new MutationObserver(function(){clearTimeout(mt);mt=setTimeout(scan,120)}).observe(document.body,{childList:true,subtree:true})}
+
+  /* visit streak + welcome back */
+  var today=new Date().toISOString().slice(0,10),st=LS.get('streak',{d:'',n:0});
+  if(st.d!==today){var y=new Date(Date.now()-864e5).toISOString().slice(0,10);var n=st.d===y?st.n+1:1;
+    if(n>1)setTimeout(function(){say(T.back.replace('{n}',n))},1800);LS.set('streak',{d:today,n:n})}
+
+  /* telegram follow sheet: after real interest, at most once a week, never after they joined */
+  var tg='https://t.me/donianova_deals',seen=LS.get('tgSheet',0),joined=LS.get('tgJoined',false);
+  document.addEventListener('click',function(e){var a=e.target.closest('a[href*="t.me/donianova"]');if(a)LS.set('tgJoined',true)});
+  if(!joined&&Date.now()-seen>7*864e5){
+    var sh=el('div','nv-sheet');sh.setAttribute('role','dialog');sh.setAttribute('aria-label',T.tgT);
+    sh.innerHTML='<b>'+esc(T.tgT)+' ✈️</b><p>'+esc(T.tgP)+'</p><div class="nv-row"><a href="'+tg+'" target="_blank" rel="noopener">'+esc(T.tgGo)+'</a><button type="button">'+esc(T.tgNo)+'</button></div>';
+    var shown=false;function show(){if(shown)return;shown=true;document.body.appendChild(sh);requestAnimationFrame(function(){sh.classList.add('show')});LS.set('tgSheet',Date.now())}
+    sh.querySelector('button').addEventListener('click',function(){sh.classList.remove('show')});
+    sh.querySelector('a').addEventListener('click',function(){LS.set('tgJoined',true);sh.classList.remove('show')});
+    var t0=Date.now();addEventListener('scroll',function on(){var h=document.documentElement;
+      if(h.scrollTop/(h.scrollHeight-h.clientHeight)>.45&&Date.now()-t0>20000){removeEventListener('scroll',on);show()}},{passive:true});
+  }
+})();
