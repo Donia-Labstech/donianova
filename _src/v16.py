@@ -18,7 +18,7 @@ def _orbit_kf(name):
         c, s = math.cos(t), math.sin(t)
         depth = (s + 1) / 2
         out.append(f"{i*100/n:.2f}%{{translate:calc(var(--rx)*{c:.3f}) calc(var(--ry)*{s:.3f});"
-                   f"scale:{0.72+0.36*depth:.3f};opacity:{0.55+0.45*depth:.2f};z-index:{4 if s > 0.05 else 1}}}")
+                   f"scale:{0.72+0.36*depth:.3f};opacity:{0.55+0.45*depth:.2f};z-index:1}}")
     out.append("}")
     return "".join(out)
 
@@ -97,13 +97,13 @@ CSS_V16 = r"""
   background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.16) 44%,rgba(143,233,255,.14) 50%,rgba(255,154,203,.12) 55%,transparent 66%);
   background-size:260% 100%;background-position:var(--sh,120%) 0;transition:background-position .35s ease-out}
 /* the runner-ups orbit around the pick */
-.hx-mini{--rx:250px;--ry:150px;top:50%!important;left:50%!important;right:auto!important;bottom:auto!important;
+.hx-mini{--rx:275px;--ry:150px;top:50%!important;left:50%!important;right:auto!important;bottom:auto!important;
   margin:-36px 0 0 -95px;animation:nvOrbit 26s linear infinite!important;
   background:linear-gradient(160deg,rgba(46,36,110,.85),rgba(18,14,52,.9))!important;backdrop-filter:blur(10px);
   box-shadow:0 20px 50px -20px rgba(0,0,0,.9),0 0 30px -8px rgba(162,140,255,.45),inset 0 0 0 1px rgba(255,255,255,.12)!important}
 .hx-m2{animation-delay:-13s!important}
 """ + _orbit_kf("nvOrbit") + r"""
-@media (max-width:1180px){.hx-mini{--rx:200px;--ry:130px}}
+@media (max-width:1180px){.hx-mini{--rx:225px;--ry:130px}}
 @media (max-width:1040px) and (min-width:901px){.hx-mini{display:flex!important;--rx:170px;--ry:120px}}
 @media (max-width:900px){
   .hx{min-height:0;padding-block:18px 90px!important}
