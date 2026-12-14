@@ -40,23 +40,35 @@
 .bar{height:10px;border-radius:99px;background:#FFE3DC;margin:10px 4px 4px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--hot),var(--pink));border-radius:99px}
 .meta{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin:0 4px}
 .label{position:fixed;bottom:18px;left:18px;background:var(--ink);color:#fff;padding:10px 18px;border-radius:99px;font-size:14px;z-index:9}
+
+.stk{border-radius:0;clip-path:polygon(50% 0%,65.3% 13%,85.4% 14.6%,87% 34.7%,100% 50%,87% 65.3%,85.4% 85.4%,65.3% 87%,50% 100%,34.7% 87%,14.6% 85.4%,13% 65.3%,0% 50%,13% 34.7%,14.6% 14.6%,34.7% 13%);width:118px;height:118px;top:-22px;left:-18px;background:radial-gradient(circle,#FFE27A 0 55%,var(--sun) 56%);box-shadow:none;filter:drop-shadow(0 10px 14px rgba(0,0,0,.3))}
+.cat{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%231B1530' stroke-opacity='.09' stroke-width='1.4'%3E%3Crect x='14' y='14' width='28' height='28'/%3E%3Crect x='14' y='14' width='28' height='28' transform='rotate(45 28 28)'/%3E%3Ccircle cx='28' cy='28' r='5'/%3E%3Cpath d='M0 0l8 8M56 0l-8 8M0 56l8-8M56 56l-8-8'/%3E%3C/g%3E%3C/svg%3E")}
+.c1{background-color:#E3F7FF}.c2{background-color:#FFF4CC}.c3{background-color:#E6FFF6}.c4{background-color:#F1E9FF}
+.deal:before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.18' stroke-width='1.4'%3E%3Crect x='14' y='14' width='28' height='28'/%3E%3Crect x='14' y='14' width='28' height='28' transform='rotate(45 28 28)'/%3E%3Ccircle cx='28' cy='28' r='5'/%3E%3Cpath d='M0 0l8 8M56 0l-8 8M0 56l8-8M56 56l-8-8'/%3E%3C/g%3E%3C/svg%3E");pointer-events:none}
+.deal>*{position:relative}
+.rank{border-radius:0;clip-path:polygon(50% 0%,65.3% 13%,85.4% 14.6%,87% 34.7%,100% 50%,87% 65.3%,85.4% 85.4%,65.3% 87%,50% 100%,34.7% 87%,14.6% 85.4%,13% 65.3%,0% 50%,13% 34.7%,14.6% 14.6%,34.7% 13%);width:50px;height:50px;padding:0;display:grid;place-items:center;font-size:17px;top:16px;right:16px}
+.band{height:18px;margin:0 5vw 22px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%231B1530' stroke-opacity='.35' stroke-width='1.4'%3E%3Crect x='14' y='14' width='28' height='28'/%3E%3Crect x='14' y='14' width='28' height='28' transform='rotate(45 28 28)'/%3E%3Ccircle cx='28' cy='28' r='5'/%3E%3Cpath d='M0 0l8 8M56 0l-8 8M0 56l8-8M56 56l-8-8'/%3E%3C/g%3E%3C/svg%3E") center/18px 18px;border-radius:99px;opacity:.9}
+.khatam{display:inline-block;width:30px;height:30px;clip-path:polygon(50% 0%,65.3% 13%,85.4% 14.6%,87% 34.7%,100% 50%,87% 65.3%,85.4% 85.4%,65.3% 87%,50% 100%,34.7% 87%,14.6% 85.4%,13% 65.3%,0% 50%,13% 34.7%,14.6% 14.6%,34.7% 13%);background:conic-gradient(var(--hot),var(--pink),var(--violet),var(--mint),var(--sun),var(--hot));animation:spin8 12s linear infinite;vertical-align:-6px;margin-inline-end:6px}
+@keyframes spin8{to{rotate:360deg}}
+.logo .khatam{width:26px;height:26px}
+.label{display:grid;gap:2px;max-width:340px;line-height:1.5}.label small{opacity:.75;font-size:12px}
 </style></head><body>
 <div class="tick"><div id="tk"></div></div>
-<header class="nav"><span class="logo">✦ Donia<b>Nova</b></span><div class="ns"><span>ابحث بين 600+ عرض…</span><i class="ib">📷</i><i class="ib">🎙️</i><a class="go">ابحث</a></div><nav><a>العروض</a><a>الأقسام</a><a>الأدلة</a><a>♡</a></nav></header>
+<header class="nav"><span class="logo"><i class="khatam"></i>Donia<b>Nova</b></span><div class="ns"><span>ابحث بين 600+ عرض…</span><i class="ib">📷</i><i class="ib">🎙️</i><a class="go">ابحث</a></div><nav><a>العروض</a><a>الأقسام</a><a>الأدلة</a><a>♡</a></nav></header>
 <section class="bento">
 <div class="t deal"><div><span class="cta" style="padding:6px 14px;font-size:14px">⚡ صفقة اليوم</span><h1>سماعات Lenovo بنصف السعر</h1><p>تقييم 95% · أكثر من 32 ألف مبيع</p>
-<div class="cd"><div><b id="h">06</b><small>ساعة</small></div><div><b id="m">38</b><small>دقيقة</small></div><div><b id="s">12</b><small>ثانية</small></div></div><br><a class="cta">اطلبها الآن ←</a></div>
-<div class="img"><span class="stk">-53%<small>خصم</small></span><img src="/img/lenovo-thinkplus.jpg" alt=""></div></div>
+<div class="cd"><div><b id="h">٠٦</b><small>ساعة</small></div><div><b id="m">٣٨</b><small>دقيقة</small></div><div><b id="s">١٢</b><small>ثانية</small></div></div><br><a class="cta">اطلبها الآن ←</a></div>
+<div class="img"><span class="stk"><span>-53%<small>خصم</small></span></span><img src="/img/lenovo-thinkplus.jpg" alt=""></div></div>
 <a class="t cat c1"><div><h3>تي في بوكس</h3><p>حوّل تلفازك إلى ذكي</p></div><span class="e">📺</span></a>
 <a class="t cat c2"><div><h3>هواتف</h3><p>نسخ عالمية</p></div><span class="e">📱</span></a>
 <a class="t cat c3"><div><h3>السفر</h3><p>حقائب وتقنيات</p></div><span class="e">✈️</span></a>
 <a class="t cat c4"><div><h3>اسأل نوفا</h3><p>بالصوت أو بالصورة</p></div><span class="e">✨</span></a>
 </section>
-<section class="sec"><div class="sh"><h2>🔥 الأكثر طلباً الآن</h2><span class="live">● مباشر</span><div class="pills"><a class="on">🛒 الأكثر مبيعاً</a><a>⭐ الأعلى تقييماً</a><a>💰 الأقل سعراً</a></div></div><div class="grid" id="g"></div></section>
-<div class="label">اتجاه ج · سوق نابض</div>
+<div class="band"></div><section class="sec"><div class="sh"><h2><i class="khatam"></i>الأكثر طلباً الآن</h2><span class="live">● مباشر</span><div class="pills"><a class="on">🛒 الأكثر مبيعاً</a><a>⭐ الأعلى تقييماً</a><a>💰 الأقل سعراً</a></div></div><div class="grid" id="g"></div></section>
+<div class="label"><b>اتجاه ج: سوق نابض</b><small>الإلهام: صفحات Gumroad وطاقة Duolingo</small><small>لمسة دنيا نوفا: هوية عربية، نجمة ثمانية وزليج وأرقام عربية في العدّاد</small></div>
 <script src="/mock/data.js"></script><script>
 const t=["اشترى أحدهم من الجزائر <b>سماعات Lenovo</b>","🔥 <b>الميزان الذكي</b> نزل إلى $12.87","⭐ دليل جديد: كيف تختار الخاتم الذكي","🎁 كود خصم <b>حتى $66</b> على الطلبات الكبيرة"];
 tk.innerHTML=(t.concat(t)).map(x=>`<span>${x}</span>`).join('');
 g.innerHTML=MOCK.map((x,i)=>{const d=Math.round(100-x.p/x.o*100);return `<article class="card"><img src="${x.img}" alt=""><span class="rank">#${i+1}</span><span class="off">-${d}%</span><h4>${x.n}</h4><div class="row"><span class="price">$${x.p}</span><span class="old">$${x.o}</span></div><div class="bar"><i style="width:${88-i*14}%"></i></div><div class="meta"><span>${x.s} مبيع</span><span>★ ${x.r}</span></div></article>`}).join('');
-let T=6*3600+38*60+12;setInterval(()=>{T--;h.textContent=String(T/3600|0).padStart(2,0);m.textContent=String(T%3600/60|0).padStart(2,0);s.textContent=String(T%60).padStart(2,0)},1000);
+const ar=n=>String(n).padStart(2,0).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);let T=6*3600+38*60+12;setInterval(()=>{T--;h.textContent=ar(T/3600|0);m.textContent=ar(T%3600/60|0);s.textContent=ar(T%60)},1000);
 </script></body></html>

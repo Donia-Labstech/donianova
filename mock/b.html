@@ -50,19 +50,41 @@ h1 span{background:linear-gradient(90deg,var(--gold),#FF9DCB,var(--v3));-webkit-
 .row{display:flex;align-items:baseline;gap:10px;margin:0 4px}.price{font:400 30px "Lalezar";color:var(--v1)}.old{color:#ABA7C6;text-decoration:line-through}
 .meta{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;margin:8px 4px 0}
 .label{position:fixed;bottom:18px;left:18px;background:var(--ink);color:#fff;padding:10px 18px;border-radius:99px;font-size:14px;z-index:9}
+
+.nova{position:absolute;z-index:4;left:6vw;top:150px;display:flex;flex-direction:column;align-items:center;gap:14px;width:250px}
+.orb{position:relative;width:132px;height:132px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 12%,#FFE9A8 28%,#FFB86B 48%,#B36BFF 72%,#5B2BD9 100%);box-shadow:0 0 40px 8px rgba(255,200,120,.55),0 0 120px 30px rgba(155,90,255,.55);animation:breathe 4s ease-in-out infinite}
+.orb:before{content:"";position:absolute;inset:-22px;border-radius:50%;border:1.5px solid rgba(255,220,160,.5);animation:ripple 2.4s ease-out infinite}
+.orb:after{content:"";position:absolute;inset:-22px;border-radius:50%;border:1.5px solid rgba(255,220,160,.5);animation:ripple 2.4s ease-out 1.2s infinite}
+@keyframes ripple{from{scale:.75;opacity:1}to{scale:1.35;opacity:0}}
+@keyframes breathe{50%{scale:1.05;translate:0 -6px}}
+.eyes{position:absolute;top:50px;left:0;right:0;display:flex;justify-content:center;gap:24px}
+.eyes i{width:13px;height:19px;border-radius:50%;background:#2A1466;animation:blink 5s infinite}
+@keyframes blink{0%,46%,50%,100%{scale:1 1}48%{scale:1 .1}}
+.mouth{position:absolute;top:80px;left:50%;width:26px;height:12px;margin-left:-13px;border-bottom:3px solid #2A1466;border-radius:0 0 50% 50%}
+.bubble{position:relative;background:#fff;color:var(--ink);border-radius:20px;padding:14px 16px;font-size:14.5px;line-height:1.7;box-shadow:0 20px 50px -20px rgba(0,0,0,.6);text-align:right}
+.bubble:after{content:"";position:absolute;bottom:-9px;left:50%;margin-left:-9px;width:18px;height:18px;background:#fff;rotate:45deg;border-radius:3px}
+.bubble b{color:var(--v1)}
+.voice{display:flex;gap:4px;align-items:center;height:26px}.voice i{width:4px;border-radius:4px;background:linear-gradient(var(--gold),var(--v2));animation:vb 1s ease-in-out infinite}
+.voice i:nth-child(1){height:10px}.voice i:nth-child(2){height:22px;animation-delay:.1s}.voice i:nth-child(3){height:14px;animation-delay:.2s}.voice i:nth-child(4){height:26px;animation-delay:.3s}.voice i:nth-child(5){height:12px;animation-delay:.4s}.voice i:nth-child(6){height:20px;animation-delay:.5s}.voice i:nth-child(7){height:9px;animation-delay:.6s}
+@keyframes vb{50%{scale:1 .35}}
+.nname{font:400 22px "Lalezar";color:var(--gold);margin-top:-4px}
+.say{display:flex;gap:8px;align-items:flex-start;margin:10px 4px 0;font-size:12.5px;line-height:1.6;color:var(--muted)}
+.say i{flex:none;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 12%,#FFE9A8 30%,#B36BFF 75%);box-shadow:0 0 10px rgba(179,107,255,.6)}
+.label{display:grid;gap:2px;max-width:340px;line-height:1.5}.label small{opacity:.75;font-size:12px}
+@media(max-width:1100px){.nova{display:none}}
 </style></head><body>
 <div class="top"><div class="aur"><i></i><i></i><i></i></div><div class="stars"></div>
 <header class="nav"><span class="logo">✦ Donia<b>Nova</b></span><nav><a>الرئيسية</a><a>العروض</a><a>الأقسام</a><a>أدلة الشراء</a></nav><div class="s"><i class="ib">🔍</i><i class="ib g">🎙️</i><i class="ib">♡</i></div></header>
-<div class="center"><span class="chip">● أسعار حيّة من علي إكسبريس · تتحدث كل ساعة</span>
+<div class="nova"><div class="bubble">أهلاً، أنا <b>نوفا</b> ✨<br>قل لي: «سماعات تحت 15 دولار» وأجيبك بصوتي.</div><div class="orb"><div class="eyes"><i></i><i></i></div><div class="mouth"></div></div><div class="voice"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="nname">نوفا تسمعك</span></div><div class="center"><span class="chip">● أسعار حيّة من علي إكسبريس · تتحدث كل ساعة</span>
 <h1>اختيارات ذكية <span>تدور حولك</span></h1>
 <p class="lead">كل يوم نجمة جديدة: منتج مختار بالأرقام، تقييم 85% فأكثر، وعيوبه بصراحة.</p>
 <div class="hs"><span>قل لنوفا ماذا تريد…</span><i class="ib">📷</i><i class="ib g">🎙️</i><a class="go">ابحث</a></div></div>
 <div class="scene"><div class="ring" id="ring"></div></div><div class="wave"></div></div>
 <section class="sec"><div class="sh"><div><h2>🔥 الأكثر طلباً الآن</h2><p>أكثر المنتجات مبيعاً بتقييم 85% فأكثر.</p></div>
 <div class="pills"><a class="on">🛒 الأكثر مبيعاً</a><a>⭐ الأعلى تقييماً</a><a>💰 الأقل سعراً</a></div></div><div class="grid" id="g"></div></section>
-<div class="label">اتجاه ب · الشفق والمدار</div>
+<div class="label"><b>اتجاه ب: الشفق والمدار</b><small>الإلهام: Apple Vision Pro وشفق Stripe</small><small>لمسة دنيا نوفا: نوفا شخصية حيّة تسمعك وتجيبك بصوتها، والمنتجات تدور حولها</small></div>
 <script src="/mock/data.js"></script><script>
 const L=MOCK.concat(MOCK.slice(0,4)),n=L.length,R=430;
 ring.innerHTML=L.map((x,i)=>`<div class="c ${i==0?'pick':''}" style="transform:rotateY(${i*360/n}deg) translateZ(${R}px)">${i==0?'<span class="k">👑 اختيار اليوم</span>':''}<img src="${x.img}" alt=""><div class="t">${x.n}</div><b>$${x.p} <small>$${x.o}</small></b></div>`).join('');
-g.innerHTML=MOCK.map((x,i)=>`<article class="card"><img src="${x.img}" alt=""><span class="rank">${i+1}</span><span class="badge">★ الأكثر مبيعاً</span><h4>${x.n}</h4><div class="row"><span class="price">$${x.p}</span><span class="old">$${x.o}</span></div><div class="meta"><span>${x.s} مبيع</span><span>★ ${x.r}</span></div></article>`).join('');
+g.innerHTML=MOCK.map((x,i)=>`<article class="card"><img src="${x.img}" alt=""><span class="rank">${i+1}</span><span class="badge">★ الأكثر مبيعاً</span><h4>${x.n}</h4><div class="row"><span class="price">$${x.p}</span><span class="old">$${x.o}</span></div><div class="meta"><span>${x.s} مبيع</span><span>★ ${x.r}</span></div><div class="say"><i></i><span>نوفا: «مناسب لك إن كنت ${x.y}»</span></div></article>`).join('');
 </script></body></html>

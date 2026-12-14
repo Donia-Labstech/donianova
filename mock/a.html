@@ -45,6 +45,21 @@ h1 em{font-style:normal;background:linear-gradient(100deg,#B4832B,#F0CD74 40%,#B
 .card h4{font-weight:500;font-size:16px;line-height:1.6;margin:12px 4px 8px;height:52px;overflow:hidden}
 .meta{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;margin:10px 4px 2px}
 .label{position:fixed;bottom:18px;left:18px;background:var(--ink);color:#fff;padding:10px 18px;border-radius:99px;font-size:14px}
+
+.stage{height:640px}.pick img{aspect-ratio:4/3}
+.verdict{margin:14px 4px 2px;padding:14px;border-radius:20px;background:linear-gradient(180deg,#FFFBF0,#fff);box-shadow:0 0 0 1px #F3E6C4;display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:center}
+.gauge{position:relative;width:96px;height:56px}.gauge svg{width:96px;height:56px;overflow:visible}
+.gauge .needle{position:absolute;left:47px;bottom:4px;width:2px;height:42px;background:var(--ink);transform-origin:50% 100%;border-radius:2px;rotate:-90deg;animation:needle 1.6s cubic-bezier(.2,1.4,.4,1) .4s forwards}
+.gauge .needle:after{content:"";position:absolute;bottom:-5px;left:-4px;width:10px;height:10px;border-radius:50%;background:var(--ink)}
+@keyframes needle{to{rotate:var(--deg)}}
+.gauge b{position:absolute;bottom:-22px;width:100%;text-align:center;font:700 20px "El Messiri"}
+.vt{font-size:13px;line-height:1.7}.vt strong{display:block;font:700 15px "El Messiri";color:#8A6315;margin-bottom:2px}
+.vt .y:before{content:"✓ ";color:#1E9E6A;font-weight:700}.vt .x:before{content:"✗ ";color:#C2412D;font-weight:700}
+.vbar{display:flex;align-items:center;gap:8px;margin:10px 4px 0;font-size:12px;color:#8A6315;font-weight:600}
+.vbar i{flex:1;height:6px;border-radius:99px;background:#F4ECD8;overflow:hidden}.vbar i:after{content:"";display:block;height:100%;width:var(--w);background:linear-gradient(90deg,var(--gold2),var(--gold));border-radius:99px}
+.vbar b{font:700 15px "El Messiri";color:var(--ink)}
+.vfit{font-size:12.5px;color:var(--muted);margin:6px 4px 0;line-height:1.6;height:40px;overflow:hidden}.vfit:before{content:"✓ ";color:#1E9E6A;font-weight:700}
+.label{display:grid;gap:2px;max-width:330px;line-height:1.5}.label small{opacity:.75;font-size:12px}
 </style></head><body>
 <header class="nav"><a class="logo">✦ Donia<b>Nova</b></a><nav><a class="on">الرئيسية</a><a>العروض</a><a>الأقسام</a><a>أدلة الشراء</a></nav>
 <div class="nsearch"><span>ابحث عن منتج…</span><i class="ib">📷</i><i class="ib g">🎙️</i></div></header>
@@ -57,13 +72,13 @@ h1 em{font-style:normal;background:linear-gradient(100deg,#B4832B,#F0CD74 40%,#B
 </div>
 <div class="stage" id="stage"><div class="halo"></div>
 <article class="pick"><span class="crown">👑 اختيار اليوم</span><img src="/img/lenovo-thinkplus.jpg" alt=""><h3>سماعات Lenovo thinkplus اللاسلكية</h3>
-<div class="row"><span class="price">$11.27</span><span class="old">$23.97</span><span class="off">-53%</span></div></article></div>
+<div class="row"><span class="price">$11.27</span><span class="old">$23.97</span><span class="off">-53%</span></div><div class="verdict"><div class="gauge" style="--deg:74deg"><svg viewBox="0 0 96 56"><path d="M8 52a40 40 0 0 1 80 0" fill="none" stroke="#F1E6CC" stroke-width="9" stroke-linecap="round"/><path d="M8 52a40 40 0 0 1 80 0" fill="none" stroke="url(#gg)" stroke-width="9" stroke-linecap="round" stroke-dasharray="125.7" stroke-dashoffset="11.3"/><defs><linearGradient id="gg"><stop offset="0" stop-color="#F3D88A"/><stop offset="1" stop-color="#C79A3A"/></linearGradient></defs></svg><i class="needle"></i><b>9.1</b></div><div class="vt"><strong>ميزان نوفا الصادق</strong><div class="y">يناسبك إن أردت صوتاً نظيفاً بسعر رمزي</div><div class="x">لا يناسبك إن احتجت عزلاً قوياً للضجيج</div></div></div></article></div>
 </section>
 <section class="sec"><div class="sh"><div><h2>🔥 الأكثر طلباً الآن</h2><p>أكثر المنتجات مبيعاً بتقييم 85% فأكثر.</p></div>
 <div class="pills"><a class="on">🛒 الأكثر مبيعاً</a><a>⭐ الأعلى تقييماً</a><a>💰 الأقل سعراً</a></div></div>
 <div class="grid" id="g"></div></section>
-<div class="label">اتجاه أ · لؤلؤ وذهب</div>
+<div class="label"><b>اتجاه أ: لؤلؤ وذهب</b><small>الإلهام: متجر Apple ومراجعات Wirecutter</small><small>لمسة دنيا نوفا: ميزان نوفا الصادق، حكم من 10 لكل منتج، ولمن يناسب ولمن لا</small></div>
 <script src="/mock/data.js"></script><script>
-g.innerHTML=MOCK.map((x,i)=>`<article class="card"><img src="${x.img}" alt=""><span class="rank">#${i+1}</span><span class="badge">★ الأكثر مبيعاً</span><h4>${x.n}</h4><div class="row"><span class="price" style="font-size:24px">$${x.p}</span><span class="old">$${x.o}</span></div><div class="meta"><span>${x.s} مبيع</span><span>★ ${x.r}</span></div></article>`).join('');
+g.innerHTML=MOCK.map((x,i)=>`<article class="card"><img src="${x.img}" alt=""><span class="rank">#${i+1}</span><span class="badge">★ الأكثر مبيعاً</span><h4>${x.n}</h4><div class="row"><span class="price" style="font-size:24px">$${x.p}</span><span class="old">$${x.o}</span></div><div class="meta"><span>${x.s} مبيع</span><span>★ ${x.r}</span></div><div class="vbar">ميزان نوفا<i style="--w:${x.v*10}%"></i><b>${x.v}</b></div><div class="vfit">${x.y}</div></article>`).join('');
 for(let i=0;i<14;i++){const s=document.createElement('i');s.className='spark';s.style.cssText=`top:${Math.random()*95}%;left:${Math.random()*95}%;animation-delay:${-Math.random()*3}s;scale:${.5+Math.random()}`;stage.appendChild(s)}
 </script></body></html>
