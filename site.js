@@ -620,11 +620,11 @@ if(location.hash&&/^#w\d+$/.test(location.hash)){var el=document.getElementById(
 
 (function(){var h=location.hostname;
  if(!/\.vercel\.app$/.test(h)||h==='donianova.vercel.app')return;
- var k='dn-pal',p=localStorage.getItem(k)||'emerald',L=document.querySelector('link[href^="/style"]');
- function set(v){p=v;localStorage.setItem(k,v);if(L)L.href=v==='emerald'?'/style-emerald.css':'/style.css';
+ var k='dn-pal2',p=localStorage.getItem(k)||'lab',L=document.querySelector('link[href^="/style"]');
+ function set(v){p=v;localStorage.setItem(k,v);if(L)L.href=v==='lab'?'/style-lab.css':v==='emerald'?'/style-emerald.css':'/style.css';
   document.querySelectorAll('.pz-pal button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.v===v)})}
  var w=document.createElement('div');w.className='pz-pal';
- w.innerHTML='<span>🎨 الألوان</span><button type="button" data-v="emerald">زمرد وذهب</button><button type="button" data-v="old">الحالية</button>';
+ w.innerHTML='<span>🎨 الألوان</span><button type="button" data-v="lab">ألوان المختبر</button><button type="button" data-v="emerald">زمرد وذهب</button><button type="button" data-v="old">الحالية</button>';
  w.addEventListener('click',function(e){var b=e.target.closest('button');if(b)set(b.dataset.v)});
  document.body.appendChild(w);set(p);
 })();

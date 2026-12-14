@@ -154,11 +154,21 @@ PREVIEW_JS = r"""
 # and pinks moved to aqua. Gold, white, black, reds and brand blues stay.
 import re as _re, colorsys as _cs
 
-def _shift(r, g, b):
+def _shift(r, g, b, mode="emerald"):
     h, l, s = _cs.rgb_to_hls(r / 255, g / 255, b / 255)
     H = h * 360
     if s < 0.12:
         return r, g, b
+    if mode == "lab":           # DONIA LABS TECH logo: royal/electric blue, cyan neon, gold stays
+        if 235 <= H < 300:
+            H = 221 + (H - 255) * 0.15
+            s = min(1, s * 1.05)
+        elif 300 <= H < 350:
+            H = 192 + (H - 325) * 0.15
+        else:
+            return r, g, b
+        R, G, B = _cs.hls_to_rgb((H % 360) / 360, l, s)
+        return round(R * 255), round(G * 255), round(B * 255)
     if 235 <= H < 300:          # violet / indigo -> emerald
         H = 158 + (H - 255) * 0.25
         s = min(s * 0.92, 0.72 if l > 0.55 else 1)
@@ -169,16 +179,16 @@ def _shift(r, g, b):
     R, G, B = _cs.hls_to_rgb((H % 360) / 360, l, s)
     return round(R * 255), round(G * 255), round(B * 255)
 
-def recolor(css):
+def recolor(css, mode="emerald"):
     def hx(m):
         v = m.group(1)
         if len(v) == 3:
             v = "".join(c * 2 for c in v)
         r, g, b = (int(v[i:i + 2], 16) for i in (0, 2, 4))
-        return "#%02X%02X%02X" % _shift(r, g, b)
+        return "#%02X%02X%02X" % _shift(r, g, b, mode)
     css = _re.sub(r"#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{3})\b(?![0-9A-Fa-f])", hx, css)
     def rg(m):
-        r, g, b = _shift(int(m.group(2)), int(m.group(3)), int(m.group(4)))
+        r, g, b = _shift(int(m.group(2)), int(m.group(3)), int(m.group(4)), mode)
         return "%s(%d,%d,%d" % (m.group(1), r, g, b)
     css = _re.sub(r"(rgba?)\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)", rg, css)
     return css
@@ -187,11 +197,11 @@ def recolor(css):
 PALETTE_JS = r"""
 (function(){var h=location.hostname;
  if(!/\.vercel\.app$/.test(h)||h==='donianova.vercel.app')return;
- var k='dn-pal',p=localStorage.getItem(k)||'emerald',L=document.querySelector('link[href^="/style"]');
- function set(v){p=v;localStorage.setItem(k,v);if(L)L.href=v==='emerald'?'/style-emerald.css':'/style.css';
+ var k='dn-pal2',p=localStorage.getItem(k)||'lab',L=document.querySelector('link[href^="/style"]');
+ function set(v){p=v;localStorage.setItem(k,v);if(L)L.href=v==='lab'?'/style-lab.css':v==='emerald'?'/style-emerald.css':'/style.css';
   document.querySelectorAll('.pz-pal button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.v===v)})}
  var w=document.createElement('div');w.className='pz-pal';
- w.innerHTML='<span>🎨 الألوان</span><button type="button" data-v="emerald">زمرد وذهب</button><button type="button" data-v="old">الحالية</button>';
+ w.innerHTML='<span>🎨 الألوان</span><button type="button" data-v="lab">ألوان المختبر</button><button type="button" data-v="emerald">زمرد وذهب</button><button type="button" data-v="old">الحالية</button>';
  w.addEventListener('click',function(e){var b=e.target.closest('button');if(b)set(b.dataset.v)});
  document.body.appendChild(w);set(p);
 })();

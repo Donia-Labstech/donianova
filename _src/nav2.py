@@ -168,7 +168,7 @@ CSS_NAV2 = r"""
 .nv-c i{font-style:normal;font-size:22px;width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:13px;background:rgba(255,255,255,.08);transition:transform .3s}
 .nv-c b{display:block;color:#fff;font-size:14px;font-weight:600;line-height:1.35}
 .nv-c small{display:block;color:rgba(255,255,255,.55);font-size:12px;line-height:1.45;margin-top:2px}
-.nv-c:hover{transform:translateY(-3px);background:rgba(230,185,91,.09);border-color:rgba(230,185,91,.45)}
+.nv-c:hover{transform:translateY(-3px);background:rgba(230,185,91,.09);border-color:rgba(230,185,91,.45);box-shadow:0 14px 30px -16px rgba(42,171,238,.75),0 0 0 1px rgba(127,233,255,.12)}
 .nv-c:hover i{transform:scale(1.12) rotate(-6deg)}
 .nv-c:hover b{color:#F2C266}
 @media (max-width:980px){.mg-grid.nv{grid-template-columns:1fr;padding-top:10px}
