@@ -1,0 +1,68 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DoniaNova · اتجاه ب: الشفق والمدار</title>
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Readex+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1A1446;--muted:#6F6A99;--v1:#7B4DFF;--v2:#FF5FA2;--v3:#29D3C2;--gold:#FFC857}
+*{box-sizing:border-box;margin:0}body{font-family:"Readex Pro",sans-serif;color:var(--ink);background:#F6F3FF}
+.top{position:relative;overflow:hidden;background:#160E4A;color:#fff;padding-bottom:40px}
+.aur{position:absolute;inset:-20%;filter:blur(60px);opacity:.85;pointer-events:none}
+.aur i{position:absolute;border-radius:50%;mix-blend-mode:screen;animation:drift 16s ease-in-out infinite alternate}
+.aur i:nth-child(1){width:55%;height:60%;left:5%;top:10%;background:#7B4DFF}
+.aur i:nth-child(2){width:45%;height:50%;right:0;top:0;background:#FF5FA2;animation-duration:19s}
+.aur i:nth-child(3){width:40%;height:45%;left:35%;bottom:0;background:#29D3C2;animation-duration:23s}
+@keyframes drift{to{translate:12% -8%;scale:1.2}}
+.stars{position:absolute;inset:0;background-image:radial-gradient(1.5px 1.5px at 20% 30%,#fff,transparent),radial-gradient(1px 1px at 70% 20%,#fff,transparent),radial-gradient(1.2px 1.2px at 40% 70%,#fff,transparent),radial-gradient(1px 1px at 85% 60%,#fff,transparent),radial-gradient(1.5px 1.5px at 10% 85%,#fff,transparent),radial-gradient(1px 1px at 55% 45%,#fff,transparent);background-size:340px 340px;opacity:.8;animation:tw 4s ease-in-out infinite alternate}
+@keyframes tw{to{opacity:.35}}
+.nav{position:relative;z-index:3;display:flex;align-items:center;gap:26px;padding:20px 6vw}
+.logo{font:400 30px "Lalezar"}.logo b{color:var(--gold);font-weight:400}
+.nav nav{display:flex;gap:22px;opacity:.85}.nav .s{margin-inline-start:auto;display:flex;gap:8px}
+.ib{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.14);backdrop-filter:blur(8px)}
+.ib.g{background:var(--gold);color:#3b2a00}
+.center{position:relative;z-index:3;text-align:center;padding:40px 6vw 0}
+.chip{display:inline-block;padding:8px 18px;border-radius:99px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);font-size:14px}
+h1{font:400 clamp(52px,6.6vw,104px)/1.15 "Lalezar";margin:20px 0 10px;text-shadow:0 10px 50px rgba(123,77,255,.6)}
+h1 span{background:linear-gradient(90deg,var(--gold),#FF9DCB,var(--v3));-webkit-background-clip:text;color:transparent}
+.lead{font-size:19px;opacity:.85;max-width:640px;margin:0 auto}
+.hs{margin:30px auto 0;display:flex;align-items:center;gap:10px;background:#fff;color:var(--ink);border-radius:99px;padding:10px 10px 10px 22px;max-width:640px;box-shadow:0 0 0 6px rgba(255,255,255,.12),0 30px 80px -20px #7B4DFF}
+.hs span{flex:1;color:#9A96B5;text-align:right}.hs .ib{background:#F1ECFF}.hs .ib.g{background:var(--gold)}
+.go{background:linear-gradient(90deg,var(--v1),var(--v2));color:#fff;border-radius:99px;padding:14px 30px;font-weight:600}
+.scene{position:relative;z-index:2;height:380px;perspective:1300px;margin-top:20px}
+.ring{position:absolute;left:50%;top:40px;width:220px;height:300px;margin-left:-110px;transform-style:preserve-3d;animation:rot 28s linear infinite}
+@keyframes rot{from{transform:rotateX(-8deg) rotateY(0)}to{transform:rotateX(-8deg) rotateY(360deg)}}
+.ring .c{position:absolute;inset:0;background:#fff;color:var(--ink);border-radius:22px;padding:12px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);backface-visibility:hidden}
+.ring .c img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px}.ring .c b{display:block;font-size:22px;margin-top:8px}.ring .c small{color:#A39FC0;text-decoration:line-through}
+.ring .c .t{font-size:13px;height:40px;overflow:hidden;line-height:1.5}
+.ring .c.pick{box-shadow:0 0 0 3px var(--gold),0 0 60px rgba(255,200,87,.7)}
+.ring .c .k{position:absolute;top:-12px;right:14px;background:var(--gold);color:#3b2a00;font-weight:700;font-size:12px;padding:5px 12px;border-radius:99px}
+.wave{position:absolute;bottom:-1px;left:0;right:0;height:90px;background:#F6F3FF;clip-path:ellipse(70% 100% at 50% 100%);z-index:3}
+.sec{padding:30px 6vw 80px}.sh{display:flex;align-items:end;justify-content:space-between;margin-bottom:26px}
+.sh h2{font:400 46px "Lalezar"}.sh p{color:var(--muted)}
+.pills{display:flex;gap:10px}.pills a{padding:10px 18px;border-radius:99px;background:#fff;box-shadow:0 2px 10px rgba(26,20,70,.08)}.pills a.on{background:linear-gradient(90deg,var(--v1),var(--v2));color:#fff}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.card{position:relative;background:#fff;border-radius:24px;padding:14px;transition:.35s;box-shadow:0 20px 40px -30px rgba(26,20,70,.5)}
+.card:before{content:"";position:absolute;inset:-2px;border-radius:26px;padding:2px;background:linear-gradient(135deg,var(--v1),var(--v2),var(--v3));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.0;transition:.35s}
+.card:hover{translate:0 -8px}.card:hover:before{opacity:1}
+.card:nth-child(1):before{opacity:1}
+.card img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:18px}
+.rank{position:absolute;top:22px;right:22px;font:400 22px "Lalezar";color:#fff;background:linear-gradient(135deg,var(--v1),var(--v2));width:42px;height:42px;border-radius:14px;display:grid;place-items:center}
+.badge{position:absolute;top:24px;left:22px;background:var(--gold);color:#3b2a00;font-size:12px;font-weight:700;padding:5px 11px;border-radius:99px}
+.card h4{font-weight:500;font-size:16px;line-height:1.6;margin:12px 4px 6px;height:52px;overflow:hidden}
+.row{display:flex;align-items:baseline;gap:10px;margin:0 4px}.price{font:400 30px "Lalezar";color:var(--v1)}.old{color:#ABA7C6;text-decoration:line-through}
+.meta{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;margin:8px 4px 0}
+.label{position:fixed;bottom:18px;left:18px;background:var(--ink);color:#fff;padding:10px 18px;border-radius:99px;font-size:14px;z-index:9}
+</style></head><body>
+<div class="top"><div class="aur"><i></i><i></i><i></i></div><div class="stars"></div>
+<header class="nav"><span class="logo">✦ Donia<b>Nova</b></span><nav><a>الرئيسية</a><a>العروض</a><a>الأقسام</a><a>أدلة الشراء</a></nav><div class="s"><i class="ib">🔍</i><i class="ib g">🎙️</i><i class="ib">♡</i></div></header>
+<div class="center"><span class="chip">● أسعار حيّة من علي إكسبريس · تتحدث كل ساعة</span>
+<h1>اختيارات ذكية <span>تدور حولك</span></h1>
+<p class="lead">كل يوم نجمة جديدة: منتج مختار بالأرقام، تقييم 85% فأكثر، وعيوبه بصراحة.</p>
+<div class="hs"><span>قل لنوفا ماذا تريد…</span><i class="ib">📷</i><i class="ib g">🎙️</i><a class="go">ابحث</a></div></div>
+<div class="scene"><div class="ring" id="ring"></div></div><div class="wave"></div></div>
+<section class="sec"><div class="sh"><div><h2>🔥 الأكثر طلباً الآن</h2><p>أكثر المنتجات مبيعاً بتقييم 85% فأكثر.</p></div>
+<div class="pills"><a class="on">🛒 الأكثر مبيعاً</a><a>⭐ الأعلى تقييماً</a><a>💰 الأقل سعراً</a></div></div><div class="grid" id="g"></div></section>
+<div class="label">اتجاه ب · الشفق والمدار</div>
+<script src="/mock/data.js"></script><script>
+const L=MOCK.concat(MOCK.slice(0,4)),n=L.length,R=430;
+ring.innerHTML=L.map((x,i)=>`<div class="c ${i==0?'pick':''}" style="transform:rotateY(${i*360/n}deg) translateZ(${R}px)">${i==0?'<span class="k">👑 اختيار اليوم</span>':''}<img src="${x.img}" alt=""><div class="t">${x.n}</div><b>$${x.p} <small>$${x.o}</small></b></div>`).join('');
+g.innerHTML=MOCK.map((x,i)=>`<article class="card"><img src="${x.img}" alt=""><span class="rank">${i+1}</span><span class="badge">★ الأكثر مبيعاً</span><h4>${x.n}</h4><div class="row"><span class="price">$${x.p}</span><span class="old">$${x.o}</span></div><div class="meta"><span>${x.s} مبيع</span><span>★ ${x.r}</span></div></article>`).join('');
+</script></body></html>

@@ -1,0 +1,62 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DoniaNova · اتجاه ج: سوق نابض</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1B1530;--muted:#6E6886;--hot:#FF4D2E;--pink:#FF2E8A;--sun:#FFD23F;--mint:#14C9A0;--sky:#3D7BFF;--violet:#6B3BFF}
+*{box-sizing:border-box;margin:0}body{font-family:"Baloo Bhaijaan 2",sans-serif;color:var(--ink);background:#FFF;}
+.tick{background:var(--ink);color:#fff;font-size:14px;overflow:hidden;white-space:nowrap}
+.tick div{display:inline-block;padding:8px 0;animation:mq 28s linear infinite}.tick span{margin:0 26px}.tick b{color:var(--sun)}
+@keyframes mq{from{translate:0}to{translate:50%}}
+.nav{display:flex;align-items:center;gap:22px;padding:16px 5vw;border-bottom:2px solid #F3EFFA}
+.logo{font-weight:800;font-size:30px}.logo b{color:var(--hot)}
+.ns{flex:1;display:flex;align-items:center;gap:8px;border:2.5px solid var(--ink);border-radius:16px;padding:6px 6px 6px 16px;max-width:620px}
+.ns span{flex:1;color:#9893AE}.ib{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:#F4F1FA}
+.ns .go{background:var(--hot);color:#fff;border-radius:12px;padding:8px 22px;font-weight:700}
+.nav nav{display:flex;gap:18px;font-weight:700}
+.bento{display:grid;grid-template-columns:1.5fr 1fr 1fr;grid-template-rows:220px 220px;gap:16px;padding:22px 5vw}
+.t{border-radius:28px;position:relative;overflow:hidden;padding:24px}
+.deal{grid-row:span 2;background:linear-gradient(135deg,#FF7A2E,#FF2E8A 60%,#B12EFF);color:#fff;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:10px}
+.deal h1{font-size:56px;line-height:1.05;font-weight:800}.deal p{font-size:18px;opacity:.9;margin:10px 0 18px}
+.cd{display:flex;gap:8px}.cd div{background:rgba(255,255,255,.2);backdrop-filter:blur(6px);border-radius:14px;padding:8px 12px;text-align:center;min-width:64px}.cd b{display:block;font-size:30px;line-height:1}.cd small{font-size:12px}
+.deal .img{position:relative}.deal img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:24px;rotate:-4deg;box-shadow:0 30px 50px -20px rgba(0,0,0,.5);animation:bob 4s ease-in-out infinite}
+@keyframes bob{50%{rotate:2deg;translate:0 -8px}}
+.stk{position:absolute;top:-14px;left:-10px;width:96px;height:96px;border-radius:50%;background:var(--sun);color:var(--ink);display:grid;place-items:center;text-align:center;font-weight:800;font-size:26px;line-height:.9;rotate:-14deg;box-shadow:0 10px 20px rgba(0,0,0,.25);animation:pulse 1.6s ease-in-out infinite}
+.stk small{display:block;font-size:13px}@keyframes pulse{50%{scale:1.08}}
+.cta{display:inline-block;background:#fff;color:var(--ink);font-weight:800;padding:12px 26px;border-radius:14px}
+.cat{color:var(--ink);display:flex;flex-direction:column;justify-content:space-between;transition:.25s}.cat:hover{translate:0 -6px}
+.cat h3{font-size:26px;font-weight:800}.cat p{color:rgba(27,21,48,.7)}.cat .e{font-size:76px;position:absolute;left:18px;bottom:6px;transition:.3s}.cat:hover .e{rotate:-12deg;scale:1.1}
+.c1{background:#E3F7FF}.c2{background:#FFF4CC}.c3{background:#E6FFF6}.c4{background:#F1E9FF}
+.sec{padding:16px 5vw 70px}.sh{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.sh h2{font-size:40px;font-weight:800}.live{background:var(--hot);color:#fff;font-weight:700;padding:4px 14px;border-radius:99px;font-size:14px;animation:pulse 1.6s infinite}
+.pills{margin-inline-start:auto;display:flex;gap:8px}.pills a{padding:8px 16px;border-radius:12px;border:2px solid #ECE8F5;font-weight:700}.pills a.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{border:2px solid #F0ECF8;border-radius:24px;padding:12px;position:relative;transition:.25s;background:#fff}
+.card:hover{border-color:var(--ink);translate:0 -6px;box-shadow:6px 6px 0 var(--ink)}
+.card img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:18px}
+.rank{position:absolute;top:20px;right:20px;background:var(--ink);color:var(--sun);font-weight:800;padding:2px 12px;border-radius:10px;font-size:18px}
+.off{position:absolute;top:20px;left:20px;background:var(--hot);color:#fff;font-weight:800;padding:4px 12px;border-radius:10px}
+.card h4{font-size:17px;font-weight:700;line-height:1.5;margin:10px 4px 4px;height:52px;overflow:hidden}
+.row{display:flex;align-items:baseline;gap:8px;margin:0 4px}.price{font-size:30px;font-weight:800;color:var(--hot)}.old{color:#ABA6C0;text-decoration:line-through}
+.bar{height:10px;border-radius:99px;background:#FFE3DC;margin:10px 4px 4px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--hot),var(--pink));border-radius:99px}
+.meta{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin:0 4px}
+.label{position:fixed;bottom:18px;left:18px;background:var(--ink);color:#fff;padding:10px 18px;border-radius:99px;font-size:14px;z-index:9}
+</style></head><body>
+<div class="tick"><div id="tk"></div></div>
+<header class="nav"><span class="logo">✦ Donia<b>Nova</b></span><div class="ns"><span>ابحث بين 600+ عرض…</span><i class="ib">📷</i><i class="ib">🎙️</i><a class="go">ابحث</a></div><nav><a>العروض</a><a>الأقسام</a><a>الأدلة</a><a>♡</a></nav></header>
+<section class="bento">
+<div class="t deal"><div><span class="cta" style="padding:6px 14px;font-size:14px">⚡ صفقة اليوم</span><h1>سماعات Lenovo بنصف السعر</h1><p>تقييم 95% · أكثر من 32 ألف مبيع</p>
+<div class="cd"><div><b id="h">06</b><small>ساعة</small></div><div><b id="m">38</b><small>دقيقة</small></div><div><b id="s">12</b><small>ثانية</small></div></div><br><a class="cta">اطلبها الآن ←</a></div>
+<div class="img"><span class="stk">-53%<small>خصم</small></span><img src="/img/lenovo-thinkplus.jpg" alt=""></div></div>
+<a class="t cat c1"><div><h3>تي في بوكس</h3><p>حوّل تلفازك إلى ذكي</p></div><span class="e">📺</span></a>
+<a class="t cat c2"><div><h3>هواتف</h3><p>نسخ عالمية</p></div><span class="e">📱</span></a>
+<a class="t cat c3"><div><h3>السفر</h3><p>حقائب وتقنيات</p></div><span class="e">✈️</span></a>
+<a class="t cat c4"><div><h3>اسأل نوفا</h3><p>بالصوت أو بالصورة</p></div><span class="e">✨</span></a>
+</section>
+<section class="sec"><div class="sh"><h2>🔥 الأكثر طلباً الآن</h2><span class="live">● مباشر</span><div class="pills"><a class="on">🛒 الأكثر مبيعاً</a><a>⭐ الأعلى تقييماً</a><a>💰 الأقل سعراً</a></div></div><div class="grid" id="g"></div></section>
+<div class="label">اتجاه ج · سوق نابض</div>
+<script src="/mock/data.js"></script><script>
+const t=["اشترى أحدهم من الجزائر <b>سماعات Lenovo</b>","🔥 <b>الميزان الذكي</b> نزل إلى $12.87","⭐ دليل جديد: كيف تختار الخاتم الذكي","🎁 كود خصم <b>حتى $66</b> على الطلبات الكبيرة"];
+tk.innerHTML=(t.concat(t)).map(x=>`<span>${x}</span>`).join('');
+g.innerHTML=MOCK.map((x,i)=>{const d=Math.round(100-x.p/x.o*100);return `<article class="card"><img src="${x.img}" alt=""><span class="rank">#${i+1}</span><span class="off">-${d}%</span><h4>${x.n}</h4><div class="row"><span class="price">$${x.p}</span><span class="old">$${x.o}</span></div><div class="bar"><i style="width:${88-i*14}%"></i></div><div class="meta"><span>${x.s} مبيع</span><span>★ ${x.r}</span></div></article>`}).join('');
+let T=6*3600+38*60+12;setInterval(()=>{T--;h.textContent=String(T/3600|0).padStart(2,0);m.textContent=String(T%3600/60|0).padStart(2,0);s.textContent=String(T%60).padStart(2,0)},1000);
+</script></body></html>
