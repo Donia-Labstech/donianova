@@ -982,3 +982,8 @@ html[dir=ltr] .pz-prog{--pz-o:left}
 
 @media (max-width:560px){.lang a{padding:4px 7px;font-size:12px}.lang{gap:0;padding:2px}.tright{gap:6px}}
 @media (max-width:380px){.lang a{padding:4px 6px}}
+
+.pz-pal{position:fixed;bottom:18px;left:50%;translate:-50% 0;z-index:80;display:flex;gap:6px;align-items:center;padding:6px 6px 6px 14px;border-radius:999px;
+ background:rgba(10,10,20,.82);color:#fff;font-size:13px;backdrop-filter:blur(8px);box-shadow:0 10px 30px -10px rgba(0,0,0,.6)}
+.pz-pal button{border:0;border-radius:999px;padding:7px 14px;font:inherit;font-weight:700;cursor:pointer;background:rgba(255,255,255,.12);color:#fff}
+.pz-pal button[aria-pressed="true"]{background:linear-gradient(135deg,#F2CF7E,#C9952E);color:#1a1200}

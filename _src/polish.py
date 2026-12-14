@@ -148,3 +148,57 @@ PREVIEW_JS = r"""
     window.fetch=function(u,o){if(typeof u==='string'&&u.indexOf('/api/')===0)u='/pv/'+u.slice(5);return f.call(this,u,o)}}
 })();
 """
+
+# ---------------------------------------------------------------------------
+# Palette "Emerald & Gold": the same stylesheet with violets moved to emerald
+# and pinks moved to aqua. Gold, white, black, reds and brand blues stay.
+import re as _re, colorsys as _cs
+
+def _shift(r, g, b):
+    h, l, s = _cs.rgb_to_hls(r / 255, g / 255, b / 255)
+    H = h * 360
+    if s < 0.12:
+        return r, g, b
+    if 235 <= H < 300:          # violet / indigo -> emerald
+        H = 158 + (H - 255) * 0.25
+        s = min(s * 0.92, 0.72 if l > 0.55 else 1)
+    elif 300 <= H < 350:        # pink / magenta -> aqua
+        H = 174 + (H - 325) * 0.2
+    else:
+        return r, g, b
+    R, G, B = _cs.hls_to_rgb((H % 360) / 360, l, s)
+    return round(R * 255), round(G * 255), round(B * 255)
+
+def recolor(css):
+    def hx(m):
+        v = m.group(1)
+        if len(v) == 3:
+            v = "".join(c * 2 for c in v)
+        r, g, b = (int(v[i:i + 2], 16) for i in (0, 2, 4))
+        return "#%02X%02X%02X" % _shift(r, g, b)
+    css = _re.sub(r"#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{3})\b(?![0-9A-Fa-f])", hx, css)
+    def rg(m):
+        r, g, b = _shift(int(m.group(2)), int(m.group(3)), int(m.group(4)))
+        return "%s(%d,%d,%d" % (m.group(1), r, g, b)
+    css = _re.sub(r"(rgba?)\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)", rg, css)
+    return css
+
+# Preview only: a small switch to compare the current colours with the new ones.
+PALETTE_JS = r"""
+(function(){var h=location.hostname;
+ if(!/\.vercel\.app$/.test(h)||h==='donianova.vercel.app')return;
+ var k='dn-pal',p=localStorage.getItem(k)||'emerald',L=document.querySelector('link[href^="/style"]');
+ function set(v){p=v;localStorage.setItem(k,v);if(L)L.href=v==='emerald'?'/style-emerald.css':'/style.css';
+  document.querySelectorAll('.pz-pal button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.v===v)})}
+ var w=document.createElement('div');w.className='pz-pal';
+ w.innerHTML='<span>🎨 الألوان</span><button type="button" data-v="emerald">زمرد وذهب</button><button type="button" data-v="old">الحالية</button>';
+ w.addEventListener('click',function(e){var b=e.target.closest('button');if(b)set(b.dataset.v)});
+ document.body.appendChild(w);set(p);
+})();
+"""
+CSS_PAL = r"""
+.pz-pal{position:fixed;bottom:18px;left:50%;translate:-50% 0;z-index:80;display:flex;gap:6px;align-items:center;padding:6px 6px 6px 14px;border-radius:999px;
+ background:rgba(10,10,20,.82);color:#fff;font-size:13px;backdrop-filter:blur(8px);box-shadow:0 10px 30px -10px rgba(0,0,0,.6)}
+.pz-pal button{border:0;border-radius:999px;padding:7px 14px;font:inherit;font-weight:700;cursor:pointer;background:rgba(255,255,255,.12);color:#fff}
+.pz-pal button[aria-pressed="true"]{background:linear-gradient(135deg,#F2CF7E,#C9952E);color:#1a1200}
+"""

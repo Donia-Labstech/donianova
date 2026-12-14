@@ -602,3 +602,14 @@
   setTimeout(function(){D.querySelectorAll('.pz-r:not(.pz-in)').forEach(function(el){var b=el.getBoundingClientRect();if(b.top<innerHeight)batch.push(el)});if(batch.length)flush();},2500);
  }catch(e){document.documentElement.classList.remove('pz');}
 })();
+
+(function(){var h=location.hostname;
+ if(!/\.vercel\.app$/.test(h)||h==='donianova.vercel.app')return;
+ var k='dn-pal',p=localStorage.getItem(k)||'emerald',L=document.querySelector('link[href^="/style"]');
+ function set(v){p=v;localStorage.setItem(k,v);if(L)L.href=v==='emerald'?'/style-emerald.css':'/style.css';
+  document.querySelectorAll('.pz-pal button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.v===v)})}
+ var w=document.createElement('div');w.className='pz-pal';
+ w.innerHTML='<span>🎨 الألوان</span><button type="button" data-v="emerald">زمرد وذهب</button><button type="button" data-v="old">الحالية</button>';
+ w.addEventListener('click',function(e){var b=e.target.closest('button');if(b)set(b.dataset.v)});
+ document.body.appendChild(w);set(p);
+})();
