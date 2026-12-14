@@ -921,5 +921,64 @@ body.ovl-on{overflow:hidden}
 .ovl .wc .wc-lang a{color:var(--c)}
 @media (prefers-reduced-motion:reduce){.ovl .wc::before,.ovl .wc::after,.ovl .wc .wc-star::before,.ovl .wc h2{animation:none}.ovl .wc .wc-l li{animation:none;opacity:1;transform:none}}
 
+/* ---- polish: smooth page change ---- */
+.topbar{view-transition-name:dn-top}
+::view-transition-old(root){animation:pzOut .26s cubic-bezier(.4,0,1,1) both}
+::view-transition-new(root){animation:pzIn .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes pzOut{to{opacity:0;transform:translateY(-10px) scale(.992);filter:blur(2px)}}
+@keyframes pzIn{from{opacity:0;transform:translateY(16px);filter:blur(3px)}}
+
+/* ---- polish: gold reading-progress line ---- */
+.pz-prog{position:fixed;top:0;inset-inline:0;height:3px;z-index:70;pointer-events:none;transform-origin:var(--pz-o,right);transform:scaleX(var(--p,0));
+ background:linear-gradient(90deg,#C9952E,#F2CF7E,#FFF3C9,#F2CF7E,#C9952E);box-shadow:0 0 12px rgba(242,194,102,.8)}
+html[dir=ltr] .pz-prog{--pz-o:left}
+
+/* ---- polish: staggered reveal while scrolling ---- */
+.pz .pz-r{opacity:0;translate:0 28px;scale:.97;
+ transition:opacity .7s cubic-bezier(.2,.8,.2,1) var(--d,0s),translate .9s cubic-bezier(.2,.8,.2,1) var(--d,0s),scale .9s cubic-bezier(.2,.8,.2,1) var(--d,0s),transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.pz .pz-r.pz-in{opacity:1;translate:0 0;scale:1}
+.pz .hot-card.pz-r{animation:none}
+.pz .head.pz-r h2::after{width:0;transition:width 1s cubic-bezier(.2,.8,.2,1) calc(var(--d,0s) + .25s)}
+.pz .head.pz-r.pz-in h2::after{width:64px}
+
+/* ---- polish: buttons ---- */
+.btn-gold{position:relative;overflow:hidden;isolation:isolate}
+.btn-gold::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;transform:translateX(-130%);
+ background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.65) 50%,transparent 70%);animation:pzSheen 6s ease-in-out infinite}
+.btn-gold:hover::after{animation-duration:1.4s}
+@keyframes pzSheen{0%,72%{transform:translateX(-130%)}100%{transform:translateX(130%)}}
+.btn,.go,.filters button,.hx-cat{-webkit-tap-highlight-color:transparent}
+.btn:active,.go:active,.filters button:active,.hx-cat:active{scale:.96;transition:scale .08s}
+.pz-rp{position:absolute;border-radius:50%;pointer-events:none;width:12px;height:12px;margin:-6px 0 0 -6px;z-index:3;
+ background:radial-gradient(circle,rgba(255,255,255,.85),rgba(255,236,180,.45) 45%,rgba(255,236,180,0) 70%);animation:pzRp .65s ease-out forwards}
+@keyframes pzRp{to{transform:scale(var(--s,28));opacity:0}}
+.filters button[aria-pressed="true"]{animation:pzPick .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pzPick{0%{scale:.9}100%{scale:1}}
+.btn-gold,.go{translate:var(--tx,0) var(--ty,0);transition:transform .25s,box-shadow .25s,background .25s,translate .25s cubic-bezier(.2,.8,.2,1)}
+
+/* ---- polish: gold details on product cards ---- */
+.bd-best{background:linear-gradient(110deg,#C9952E 0%,#F2CF7E 30%,#FFF3C9 45%,#F2CF7E 60%,#C9952E 100%);background-size:250% 100%;animation:pzGold 3.6s linear infinite}
+@keyframes pzGold{from{background-position:100% 0}to{background-position:-150% 0}}
+.hot-card:nth-child(1) .hot-rank{box-shadow:0 0 0 0 rgba(242,194,102,.7),0 6px 14px -6px rgba(0,0,0,.5);animation:pzRank 2.2s ease-out infinite}
+.hot-card:nth-child(1) .hot-rank::before{content:"👑";margin-inline-end:4px}
+@keyframes pzRank{0%{box-shadow:0 0 0 0 rgba(242,194,102,.75),0 6px 14px -6px rgba(0,0,0,.5)}70%,100%{box-shadow:0 0 0 12px rgba(242,194,102,0),0 6px 14px -6px rgba(0,0,0,.5)}}
+.priceRow{align-items:center}
+.priceRow b{font-variant-numeric:tabular-nums}
+.priceRow b.pz-tick{color:#C9952E}
+.pz-off{display:inline-block;font-style:normal;font-weight:800;font-size:12px;line-height:1;padding:5px 8px;border-radius:999px;margin-inline-start:6px;
+ background:linear-gradient(135deg,#FFE9B0,#F2C266);color:#5A3B00;scale:0;animation:pzOffIn .5s cubic-bezier(.3,1.7,.5,1) forwards}
+@keyframes pzOffIn{to{scale:1}}
+.priceRow s.pz-cut{position:relative;text-decoration:none}
+.priceRow s.pz-cut::after{content:"";position:absolute;inset-inline-start:0;top:52%;height:1.5px;background:currentColor;width:0;animation:pzCut .5s ease-out forwards}
+@keyframes pzCut{to{width:100%}}
+
+@media (prefers-reduced-motion: reduce){
+ ::view-transition-old(root),::view-transition-new(root){animation:none}
+ .pz .pz-r{opacity:1;translate:0 0;scale:1;transition:none}
+ .btn-gold::after,.bd-best,.hot-card:nth-child(1) .hot-rank,.pz-rp,.filters button[aria-pressed="true"]{animation:none}
+ .pz-off{scale:1;animation:none}.priceRow s.pz-cut{text-decoration:line-through}.priceRow s.pz-cut::after{display:none}
+ .pz-prog{display:none}
+}
+
 @media (max-width:560px){.lang a{padding:4px 7px;font-size:12px}.lang{gap:0;padding:2px}.tright{gap:6px}}
 @media (max-width:380px){.lang a{padding:4px 6px}}

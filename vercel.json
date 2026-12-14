@@ -20,6 +20,10 @@
  ],
  "rewrites": [
   {
+   "source": "/pv/:path*",
+   "destination": "https://donianova.vercel.app/api/:path*"
+  },
+  {
    "source": "/go/",
    "destination": "/api/feed?go=1"
   },

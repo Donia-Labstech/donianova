@@ -1,4 +1,9 @@
 
+(function(){var h=location.hostname;
+  if(/\.vercel\.app$/.test(h)&&h!=='donianova.vercel.app'&&window.fetch){var f=window.fetch;
+    window.fetch=function(u,o){if(typeof u==='string'&&u.indexOf('/api/')===0)u='/pv/'+u.slice(5);return f.call(this,u,o)}}
+})();
+
 (function(){
   var f=document.getElementById('filters');
   document.documentElement.classList.add('js');
@@ -524,4 +529,76 @@
     box.querySelectorAll('.log .m.a').forEach(function(m,idx){if(idx>0)speakBtn(m)});
   }).observe(document.body,{childList:true,subtree:true});
   window.addEventListener('pagehide',function(){if(canSpeak)speechSynthesis.cancel()});
+})();
+
+/* polish: reveal, progress line, ripple, magnetic buttons, price drop */
+(function(){
+ try{
+  var D=document,R=D.documentElement;
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* gold reading-progress line */
+  var bar=D.createElement('div');bar.className='pz-prog';bar.setAttribute('aria-hidden','true');D.body.appendChild(bar);
+  var ticking=false;
+  function prog(){ticking=false;var h=R.scrollHeight-innerHeight;bar.style.setProperty('--p',h>0?Math.min(1,scrollY/h).toFixed(4):0);}
+  addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(prog);}},{passive:true});prog();
+
+  /* click ripple */
+  var RSEL='.btn,.go,.filters button,.hx-cat';
+  D.addEventListener('pointerdown',function(ev){
+   if(reduce)return;var el=ev.target.closest&&ev.target.closest(RSEL);if(!el)return;
+   var cs=getComputedStyle(el);if(cs.position==='static')el.style.position='relative';if(cs.overflow!=='hidden')el.style.overflow='hidden';
+   var b=el.getBoundingClientRect(),s=D.createElement('span');s.className='pz-rp';
+   s.style.left=(ev.clientX-b.left)+'px';s.style.top=(ev.clientY-b.top)+'px';s.style.setProperty('--s',Math.ceil(Math.max(b.width,b.height)/5));
+   el.appendChild(s);setTimeout(function(){s.remove()},700);
+  },{passive:true});
+
+  /* magnetic pull on gold buttons (mouse only) */
+  if(!reduce&&matchMedia('(hover:hover) and (pointer:fine)').matches){
+   D.addEventListener('pointermove',function(ev){
+    var el=ev.target.closest&&ev.target.closest('.btn-gold,.go');if(!el)return;
+    var b=el.getBoundingClientRect();
+    el.style.setProperty('--tx',((ev.clientX-b.left-b.width/2)*.14).toFixed(1)+'px');
+    el.style.setProperty('--ty',((ev.clientY-b.top-b.height/2)*.22).toFixed(1)+'px');
+   },{passive:true});
+   D.addEventListener('pointerout',function(ev){
+    var el=ev.target.closest&&ev.target.closest('.btn-gold,.go');if(!el)return;
+    if(ev.relatedTarget&&el.contains(ev.relatedTarget))return;el.style.setProperty('--tx','0px');el.style.setProperty('--ty','0px');
+   },{passive:true});
+  }
+
+  /* price drop: count from the old price down to today's price, then show the saving */
+  function money(n){return '$'+n.toFixed(2)}
+  function drop(card){
+   if(card._pz)return;var b=card.querySelector('.priceRow b'),s=card.querySelector('.priceRow s');
+   if(!b||!s)return;var now=parseFloat((b.textContent||'').replace(/[^0-9.]/g,'')),was=parseFloat((s.textContent||'').replace(/[^0-9.]/g,''));
+   if(!(now>0&&was>now))return;card._pz=1;
+   var off=Math.round((1-now/was)*100),final=b.textContent;
+   function chip(){if(off>=5&&!b.parentNode.querySelector('.pz-off')){var c=D.createElement('em');c.className='pz-off';c.textContent='-'+off+'%';b.parentNode.appendChild(c);}}
+   if(reduce){chip();return;}
+   s.classList.add('pz-cut');var t0=null,dur=1100;b.classList.add('pz-tick');
+   function step(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);
+    b.textContent=money(was-(was-now)*e);if(k<1)requestAnimationFrame(step);else{b.textContent=final;b.classList.remove('pz-tick');chip();}}
+   requestAnimationFrame(step);
+  }
+
+  /* staggered reveal */
+  var SEL='.card,.cc,.head,.hx-cat,.pr-c,.wt,.guide,.wl-tile,.dv-q,.mg-col,.fx2-col';
+  if(!('IntersectionObserver' in window)){D.querySelectorAll('.hot-card').forEach(drop);return;}
+  R.classList.add('pz');
+  var batch=[],timer=null;
+  function flush(){timer=null;batch.sort(function(a,b){var p=a.getBoundingClientRect(),q=b.getBoundingClientRect();return (p.top-q.top)||(p.left-q.left)});
+   batch.forEach(function(el,i){el.style.setProperty('--d',Math.min(i*.07,.6)+'s');el.classList.add('pz-in');
+    if(el.classList.contains('hot-card'))setTimeout(function(){drop(el)},250+i*70);
+    setTimeout(function(){el.classList.remove('pz-r','pz-in');el.style.removeProperty('--d')},1700+i*70);});batch=[];}
+  var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){io.unobserve(en.target);batch.push(en.target);}});
+   if(batch.length&&!timer)timer=setTimeout(flush,30);},{rootMargin:'0px 0px -8% 0px',threshold:.08});
+  function mark(root){(root.querySelectorAll?root:D).querySelectorAll(SEL).forEach(function(el){
+    if(el._pzm||el.closest('.ovl,.ovl-card,#nova,.nova-box'))return;el._pzm=1;el.classList.add('pz-r');io.observe(el);});
+   if(root.matches&&root.matches(SEL)&&!root._pzm){root._pzm=1;root.classList.add('pz-r');io.observe(root);}}
+  mark(D);
+  new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1)mark(n)})})}).observe(D.body,{childList:true,subtree:true});
+  /* safety net: never leave anything hidden */
+  setTimeout(function(){D.querySelectorAll('.pz-r:not(.pz-in)').forEach(function(el){var b=el.getBoundingClientRect();if(b.top<innerHeight)batch.push(el)});if(batch.length)flush();},2500);
+ }catch(e){document.documentElement.classList.remove('pz');}
 })();
