@@ -1051,3 +1051,108 @@ input,select,textarea{color-scheme:dark}
   .hx-main::before,.nv-heart.pop{animation:none}
   .card,.nv-drawer,.nv-toast,.nv-sheet{transition:none}
 }
+
+/* ================= v16 Nova Constellation ================= */
+/* ---- the living sky (hero) ---- */
+.mast{position:relative;overflow:hidden;isolation:isolate;
+  background:radial-gradient(120% 90% at 50% 0%,#1B1258 0%,#0D0835 45%,#05031A 100%)!important}
+.mast::after{opacity:.75}
+.nv-cos{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.nv-horizon{position:absolute;left:50%;bottom:-62vw;width:150vw;height:70vw;translate:-50% 0;border-radius:50%;z-index:-1;pointer-events:none;
+  background:radial-gradient(closest-side,#07041C 97%,transparent 100%);
+  box-shadow:0 -2px 0 rgba(255,227,160,.55),0 -18px 60px -10px rgba(245,199,110,.45),0 -60px 140px -20px rgba(162,140,255,.45),0 -120px 220px -40px rgba(95,227,200,.25)}
+.hx{min-height:calc(min(100svh,960px) - 74px);padding-block:40px 120px!important;gap:clamp(28px,4vw,64px)!important}
+.hx-h{font-size:clamp(38px,5.1vw,74px)!important;text-shadow:0 0 42px rgba(162,140,255,.35)}
+.hx-grad{filter:drop-shadow(0 0 22px rgba(245,199,110,.35))}
+/* the one orchestrated moment: the headline arrives like starlight */
+.nv-go .hx-txt>*{animation:nvRise 1s cubic-bezier(.2,.75,.2,1) both}
+.nv-go .hx-txt>*:nth-child(2){animation-delay:.12s}.nv-go .hx-txt>*:nth-child(3){animation-delay:.24s}
+.nv-go .hx-txt>*:nth-child(4){animation-delay:.36s}.nv-go .hx-txt>*:nth-child(n+5){animation-delay:.48s}
+.nv-go .hx-art{animation:nvBloom 1.4s .15s cubic-bezier(.2,.75,.2,1) both}
+@keyframes nvRise{from{opacity:0;translate:0 26px;filter:blur(8px)}to{opacity:1;translate:0 0;filter:none}}
+@keyframes nvBloom{from{opacity:0;scale:.86;filter:blur(10px)}to{opacity:1;scale:1;filter:none}}
+/* search with a glowing ring that circles it */
+.hx .hsearch{position:relative;isolation:isolate}
+.hx .hsearch::before{content:"";position:absolute;inset:-2px;border-radius:inherit;z-index:-1;padding:2px;pointer-events:none;
+  background:conic-gradient(from var(--nv-a,0deg),#F5C76E,#FF6F91,#A28CFF,#5FE3C8,#F5C76E);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
+  animation:nvSpin 5s linear infinite;opacity:.9}
+.hx .hsearch::after{content:"";position:absolute;inset:-14px;border-radius:inherit;z-index:-2;pointer-events:none;
+  background:conic-gradient(from var(--nv-a,0deg),rgba(245,199,110,.35),rgba(255,111,145,.3),rgba(162,140,255,.35),rgba(95,227,200,.3),rgba(245,199,110,.35));
+  filter:blur(18px);animation:nvSpin 5s linear infinite;opacity:.55}
+.hx-cat{transition:transform .3s cubic-bezier(.2,.75,.2,1),border-color .3s,box-shadow .3s,background .3s!important}
+.hx-cat:hover{box-shadow:0 12px 30px -12px rgba(245,199,110,.7),0 0 0 1px rgba(245,199,110,.5) inset}
+/* the stage: nova star + 3D orbits + the pick of the day */
+.hx-art{perspective:1100px;min-height:560px!important;
+  transform:translate3d(calc(var(--px,0)*-16px),calc(var(--py,0)*-12px),0);transition:transform .5s cubic-bezier(.2,.75,.2,1)}
+.hx-halo,.hx-ring{display:none!important}
+.nv-nova{position:absolute;left:50%;top:50%;width:560px;height:560px;translate:-50% -50%;pointer-events:none;z-index:0;
+  transform:translate3d(calc(var(--px,0)*24px),calc(var(--py,0)*18px),0)}
+.nv-nova i{position:absolute;inset:0;border-radius:50%}
+.nv-core{background:radial-gradient(circle,rgba(255,244,214,.95) 0%,rgba(245,199,110,.75) 9%,rgba(255,111,145,.32) 24%,rgba(162,140,255,.22) 40%,transparent 66%);
+  animation:nvPulse 5.5s ease-in-out infinite}
+.nv-rays{background:repeating-conic-gradient(from 0deg,rgba(255,232,180,.22) 0deg 2deg,transparent 2deg 15deg);
+  -webkit-mask:radial-gradient(circle,#000 8%,rgba(0,0,0,.5) 30%,transparent 62%);mask:radial-gradient(circle,#000 8%,rgba(0,0,0,.5) 30%,transparent 62%);
+  animation:nvTurn 70s linear infinite}
+.nv-rays.r2{background:repeating-conic-gradient(from 7deg,rgba(143,233,255,.16) 0deg 1deg,transparent 1deg 22deg);animation-duration:110s;animation-direction:reverse}
+@keyframes nvPulse{0%,100%{scale:1;opacity:.9}50%{scale:1.07;opacity:1}}
+@keyframes nvTurn{to{rotate:360deg}}
+.nv-orbit{position:absolute;left:50%;top:50%;width:var(--ow);height:var(--ow);translate:-50% -50%;pointer-events:none;z-index:1;
+  border-radius:50%;border:1px solid rgba(255,255,255,.14);transform:rotateX(74deg) rotateZ(var(--oz,0deg));transform-style:preserve-3d}
+.nv-orbit::before{content:"";position:absolute;inset:-1px;border-radius:50%;padding:1.5px;
+  background:conic-gradient(from var(--nv-a,0deg),transparent 0 70%,rgba(245,199,110,.95) 88%,#fff 90%,transparent 91%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
+  animation:nvSpin 9s linear infinite}
+.nv-orbit.o1{--ow:560px;--oz:-8deg}
+.nv-orbit.o2{--ow:700px;--oz:14deg;border-color:rgba(162,140,255,.14)}
+.nv-orbit.o2::before{animation-duration:14s;animation-direction:reverse;
+  background:conic-gradient(from var(--nv-a,0deg),transparent 0 75%,rgba(95,227,200,.9) 90%,#fff 91%,transparent 92%)}
+/* the pick of the day: floating glass with tilt + holographic light */
+.hx-main{animation:nvFloat 7s ease-in-out infinite!important;z-index:2!important;
+  transform:perspective(900px) rotateX(var(--tx,0deg)) rotateY(var(--ty,0deg));transition:transform .25s ease-out;
+  box-shadow:0 50px 110px -30px rgba(0,0,0,.95),0 0 80px -10px rgba(245,199,110,.35),inset 0 0 0 1px rgba(255,255,255,.1)!important}
+@keyframes nvFloat{0%,100%{translate:0 0}50%{translate:0 -14px}}
+.hx-main::after{content:"";position:absolute;inset:0;border-radius:26px;pointer-events:none;z-index:5;mix-blend-mode:screen;
+  background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.16) 44%,rgba(143,233,255,.14) 50%,rgba(255,154,203,.12) 55%,transparent 66%);
+  background-size:260% 100%;background-position:var(--sh,120%) 0;transition:background-position .35s ease-out}
+/* the runner-ups orbit around the pick */
+.hx-mini{--rx:250px;--ry:150px;top:50%!important;left:50%!important;right:auto!important;bottom:auto!important;
+  margin:-36px 0 0 -95px;animation:nvOrbit 26s linear infinite!important;
+  background:linear-gradient(160deg,rgba(46,36,110,.85),rgba(18,14,52,.9))!important;backdrop-filter:blur(10px);
+  box-shadow:0 20px 50px -20px rgba(0,0,0,.9),0 0 30px -8px rgba(162,140,255,.45),inset 0 0 0 1px rgba(255,255,255,.12)!important}
+.hx-m2{animation-delay:-13s!important}
+@keyframes nvOrbit{0.00%{translate:calc(var(--rx)*1.000) calc(var(--ry)*0.000);scale:0.900;opacity:0.78;z-index:1}6.25%{translate:calc(var(--rx)*0.924) calc(var(--ry)*0.383);scale:0.969;opacity:0.86;z-index:4}12.50%{translate:calc(var(--rx)*0.707) calc(var(--ry)*0.707);scale:1.027;opacity:0.93;z-index:4}18.75%{translate:calc(var(--rx)*0.383) calc(var(--ry)*0.924);scale:1.066;opacity:0.98;z-index:4}25.00%{translate:calc(var(--rx)*0.000) calc(var(--ry)*1.000);scale:1.080;opacity:1.00;z-index:4}31.25%{translate:calc(var(--rx)*-0.383) calc(var(--ry)*0.924);scale:1.066;opacity:0.98;z-index:4}37.50%{translate:calc(var(--rx)*-0.707) calc(var(--ry)*0.707);scale:1.027;opacity:0.93;z-index:4}43.75%{translate:calc(var(--rx)*-0.924) calc(var(--ry)*0.383);scale:0.969;opacity:0.86;z-index:4}50.00%{translate:calc(var(--rx)*-1.000) calc(var(--ry)*0.000);scale:0.900;opacity:0.78;z-index:1}56.25%{translate:calc(var(--rx)*-0.924) calc(var(--ry)*-0.383);scale:0.831;opacity:0.69;z-index:1}62.50%{translate:calc(var(--rx)*-0.707) calc(var(--ry)*-0.707);scale:0.773;opacity:0.62;z-index:1}68.75%{translate:calc(var(--rx)*-0.383) calc(var(--ry)*-0.924);scale:0.734;opacity:0.57;z-index:1}75.00%{translate:calc(var(--rx)*-0.000) calc(var(--ry)*-1.000);scale:0.720;opacity:0.55;z-index:1}81.25%{translate:calc(var(--rx)*0.383) calc(var(--ry)*-0.924);scale:0.734;opacity:0.57;z-index:1}87.50%{translate:calc(var(--rx)*0.707) calc(var(--ry)*-0.707);scale:0.773;opacity:0.62;z-index:1}93.75%{translate:calc(var(--rx)*0.924) calc(var(--ry)*-0.383);scale:0.831;opacity:0.69;z-index:1}100.00%{translate:calc(var(--rx)*1.000) calc(var(--ry)*-0.000);scale:0.900;opacity:0.78;z-index:1}}
+@media (max-width:1180px){.hx-mini{--rx:200px;--ry:130px}}
+@media (max-width:1040px) and (min-width:901px){.hx-mini{display:flex!important;--rx:170px;--ry:120px}}
+@media (max-width:900px){
+  .hx{min-height:0;padding-block:18px 90px!important}
+  .hx-art{min-height:420px!important}
+  .nv-nova{width:380px;height:380px}.nv-orbit.o1{--ow:360px}.nv-orbit.o2{--ow:440px}
+  .nv-horizon{bottom:-90vw;width:220vw;height:110vw}
+}
+/* ---- product cards: deeper glow, image zoom, shine on the buttons (tilt/glare come from the existing TILT_JS) ---- */
+.card:hover{box-shadow:0 30px 60px -28px rgba(0,0,0,.95),0 0 40px -12px rgba(162,140,255,.5),0 0 0 1px rgba(245,199,110,.35)!important}
+.card .shot img,.card img{transition:transform .6s cubic-bezier(.2,.75,.2,1)}
+.card:hover .shot img{transform:scale(1.06)}
+.go,.hx-buy{position:relative;overflow:hidden}
+.go::after,.hx-buy::after{content:"";position:absolute;top:0;bottom:0;width:45%;left:-60%;pointer-events:none;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-18deg);transition:left .7s cubic-bezier(.2,.75,.2,1)}
+.go:hover::after,.hx-buy:hover::after,.card:hover .go::after{left:120%}
+.hx-buy::after{animation:nvGlint 4.5s 2s ease-in-out infinite}
+@keyframes nvGlint{0%,70%{left:-60%}100%{left:120%}}
+/* ---- sections rise into view ---- */
+.nv-rv{opacity:0;translate:0 34px;filter:blur(6px);transition:opacity .9s cubic-bezier(.2,.75,.2,1),translate .9s cubic-bezier(.2,.75,.2,1),filter .9s}
+.nv-rv.nv-in{opacity:1;translate:0 0;filter:none}
+.nv-in .card:not(.enter){animation:nvRise .8s cubic-bezier(.2,.75,.2,1) both;animation-delay:calc(var(--i,0)*70ms)}
+/* ---- soft light following the pointer ---- */
+.nv-glow{position:fixed;left:0;top:0;width:640px;height:640px;margin:-320px 0 0 -320px;border-radius:50%;pointer-events:none;z-index:0;
+  background:radial-gradient(circle,rgba(162,140,255,.13),rgba(245,199,110,.05) 40%,transparent 68%);mix-blend-mode:screen;
+  transform:translate3d(var(--gx,-999px),var(--gy,-999px),0);transition:opacity .4s;opacity:0}
+.nv-glow.on{opacity:1}
+main h2{text-shadow:0 0 28px rgba(162,140,255,.28)}
+@media (prefers-reduced-motion: reduce){
+  .nv-go .hx-txt>*,.nv-go .hx-art,.nv-core,.nv-rays,.nv-orbit::before,.hx-main,.hx-mini,.hx .hsearch::before,.hx .hsearch::after,.hx-buy::after,.nv-in .card{animation:none!important}
+  .nv-rv{opacity:1;translate:none;filter:none;transition:none}
+  .hx-mini{display:none!important}.nv-glow{display:none}
+  .hx-art{transform:none}
+}
