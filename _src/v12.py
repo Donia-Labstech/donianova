@@ -15,7 +15,7 @@ SECS = [("tvbox","أجهزة Android TV","Android TV boxes"),("laptop","حواس
         ("tablet","أجهزة لوحية","Tablets"),("inkjet","طابعات","Printers"),("barcode","قارئ الباركود","Barcode scanners"),
         ("ssd","أقراص SSD محمولة","Portable SSDs"),("projector","بروجكتور داتاشو","Projectors")]
 
-def footer_v12(lang, guides, url, t, year):
+def footer_v12(lang, guides, url, t, year, worlds=None):
     ar = lang == "ar"
     L = (lambda a, b: a if ar else b)
     arrow = "←" if ar else "→"
@@ -34,21 +34,31 @@ def footer_v12(lang, guides, url, t, year):
         ("✓","مختارة بعناية","Hand-picked"), ("★","تقييم 85% فأكثر","Rated 85%+"), ("⚡","أسعار حيّة","Live prices"), ("🌍","3 لغات","3 languages")])
     langs = "".join(f'<a href="/{c}/" lang="{c}"{" aria-current=\"true\"" if c == lang else ""}>{n}</a>'
                     for c, n in [("ar", "العربية"), ("en", "English"), ("fr", "Français")])
+    if worlds:
+        from nav2 import footer_nav
+        site_l = [(h, n) for h, n in [
+            (url(lang), L("الرئيسية","Home")), (url(lang, "deals/"), L("عروض اليوم","Today's deals")),
+            (url(lang) + "#devices", L("المستشار الذكي للأجهزة","Smart device advisor")),
+            (url(lang, "guides/"), L("كل أدلة الشراء","All buying guides")), ("/privacy/", L("سياسة الخصوصية","Privacy policy"))]]
+        cols = footer_nav(lang, worlds, url, SECS, guides, site_l); grid_cls = " fx3"
+    else:
+        grid_cls = ""
+        cols = (f' <nav class="fx2-col" aria-label="{e(L("الأقسام الأكثر طلباً","Most wanted sections"))}"><h4>{e(L("الأقسام الأكثر طلباً","Most wanted sections"))}</h4>{secs}<a class="fx2-more" href="{url(lang, "c/")}">{e(L("كل الأقسام","All sections"))} {arrow}</a></nav>'
+                f' <nav class="fx2-col" aria-label="{e(L("أدلة الشراء","Buying guides"))}"><h4>{e(L("أحدث أدلة الشراء","Latest buying guides"))}</h4>{gl}<a class="fx2-more" href="{url(lang, "guides/")}">{e(L("كل الأدلة","All guides"))} {arrow}</a></nav>'
+                f' <nav class="fx2-col" aria-label="{e(L("الموقع","Site"))}"><h4>{e(L("الموقع","Site"))}</h4>{site}</nav>')
     return f"""<footer class="fx fx2"><div class="fx2-glow" aria-hidden="true"></div><div class="wrap">
 <div class="fx2-cta">
  <div class="fx2-cta-t"><span class="fx2-cta-ic" aria-hidden="true">{SVG["tg"]}</span><div><b>{e(L("عروض مختارة كل صباح على تيليغرام","Hand-picked deals every morning on Telegram"))}</b><span>{e(L("مقارنة يومية صادقة لأفضل 3 منتجات في قسم واحد. مجاناً، وبدون إزعاج.","An honest daily comparison of the top 3 products in one section. Free, no spam."))}</span></div></div>
  <a class="fx2-cta-b" href="https://t.me/donianova_deals" target="_blank" rel="noopener">{e(L("انضم للقناة","Join the channel"))} {arrow}</a>
 </div>
-<div class="fx2-grid">
+<div class="fx2-grid{grid_cls}">
  <div class="fx2-brand">
   <a class="fx2-logo" href="{url(lang)}">{SVG["star"]}<b>Donia<i>Nova</i></b></a>
   <p>{e(L("مختارات تقنية صادقة للعمل والتعليم والسفر والبيت، بأسعار حيّة من علي إكسبريس، بالعربية والفرنسية والإنجليزية.","Honest tech picks for work, study, travel and home, with live AliExpress prices, in Arabic, French and English."))}</p>
   <ul class="fx2-trust">{trust}</ul>
   <div class="fx2-soc">{soc}</div>
  </div>
- <nav class="fx2-col" aria-label="{e(L("الأقسام الأكثر طلباً","Most wanted sections"))}"><h4>{e(L("الأقسام الأكثر طلباً","Most wanted sections"))}</h4>{secs}<a class="fx2-more" href="{url(lang, "c/")}">{e(L("كل الأقسام","All sections"))} {arrow}</a></nav>
- <nav class="fx2-col" aria-label="{e(L("أدلة الشراء","Buying guides"))}"><h4>{e(L("أحدث أدلة الشراء","Latest buying guides"))}</h4>{gl}<a class="fx2-more" href="{url(lang, "guides/")}">{e(L("كل الأدلة","All guides"))} {arrow}</a></nav>
- <nav class="fx2-col" aria-label="{e(L("الموقع","Site"))}"><h4>{e(L("الموقع","Site"))}</h4>{site}</nav>
+{cols}
 </div>
 <p class="fx2-disc">{e(L("إفصاح: روابط الشراء روابط عمولة من برنامج علي إكسبريس للمسوّقين. إذا اشتريت عبرها قد نحصل على عمولة صغيرة دون أي تكلفة إضافية عليك، ولا يغيّر ذلك اختياراتنا. الأسعار تتغيّر، فتأكّد من السعر النهائي على صفحة المنتج.","Disclosure: buy links are AliExpress Affiliate Program links. If you buy through them we may earn a small commission at no extra cost to you, and it never changes our picks. Prices change, so check the final price on the product page."))}</p>
 <div class="fx2-bot">

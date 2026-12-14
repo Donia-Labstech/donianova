@@ -603,6 +603,21 @@
  }catch(e){document.documentElement.classList.remove('pz');}
 })();
 
+;(function(){var m=document.querySelector('.mg-grid.nv');if(!m)return;
+var tabs=[].slice.call(m.querySelectorAll('.nv-tab')),panes=[].slice.call(m.querySelectorAll('.nv-pane'));
+function show(i){tabs.forEach(function(t,j){t.setAttribute('aria-selected',j==i?'true':'false');t.tabIndex=j==i?0:-1});
+panes.forEach(function(p,j){p.hidden=j!=i})}
+var fine=window.matchMedia&&matchMedia('(hover:hover) and (pointer:fine)').matches,tm;
+tabs.forEach(function(t,j){t.addEventListener('click',function(ev){ev.stopPropagation();show(j)});
+ if(fine)t.addEventListener('mouseenter',function(){clearTimeout(tm);tm=setTimeout(function(){show(j)},90)});
+ t.addEventListener('mouseleave',function(){clearTimeout(tm)});
+ t.addEventListener('keydown',function(ev){var k=ev.key,n=tabs.length,d=document.dir==='rtl'?-1:1,x=null;
+  if(k==='ArrowDown'||k==='ArrowRight')x=(j+(k==='ArrowRight'?d:1)+n)%n;if(k==='ArrowUp'||k==='ArrowLeft')x=(j-(k==='ArrowLeft'?d:1)+n)%n;
+  if(x!==null){ev.preventDefault();show(x);tabs[x].focus()}})});
+show(0);
+if(location.hash&&/^#w\d+$/.test(location.hash)){var el=document.getElementById(location.hash.slice(1));if(el)el.scrollIntoView({block:'start'})}
+})();
+
 (function(){var h=location.hostname;
  if(!/\.vercel\.app$/.test(h)||h==='donianova.vercel.app')return;
  var k='dn-pal',p=localStorage.getItem(k)||'emerald',L=document.querySelector('link[href^="/style"]');

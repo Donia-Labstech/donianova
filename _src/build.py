@@ -176,11 +176,11 @@ footer{background:linear-gradient(165deg,#1B1155,var(--night) 60%,#07041A);paddi
 UI = {
  "en": dict(dir="ltr", other="ar", label="EN", home="Home", view="View on AliExpress", details="Details",
             best="Best for", back="All picks", related="More picks in", disc_short="Affiliate link: we may earn a small commission at no extra cost to you.",
-            site_title="DoniaNova — Smart picks for your life: top-rated, best-selling, live prices",
+            site_title="AliExpress deals today at live prices: top-rated phones and smart gadgets | DoniaNova",
             site_desc="Only the top-rated, best-selling and trending tech, health and travel gear from AliExpress, honestly reviewed, with live prices. In Arabic, English and French."),
  "ar": dict(dir="rtl", other="en", label="عربي", home="الرئيسية", view="عرض على علي إكسبريس", details="التفاصيل",
             best="الأنسب لـ", back="كل المختارات", related="مختارات أخرى في", disc_short="رابط عمولة: قد نحصل على عمولة صغيرة دون أي تكلفة إضافية عليك.",
-            site_title="دنيا نوفا | اختيارات ذكية لحياتك: الأعلى تقييماً والأكثر مبيعاً بأسعار حيّة",
+            site_title="عروض علي إكسبريس اليوم بأسعار حيّة: أفضل الهواتف والأجهزة الذكية | دنيا نوفا DoniaNova",
             site_desc="نعرض لك فقط الأعلى تقييماً والأكثر مبيعاً والأكثر رواجاً من التقنية والصحة والسفر على علي إكسبريس، بمراجعة صادقة وأسعار حيّة. بالعربية والإنجليزية والفرنسية."),
 }
 
@@ -253,8 +253,7 @@ def masthead(lang, path, hero=""):
     u = UI[_L(lang)]; ar = lang == "ar"
     L = (lambda a, b: a if ar else b)
     W = worlds(lang)
-    mega = "".join(f'<div class="mg-col"><a class="mg-h" href="/{lang}/deals/#{w["items"][0][0]}"><i>{w["ic"]}</i>{e(w["name"])}</a>'
-                   + "".join(f'<a href="/{lang}/c/{k}/">{e(n)}</a>' for k,n in w["items"][:6]) + '</div>' for w in W)
+    mega = nav2.mega(lang, W, url, CARD)
     cur = "home" if path == "" else "deals" if path.startswith("deals") else "guides" if path.startswith("guides") else "page"
     def nl(key, href, label):
         return f'<a href="{href}"{" aria-current=\"page\"" if cur==key else ""}>{label}</a>'
@@ -285,7 +284,7 @@ def masthead(lang, path, hero=""):
       </nav>
       </div>
   </div>
-  <div class="mega" id="mega" hidden><div class="wrap"><div class="mg-grid">{mega}</div></div></div></div>
+  <div class="mega" id="mega" hidden><div class="wrap">{mega}</div></div></div>
 <header class="mast">
   <canvas id="sky" aria-hidden="true"></canvas>
   <div class="wrap">
@@ -335,7 +334,7 @@ def footer(lang):
     return share + f"""<section><div class="wrap"><div class="note"><h2 style="font-size:17px">{e(t['discT'])}</h2><p>{e(t['discD'])}</p></div></div></section>
 </main>
 {overlays(lang)}
-{footer_v12(lang, GUIDES, url, t, datetime.date.today().year)}
+{footer_v12(lang, GUIDES, url, t, datetime.date.today().year, worlds(lang))}
 <script src="/site.js" defer></script>
 </body></html>
 """
@@ -361,6 +360,8 @@ from v11 import devices_band, ph_rotator, V11_JS, CSS_V11
 from v12 import footer_v12, CSS_FOOT
 from v13 import hero_v13, HERO_JS, CSS_HERO
 from polish import CSS_POLISH, POLISH_JS, PREVIEW_JS, recolor, PALETTE_JS, CSS_PAL
+import nav2
+from nav2 import CSS_NAV2, NAV2_JS
 
 HOME_CATS = {
  "ar": ("كل أقسام التقنية 🧭","عروض حيّة من علي إكسبريس، تتحدّث تلقائياً كل ساعة.",[("📶","قارئ QR لاسلكي","qrscan"),("⚡","شاحن لاسلكي","wcharge"),("🎧","سماعات رأس لاسلكية","headphone"),("🔊","مكبر صوت بلوتوث","btspeaker"),("🖱️","فأرة لاسلكية","wmouse"),("🚗","CarPlay لاسلكي","carplay"),("📡","مقوّي واي فاي","extender"),("💍","ماسح الخاتم","ringscan"),("🏷️","قارئ الباركود","barcode"),("💾","أقراص SSD محمولة","ssd"),("🗄️","أقراص صلبة خارجية","hdd"),("🔌","شواحن سريعة","charger"),("🔋","بطاريات محمولة","powerbank"),("📱","حوامل الهاتف","phone"),("⌚","ساعات ذكية","watch"),("🎧","سماعات","audio"),("⌨️","لوحات مفاتيح","keyboard"),("✍️","ألواح الكتابة","board"),("🎥","كاميرات ويب","webcam"),("🎙️","ميكروفونات","mic"),("📽️","بروجكتور داتاشو","projector"),("🖥️","شاشات محمولة","monitor"),("🌐","أجهزة الترجمة","translator"),("🖊️","قلم الترجمة","scanpen"),("🎙️","مسجّل صوت","recorder"),("💡","إضاءة وحامل","ringlight"),("🎬","كاميرا أكشن","actioncam"),("💳","بطاقات الذاكرة","microsd"),("🧾","طابعات الفواتير","receiptprn"),("📄","كاميرا المستندات","doccam"),("✈️","محوّلات السفر","travel"),("🧳","ميزان الحقائب","luggage"),("🛡️","حماية RFID","rfid")],
@@ -711,7 +712,7 @@ def cat_page(k, lang):
     faq = "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in C["faq"] + C.get("faq2", []))
     more = "".join(f'<div class="cp-more-s"><h2>{e(h)}</h2>' + "".join(f"<p>{e(x)}</p>" for x in ps) + "</div>" for h, ps in C.get("more", []))
     more = f'<div class="cp-more">{more}</div>' if more else ""
-    page = (head(lang, C["title"] + " | DoniaNova", C["desc"], path, jsonld=ld) + masthead(lang, path, hero) + f"""<main>
+    page = (head(lang, C["title"] + (" من علي إكسبريس" if L_ == "ar" else " on AliExpress") + " | DoniaNova", C["desc"], path, jsonld=ld) + masthead(lang, path, hero) + f"""<main>
 <div class="wrap"><nav class="crumbs" aria-label="breadcrumb"><a href="{url(lang)}">{e(u['home'])}</a><span>/</span><a href="{url(lang,'c/')}">{e(U['hub'])}</a><span>/</span><span>{e(name)}</span></nav></div>
 <section class="cp-deals"><div class="wrap"><div class="head"><div><h2>{e(U['deals'])}</h2><p>{e(U['dealsP'])}</p></div></div>
 <div class="grid" id="cpGrid" data-n="{k}"><!--DN-PRODUCTS--></div>
@@ -724,6 +725,7 @@ def cat_page(k, lang):
 <section class="cp-info"><div class="wrap">{more}<div class="cp-cols">
 <div class="cp-tips"><h2>{e(U['tips'])}</h2><ul>{tips}</ul><p class="cp-avoid"><span aria-hidden="true">⚠️</span> {e(C['avoid'])}</p></div>
 <div class="cp-faq"><h2>{e(U['faq'])}</h2><div class="faq">{faq}</div></div></div>
+{nav2.kw_block(name, lang)}
 <div class="cp-rel"><h2>{e(U['rel'])}</h2><div class="cp-chips">{rel}</div></div>
 <p class="cp-disc">{e(U['disc'])}</p>
 </div></section>
@@ -739,7 +741,7 @@ def cat_hub(lang):
     L_ = _L(lang); U = CAT_UI[L_]; u = UI[L_]; path = "c/"
     W = cat_worlds(lang); n = sum(len(w["items"]) for w in W)
     hero = f'<div class="hero" style="padding-block:28px 56px"><div class="eyebrow"><span aria-hidden="true">🧭</span> <span>{n}</span> {e(U["n"])}</div><h1><span class="glow">{e(U["hubT"])}</span></h1><p>{e(U["hubL"])}</p></div>'
-    cols = "".join(f'<div class="cp-world tone-{w["tone"]}"><h2><i aria-hidden="true">{w["ic"]}</i> {e(w["name"])}</h2><div class="cp-chips">'
+    cols = "".join(f'<div class="cp-world tone-{w["tone"]}" id="w{w["i"]}"><h2><i aria-hidden="true">{w["ic"]}</i> {e(w["name"])}</h2><div class="cp-chips">'
                    + "".join(f'<a href="{url(lang,"c/"+k+"/")}">{e(nm)}</a>' for k, nm in w["items"]) + '</div></div>' for w in W)
     ld = [{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
             {"@type":"ListItem","position":1,"name":u["home"],"item":BASE+url(lang)},
@@ -1366,10 +1368,11 @@ def main():
     write("deals.js", DEALS_JS); shutil.copytree("api", os.path.join(OUT, "api"))
     cat = [{"slug":p["slug"],"cat":p["cat"],"ar":{"name":p["ar"][0],"why":p["ar"][1],"best":p["ar"][2]},"en":{"name":p["en"][0],"why":p["en"][1],"best":p["en"][2]}} for p in PRODUCTS]
     write("api/_catalog.js", "module.exports = " + json.dumps(cat, ensure_ascii=False, indent=1) + ";\n")
-    _css = CSS + CSS_V4 + CSS_V5 + CSS_V6 + CSS_V7 + CSS_V8 + CSS_V9 + CSS_V10 + CSS_PROMO + CSS_GLOW + CSS_V11 + CSS_CAT + CSS_FOOT + CSS_HERO + CSS_VOICE + CSS_POLISH + "\n@media (max-width:560px){.lang a{padding:4px 7px;font-size:12px}.lang{gap:0;padding:2px}.tright{gap:6px}}\n@media (max-width:380px){.lang a{padding:4px 6px}}\n" + CSS_PAL; write("style.css", _css); write("style-emerald.css", recolor(_css)); write("site.js", PREVIEW_JS + JS + NOVA_JS + TILT_JS + NAV_JS + V10_JS + PROMO_JS + V11_JS + HERO_JS + VOICE_JS + POLISH_JS + PALETTE_JS); shutil.copy("promos.json", os.path.join(OUT, "promos.json")); shutil.copy("labels.json", os.path.join(OUT, "img", "labels.json")); write("favicon.svg", FAVICON); write("index.html", ROOT)
+    _css = CSS + CSS_V4 + CSS_V5 + CSS_V6 + CSS_V7 + CSS_V8 + CSS_V9 + CSS_V10 + CSS_PROMO + CSS_GLOW + CSS_V11 + CSS_CAT + CSS_FOOT + CSS_HERO + CSS_VOICE + CSS_POLISH + CSS_NAV2 + "\n@media (max-width:560px){.lang a{padding:4px 7px;font-size:12px}.lang{gap:0;padding:2px}.tright{gap:6px}}\n@media (max-width:380px){.lang a{padding:4px 6px}}\n" + CSS_PAL; write("style.css", _css); write("style-emerald.css", recolor(_css)); write("site.js", PREVIEW_JS + JS + NOVA_JS + TILT_JS + NAV_JS + V10_JS + PROMO_JS + V11_JS + HERO_JS + VOICE_JS + POLISH_JS + NAV2_JS + PALETTE_JS); shutil.copy("promos.json", os.path.join(OUT, "promos.json")); shutil.copy("labels.json", os.path.join(OUT, "img", "labels.json")); write("favicon.svg", FAVICON); write("index.html", ROOT)
     for g in os.listdir("."):
         if g.startswith("google") and g.endswith(".html"): shutil.copy(g, os.path.join(OUT, g))
     urls = []
+    nav2.register_fr(worlds("en"), CATP, CARD)
     from frtr import tr_html, tr_text, dump_missing
     for lang in LANGS:
         W = (lambda p_, s_: write(p_, tr_html(s_))) if lang == "fr" else write
