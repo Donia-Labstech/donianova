@@ -1115,7 +1115,7 @@ html[dir=rtl] .fx-row{--fx-mv:-3px}
 .fx-bub.in{transform:scale(1)}
 .fx-bub b{position:absolute;top:-4px;inset-inline-end:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;font-size:11px;line-height:20px;
  background:#3DCFFF;color:#FFFFFF;animation:fxPing 2s ease-out infinite}
-@media (max-width:760px){.fx-card,.fx-bub{bottom:calc(92px + env(safe-area-inset-bottom,0px));inset-inline-start:10px}.fx-card{width:calc(100vw - 20px)}}
+@media (max-width:760px){.fx-card,.fx-bub{bottom:calc(92px + env(safe-area-inset-bottom,0px));inset-inline-start:10px}.fx-card{width:auto;left:10px;right:10px}}
 @media print{.fx-card,.fx-bub{display:none!important}}
 @media (prefers-reduced-motion: reduce){
  .mainnav a.nav-guide,.mainnav a.nav-guide .fx-ic,.mainnav a.nav-guide .fx-tx,.mainnav a.nav-guide::after,.fx-new,.fx-dot,.fx-card::before,.fx-spark,.fx-bub b{animation:none!important}
