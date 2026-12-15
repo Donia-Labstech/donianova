@@ -146,7 +146,8 @@
   try{
     var seen=localStorage.getItem('dn-wel'), last=+localStorage.getItem('dn-last')||0, now=Date.now();
     var nav=(navigator.language||'').slice(0,2), want=(nav==='ar'||nav==='fr')?nav:'en';
-    if(W && !seen && !/[?&]q=/.test(location.search)){
+    var again=/[?&]welcome\b/.test(location.search);
+    if(W && (!seen||again) && !/[?&]q=/.test(location.search)){
       if(want!==LG && !localStorage.getItem('dn-lang')){
         var LT={ar:['تفضّل الموقع بالعربية؟','العربية'],fr:['Vous préférez le site en français ?','Français'],en:['Prefer the site in English?','English']}[want];
         var wl=$('wl-lang'), a=document.createElement('a');
@@ -620,15 +621,16 @@ if(location.hash&&/^#w\d+$/.test(location.hash)){var el=document.getElementById(
 
 var DN_FRESH={"key": "2026-12-15:new-year-tech-gift-guide,power-bank-buying-guide", "g": [{"slug": "new-year-tech-gift-guide", "ar": "هدايا تقنية لرأس السنة تُستعمل فعلاً", "en": "New Year tech gifts people actually use", "fr": "Des cadeaux high-tech qu'on utilise vraiment"}, {"slug": "power-bank-buying-guide", "ar": "كيف تختار الباور بانك (البطارية المتنقلة)؟", "en": "How to choose a power bank", "fr": "Comment choisir une batterie externe"}]};
 
-/* fresh: guides button badge, deals live dot, floating "new" card */
+/* fresh (pro): guides button seal, deals live signal, floating "new today" card */
 (function(){
  try{
   var D=document,LG=(D.documentElement.lang||'en').slice(0,2),K=LG==='ar'?'ar':LG==='fr'?'fr':'en',F=window.DN_FRESH||{g:[]};
-  var T={ar:{h:'جديد في DoniaNova',g:'دليل جديد',d:'مقارنة اليوم',t:'أقوى تخفيض الآن',c:'إغلاق',o:'افتح الجديد',n:'جديد'},
-         en:{h:'New on DoniaNova',g:'New guide',d:"Today's comparison",t:'Biggest price drop now',c:'Close',o:'Show what is new',n:'New'},
-         fr:{h:'Nouveau sur DoniaNova',g:'Nouveau guide',d:'Le comparatif du jour',t:'La plus forte baisse du moment',c:'Fermer',o:'Voir les nouveautés',n:'Nouveau'}}[K];
+  var T={ar:{h:'جديد في DoniaNova',g:'دليل جديد',d:'مقارنة اليوم',t:'أقوى تخفيض الآن',c:'إغلاق',o:'جديد اليوم',ag:'كل الأدلة',ad:'كل العروض',loc:'ar-u-nu-latn'},
+         en:{h:'New on DoniaNova',g:'New guide',d:"Today's comparison",t:'Biggest price drop now',c:'Close',o:'New today',ag:'All guides',ad:'All deals',loc:'en-GB'},
+         fr:{h:'Nouveau sur DoniaNova',g:'Nouveau guide',d:'Le comparatif du jour',t:'La plus forte baisse du moment',c:'Fermer',o:'Nouveau aujourd’hui',ag:'Tous les guides',ad:'Toutes les offres',loc:'fr-FR'}}[K];
   var LS={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
   var today=new Date().toISOString().slice(0,10), path=location.pathname;
+  var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* guides: the visitor has seen the new guides once they open the guides list or one of them */
   var onGuides=/\/guides\//.test(path);
@@ -639,7 +641,7 @@ var DN_FRESH={"key": "2026-12-15:new-year-tech-gift-guide,power-bank-buying-guid
     a.addEventListener('click',function(){if(F.key)LS.set('dn-fx-g',F.key)});
   });
 
-  /* deals: one small live dot per day, until the deals are opened */
+  /* deals: one small live signal per day, until the deals are opened */
   var onDeals=/\/(deals|c)\//.test(path);
   if(onDeals)LS.set('dn-fx-d',today);
   if(LS.get('dn-fx-d')!==today){
@@ -650,37 +652,48 @@ var DN_FRESH={"key": "2026-12-15:new-year-tech-gift-guide,power-bank-buying-guid
   }
 
   /* floating card: at most once a day, never on top of the welcome window or Nova */
-  if(LS.get('dn-fx-c')===today||/[?&]q=/.test(location.search))return;
+  var force=/[?&]fresh\b/.test(location.search);
+  if(!force&&(LS.get('dn-fx-c')===today||/[?&]q=/.test(location.search)))return;
   var rows=[];
-  if(guideNew&&!onGuides)F.g.forEach(function(g){rows.push({h:'/'+LG+'/guides/'+g.slug+'/',i:'📘',s:T.g,t:g[K]||g.en,k:'g'})});
-  var card,bub,timer,shown=false;
+  if((guideNew||force)&&!onGuides)F.g.forEach(function(g){rows.push({h:'/'+LG+'/guides/'+g.slug+'/',i:'📘',s:T.g,t:g[K]||g.en,k:'g'})});
+  var card,bub,bar,timer,shown=false;
   function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   function busy(){return D.querySelector('.ovl.in')||D.querySelector('.nova:not([hidden])')||D.querySelector('.wb.in')||D.body.classList.contains('sheet-mega')||D.body.classList.contains('sheet-tg')}
+  function when(){try{return new Intl.DateTimeFormat(T.loc,{weekday:'long',day:'numeric',month:'long'}).format(new Date())}catch(e){return ''}}
+  function row(r){
+    var pr=r.p?'<span class="fx-pr"><b>$'+esc(r.p)+'</b>'+(r.o?'<s>$'+esc(r.o)+'</s>':'')+(r.off?'<u>-'+esc(r.off)+'%</u>':'')+'</span>':'';
+    return '<a class="fx-row" href="'+esc(r.h)+'" data-k="'+r.k+'">'+(r.img?'<img src="'+esc(r.img)+'" alt="" width="44" height="44" loading="lazy">':'<i aria-hidden="true">'+r.i+'</i>')+
+      '<span><small>'+esc(r.s)+'</small><em>'+esc(r.t)+'</em>'+pr+'</span><span class="fx-go" aria-hidden="true">→</span></a>';
+  }
   function build(){
     card=D.createElement('aside');card.className='fx-card';card.setAttribute('aria-label',T.h);card.hidden=true;
-    card.innerHTML='<div class="fx-hd"><span class="fx-spark" aria-hidden="true">✨</span><b>'+esc(T.h)+'</b><button type="button" class="fx-x" aria-label="'+esc(T.c)+'">×</button></div>'+
-      rows.map(function(r){return '<a class="fx-row" href="'+esc(r.h)+'" data-k="'+r.k+'">'+(r.img?'<img src="'+esc(r.img)+'" alt="" width="40" height="40" loading="lazy">':'<i aria-hidden="true">'+r.i+'</i>')+
-        '<span><small>'+esc(r.s)+'</small><em>'+esc(r.t)+(r.p?'<u>'+esc(r.p)+'</u>':'')+'</em></span></a>'}).join('');
-    bub=D.createElement('button');bub.type='button';bub.className='fx-bub';bub.hidden=true;bub.setAttribute('aria-label',T.o);
-    bub.innerHTML='<span aria-hidden="true">✨</span><b>'+rows.length+'</b>';
-    D.body.appendChild(card);D.body.appendChild(bub);
+    card.innerHTML='<div class="fx-hd"><span class="fx-logo" aria-hidden="true"><i>✦</i></span><span class="fx-ttl"><b>'+esc(T.h)+'</b><small>'+esc(when())+'</small></span>'+
+      '<button type="button" class="fx-x" aria-label="'+esc(T.c)+'">×</button></div>'+rows.map(row).join('')+
+      '<div class="fx-ft"><a href="/'+LG+'/guides/">'+esc(T.ag)+'</a><a href="/'+LG+'/deals/" data-k="d">'+esc(T.ad)+'</a></div><div class="fx-bar" aria-hidden="true"><i></i></div>';
+    bub=D.createElement('button');bub.type='button';bub.className='fx-bub';bub.hidden=true;bub.setAttribute('aria-label',T.o+' ('+rows.length+')');
+    bub.innerHTML='<span aria-hidden="true">✦</span><b>'+rows.length+'</b><em aria-hidden="true">'+esc(T.o)+'</em>';
+    D.body.appendChild(card);D.body.appendChild(bub);bar=card.querySelector('.fx-bar i');
     card.querySelector('.fx-x').addEventListener('click',function(){done();});
-    card.querySelectorAll('.fx-row').forEach(function(a){a.addEventListener('click',function(){
+    card.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){
       if(a.dataset.k==='g'&&F.key)LS.set('dn-fx-g',F.key); if(a.dataset.k==='d')LS.set('dn-fx-d',today); LS.set('dn-fx-c',today);})});
     bub.addEventListener('click',function(){bub.classList.remove('in');setTimeout(function(){bub.hidden=true},300);open(false)});
+    /* the countdown line runs out, then the card folds; it waits while the visitor reads */
+    bar.addEventListener('animationend',function(){if(card.classList.contains('in'))fold();});
+    card.addEventListener('mousemove',function(ev){var r=card.getBoundingClientRect();
+      card.style.setProperty('--mx',((ev.clientX-r.left)/r.width*100).toFixed(1)+'%');card.style.setProperty('--my',((ev.clientY-r.top)/r.height*100).toFixed(1)+'%');});
     card.addEventListener('mouseenter',function(){clearTimeout(timer)});
-    card.addEventListener('focusin',function(){clearTimeout(timer)});
   }
   function open(auto){
+    var secs=auto?12:20;card.style.setProperty('--fxt',secs+'s');
     card.hidden=false;requestAnimationFrame(function(){requestAnimationFrame(function(){card.classList.add('in')})});
-    clearTimeout(timer);timer=setTimeout(fold,auto?12000:20000);
+    clearTimeout(timer);if(still)timer=setTimeout(fold,secs*1000);
   }
   function fold(){ /* fold into a small bubble the visitor can open again */
-    card.classList.remove('in');setTimeout(function(){card.hidden=true;bub.hidden=false;requestAnimationFrame(function(){bub.classList.add('in')})},400);
+    clearTimeout(timer);card.classList.remove('in');setTimeout(function(){card.hidden=true;bub.hidden=false;requestAnimationFrame(function(){bub.classList.add('in')})},450);
   }
   function done(){ /* closed: nothing more today */
     LS.set('dn-fx-c',today);clearTimeout(timer);card.classList.remove('in');bub.classList.remove('in');
-    setTimeout(function(){card.hidden=true;bub.hidden=true},400);
+    setTimeout(function(){card.hidden=true;bub.hidden=true},450);
   }
   function show(){
     if(shown||!rows.length)return;
@@ -688,21 +701,22 @@ var DN_FRESH={"key": "2026-12-15:new-year-tech-gift-guide,power-bank-buying-guid
     shown=true;LS.set('dn-fx-c',today);build();open(true);
   }
   function arm(){
-    var t=setTimeout(show,9000);
+    var t=setTimeout(show,force?1500:9000);
     function sc(){if(scrollY>innerHeight*.6){removeEventListener('scroll',sc);clearTimeout(t);setTimeout(show,600);}}
     addEventListener('scroll',sc,{passive:true});
   }
   /* today's deal, live: today's comparison, or else the biggest price drop among the most wanted */
   function j(u){return fetch(u).then(function(r){return r.ok?r.json():null}).catch(function(){return null})}
-  if(LS.get('dn-fx-d')!==today&&!onDeals){
+  if((force||LS.get('dn-fx-d')!==today)&&!onDeals){
     j('/api/today/').then(function(t){
       if(t&&t.winner&&t.niche){var nm=((t.names&&t.names[K])||[])[+t.wi||0]||'';
-        rows.push({h:'/'+LG+'/c/'+t.niche+'/',img:t.winner.img,s:'🔥 '+T.d,t:nm||T.d,p:t.winner.price?'$'+t.winner.price:'',k:'d'});return;}
+        rows.push({h:'/'+LG+'/c/'+t.niche+'/',img:t.winner.img,s:'🔥 '+T.d,t:nm||t.winner.title||T.d,p:t.winner.price||'',k:'d'});return;}
       return j('/api/trending/?lang='+LG).then(function(h){
         var it=((h&&h.items)||[]).slice(0,12).filter(function(p){return p&&p.niche&&p.img&&parseFloat(p.discount)>0});
         if(!it.length)return;
         it.sort(function(a,b){return parseFloat(b.discount)-parseFloat(a.discount)});var p=it[0];
-        rows.push({h:'/'+LG+'/c/'+p.niche+'/',img:p.img,s:'🔥 '+T.t,t:p.title,p:'$'+p.price+' · -'+parseFloat(p.discount)+'%',k:'d'});
+        var o=(+p.orig>+p.price*1.05&&+p.orig<+p.price*2.5)?p.orig:'';
+        rows.push({h:'/'+LG+'/c/'+p.niche+'/',img:p.img,s:'🔥 '+T.t,t:p.title,p:p.price,o:o,off:Math.round(parseFloat(p.discount)),k:'d'});
       });
     }).then(function(){if(rows.length)arm();});
   } else if(rows.length) arm();

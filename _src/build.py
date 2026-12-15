@@ -491,7 +491,7 @@ def home(lang):
     trust = "".join(f'<div><i aria-hidden="true">{a}</i><p style="margin:0"><b>{e(b)}</b><span>{e(c)}</span></p></div>' for a,b,c in TR)
     count_tpl = ("المعروض: {n}" if lang == "ar" else "Showing: {n}")
     readl = "اقرأ الدليل ←" if lang == "ar" else "Read the guide →"
-    guides = "".join(f'<a class="guide" href="{url(lang, "guides/"+g["slug"]+"/")}" style="text-decoration:none;color:inherit"><span class="soon">{e(readl)}</span>{new_badge(g, lang)}<h3>{e(g[_L(lang)]["card"])}</h3><p>{e(g[_L(lang)]["cardp"])}</p></a>' for g in GUIDES)
+    guides = "".join(f'<a class="guide" href="{url(lang, "guides/"+g["slug"]+"/")}" style="text-decoration:none;color:inherit"><span class="soon">{e(readl)}</span>{new_badge(g, lang)}<h3>{e(g[_L(lang)]["card"])}</h3><p>{e(g[_L(lang)]["cardp"])}</p></a>' for g in sorted(GUIDES, key=lambda g: g.get("date", "2026-11-01"), reverse=True))
     ld = [
       {"@context":"https://schema.org","@type":"WebSite","name":"DoniaNova","url":BASE+url(lang),"inLanguage":lang,
        "publisher":{"@type":"Organization","name":"DONIA LABS TECH","url":"https://donialabstech.online"}},

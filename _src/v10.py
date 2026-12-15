@@ -91,7 +91,8 @@ V10_JS = r"""
   try{
     var seen=localStorage.getItem('dn-wel'), last=+localStorage.getItem('dn-last')||0, now=Date.now();
     var nav=(navigator.language||'').slice(0,2), want=(nav==='ar'||nav==='fr')?nav:'en';
-    if(W && !seen && !/[?&]q=/.test(location.search)){
+    var again=/[?&]welcome\b/.test(location.search);
+    if(W && (!seen||again) && !/[?&]q=/.test(location.search)){
       if(want!==LG && !localStorage.getItem('dn-lang')){
         var LT={ar:['تفضّل الموقع بالعربية؟','العربية'],fr:['Vous préférez le site en français ?','Français'],en:['Prefer the site in English?','English']}[want];
         var wl=$('wl-lang'), a=document.createElement('a');
