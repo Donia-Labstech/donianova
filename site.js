@@ -663,7 +663,7 @@ var DN_FRESH={"key": "2026-12-15:new-year-tech-gift-guide,power-bank-buying-guid
   function row(r){
     var pr=r.p?'<span class="fx-pr"><b>$'+esc(r.p)+'</b>'+(r.o?'<s>$'+esc(r.o)+'</s>':'')+(r.off?'<u>-'+esc(r.off)+'%</u>':'')+'</span>':'';
     return '<a class="fx-row" href="'+esc(r.h)+'" data-k="'+r.k+'">'+(r.img?'<img src="'+esc(r.img)+'" alt="" width="44" height="44" loading="lazy">':'<i aria-hidden="true">'+r.i+'</i>')+
-      '<span><small>'+esc(r.s)+'</small><em>'+esc(r.t)+'</em>'+pr+'</span><span class="fx-go" aria-hidden="true">→</span></a>';
+      '<span class="fx-b"><small>'+esc(r.s)+'</small><em>'+esc(r.t)+'</em>'+pr+'</span><span class="fx-go" aria-hidden="true">→</span></a>';
   }
   function build(){
     card=D.createElement('aside');card.className='fx-card';card.setAttribute('aria-label',T.h);card.hidden=true;

@@ -122,7 +122,7 @@ html[dir=rtl] .fx-card{transform-origin:bottom right}
 .fx-row i{font-style:normal;font-size:20px;width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:13px;
  background:linear-gradient(140deg,#2A47B8,#13205A);box-shadow:inset 0 0 0 1px rgba(159,240,255,.25),0 6px 16px -8px rgba(79,140,255,.9)}
 .fx-row img{width:44px;height:44px;flex:none;border-radius:13px;object-fit:cover;background:#fff;box-shadow:0 0 0 1px rgba(255,227,160,.5),0 6px 16px -8px rgba(242,194,102,.9)}
-.fx-row span{display:grid;gap:3px;min-width:0;flex:1}
+.fx-row .fx-b{display:grid;gap:3px;min-width:0;flex:1}
 .fx-row small{font-size:10.5px;font-weight:800;letter-spacing:.4px;color:#5BE3FF;text-transform:uppercase}
 .fx-row em{font-style:normal;font-size:13.5px;font-weight:600;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .fx-pr{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
@@ -214,7 +214,7 @@ FRESH_JS = r"""
   function row(r){
     var pr=r.p?'<span class="fx-pr"><b>$'+esc(r.p)+'</b>'+(r.o?'<s>$'+esc(r.o)+'</s>':'')+(r.off?'<u>-'+esc(r.off)+'%</u>':'')+'</span>':'';
     return '<a class="fx-row" href="'+esc(r.h)+'" data-k="'+r.k+'">'+(r.img?'<img src="'+esc(r.img)+'" alt="" width="44" height="44" loading="lazy">':'<i aria-hidden="true">'+r.i+'</i>')+
-      '<span><small>'+esc(r.s)+'</small><em>'+esc(r.t)+'</em>'+pr+'</span><span class="fx-go" aria-hidden="true">→</span></a>';
+      '<span class="fx-b"><small>'+esc(r.s)+'</small><em>'+esc(r.t)+'</em>'+pr+'</span><span class="fx-go" aria-hidden="true">→</span></a>';
   }
   function build(){
     card=D.createElement('aside');card.className='fx-card';card.setAttribute('aria-label',T.h);card.hidden=true;
