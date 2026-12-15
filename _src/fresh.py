@@ -113,9 +113,9 @@ FRESH_JS = r"""
 (function(){
  try{
   var D=document,LG=(D.documentElement.lang||'en').slice(0,2),K=LG==='ar'?'ar':LG==='fr'?'fr':'en',F=window.DN_FRESH||{g:[]};
-  var T={ar:{h:'جديد في DoniaNova',g:'دليل جديد',d:'مقارنة اليوم',c:'إغلاق',o:'افتح الجديد',n:'جديد'},
-         en:{h:'New on DoniaNova',g:'New guide',d:"Today's comparison",c:'Close',o:'Show what is new',n:'New'},
-         fr:{h:'Nouveau sur DoniaNova',g:'Nouveau guide',d:'Le comparatif du jour',c:'Fermer',o:'Voir les nouveautés',n:'Nouveau'}}[K];
+  var T={ar:{h:'جديد في DoniaNova',g:'دليل جديد',d:'مقارنة اليوم',t:'أقوى تخفيض الآن',c:'إغلاق',o:'افتح الجديد',n:'جديد'},
+         en:{h:'New on DoniaNova',g:'New guide',d:"Today's comparison",t:'Biggest price drop now',c:'Close',o:'Show what is new',n:'New'},
+         fr:{h:'Nouveau sur DoniaNova',g:'Nouveau guide',d:'Le comparatif du jour',t:'La plus forte baisse du moment',c:'Fermer',o:'Voir les nouveautés',n:'Nouveau'}}[K];
   var LS={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
   var today=new Date().toISOString().slice(0,10), path=location.pathname;
 
@@ -181,13 +181,19 @@ FRESH_JS = r"""
     function sc(){if(scrollY>innerHeight*.6){removeEventListener('scroll',sc);clearTimeout(t);setTimeout(show,600);}}
     addEventListener('scroll',sc,{passive:true});
   }
-  /* today's deal, live */
-  var dealDone=false;
+  /* today's deal, live: today's comparison, or else the biggest price drop among the most wanted */
+  function j(u){return fetch(u).then(function(r){return r.ok?r.json():null}).catch(function(){return null})}
   if(LS.get('dn-fx-d')!==today&&!onDeals){
-    fetch('/api/today/').then(function(r){return r.ok?r.json():null}).then(function(t){
+    j('/api/today/').then(function(t){
       if(t&&t.winner&&t.niche){var nm=((t.names&&t.names[K])||[])[+t.wi||0]||'';
-        rows.push({h:'/'+LG+'/c/'+t.niche+'/',img:t.winner.img,i:'🔥',s:'🔥 '+T.d,t:nm||T.d,p:t.winner.price?'$'+t.winner.price:'',k:'d'});}
-    }).catch(function(){}).then(function(){if(!dealDone){dealDone=true;if(rows.length)arm();}});
+        rows.push({h:'/'+LG+'/c/'+t.niche+'/',img:t.winner.img,s:'🔥 '+T.d,t:nm||T.d,p:t.winner.price?'$'+t.winner.price:'',k:'d'});return;}
+      return j('/api/trending/?lang='+LG).then(function(h){
+        var it=((h&&h.items)||[]).slice(0,12).filter(function(p){return p&&p.niche&&p.img&&parseFloat(p.discount)>0});
+        if(!it.length)return;
+        it.sort(function(a,b){return parseFloat(b.discount)-parseFloat(a.discount)});var p=it[0];
+        rows.push({h:'/'+LG+'/c/'+p.niche+'/',img:p.img,s:'🔥 '+T.t,t:p.title,p:'$'+p.price+' · -'+parseFloat(p.discount)+'%',k:'d'});
+      });
+    }).then(function(){if(rows.length)arm();});
   } else if(rows.length) arm();
  }catch(e){}
 })();
