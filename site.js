@@ -617,3 +617,88 @@ tabs.forEach(function(t,j){t.addEventListener('click',function(ev){ev.stopPropag
 show(0);
 if(location.hash&&/^#w\d+$/.test(location.hash)){var el=document.getElementById(location.hash.slice(1));if(el)el.scrollIntoView({block:'start'})}
 })();
+
+var DN_FRESH={"key": "2026-12-15:new-year-tech-gift-guide,power-bank-buying-guide", "g": [{"slug": "new-year-tech-gift-guide", "ar": "هدايا تقنية لرأس السنة تُستعمل فعلاً", "en": "New Year tech gifts people actually use", "fr": "Des cadeaux high-tech qu'on utilise vraiment"}, {"slug": "power-bank-buying-guide", "ar": "كيف تختار الباور بانك (البطارية المتنقلة)؟", "en": "How to choose a power bank", "fr": "Comment choisir une batterie externe"}]};
+
+/* fresh: guides button badge, deals live dot, floating "new" card */
+(function(){
+ try{
+  var D=document,LG=(D.documentElement.lang||'en').slice(0,2),K=LG==='ar'?'ar':LG==='fr'?'fr':'en',F=window.DN_FRESH||{g:[]};
+  var T={ar:{h:'جديد في DoniaNova',g:'دليل جديد',d:'مقارنة اليوم',c:'إغلاق',o:'افتح الجديد',n:'جديد'},
+         en:{h:'New on DoniaNova',g:'New guide',d:"Today's comparison",c:'Close',o:'Show what is new',n:'New'},
+         fr:{h:'Nouveau sur DoniaNova',g:'Nouveau guide',d:'Le comparatif du jour',c:'Fermer',o:'Voir les nouveautés',n:'Nouveau'}}[K];
+  var LS={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+  var today=new Date().toISOString().slice(0,10), path=location.pathname;
+
+  /* guides: the visitor has seen the new guides once they open the guides list or one of them */
+  var onGuides=/\/guides\//.test(path);
+  if(F.key&&onGuides)LS.set('dn-fx-g',F.key);
+  var guideNew=F.key&&LS.get('dn-fx-g')!==F.key;
+  D.querySelectorAll('a.nav-guide').forEach(function(a){
+    var b=a.querySelector('.fx-new'); if(b&&guideNew){b.hidden=false;a.classList.add('fx-on');}
+    a.addEventListener('click',function(){if(F.key)LS.set('dn-fx-g',F.key)});
+  });
+
+  /* deals: one small live dot per day, until the deals are opened */
+  var onDeals=/\/(deals|c)\//.test(path);
+  if(onDeals)LS.set('dn-fx-d',today);
+  if(LS.get('dn-fx-d')!==today){
+    D.querySelectorAll('a.nav-hot,.bbar a[href$="/deals/"]').forEach(function(a){
+      var s=D.createElement('span');s.className='fx-dot';s.setAttribute('aria-hidden','true');a.appendChild(s);
+      a.addEventListener('click',function(){LS.set('dn-fx-d',today)});
+    });
+  }
+
+  /* floating card: at most once a day, never on top of the welcome window or Nova */
+  if(LS.get('dn-fx-c')===today||/[?&]q=/.test(location.search))return;
+  var rows=[];
+  if(guideNew&&!onGuides)F.g.forEach(function(g){rows.push({h:'/'+LG+'/guides/'+g.slug+'/',i:'📘',s:T.g,t:g[K]||g.en,k:'g'})});
+  var card,bub,timer,shown=false;
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function busy(){return D.querySelector('.ovl.in')||D.querySelector('.nova:not([hidden])')||D.querySelector('.wb.in')||D.body.classList.contains('sheet-mega')||D.body.classList.contains('sheet-tg')}
+  function build(){
+    card=D.createElement('aside');card.className='fx-card';card.setAttribute('aria-label',T.h);card.hidden=true;
+    card.innerHTML='<div class="fx-hd"><span class="fx-spark" aria-hidden="true">✨</span><b>'+esc(T.h)+'</b><button type="button" class="fx-x" aria-label="'+esc(T.c)+'">×</button></div>'+
+      rows.map(function(r){return '<a class="fx-row" href="'+esc(r.h)+'" data-k="'+r.k+'">'+(r.img?'<img src="'+esc(r.img)+'" alt="" width="40" height="40" loading="lazy">':'<i aria-hidden="true">'+r.i+'</i>')+
+        '<span><small>'+esc(r.s)+'</small><em>'+esc(r.t)+(r.p?'<u>'+esc(r.p)+'</u>':'')+'</em></span></a>'}).join('');
+    bub=D.createElement('button');bub.type='button';bub.className='fx-bub';bub.hidden=true;bub.setAttribute('aria-label',T.o);
+    bub.innerHTML='<span aria-hidden="true">✨</span><b>'+rows.length+'</b>';
+    D.body.appendChild(card);D.body.appendChild(bub);
+    card.querySelector('.fx-x').addEventListener('click',function(){done();});
+    card.querySelectorAll('.fx-row').forEach(function(a){a.addEventListener('click',function(){
+      if(a.dataset.k==='g'&&F.key)LS.set('dn-fx-g',F.key); if(a.dataset.k==='d')LS.set('dn-fx-d',today); LS.set('dn-fx-c',today);})});
+    bub.addEventListener('click',function(){bub.classList.remove('in');setTimeout(function(){bub.hidden=true},300);open(false)});
+    card.addEventListener('mouseenter',function(){clearTimeout(timer)});
+    card.addEventListener('focusin',function(){clearTimeout(timer)});
+  }
+  function open(auto){
+    card.hidden=false;requestAnimationFrame(function(){requestAnimationFrame(function(){card.classList.add('in')})});
+    clearTimeout(timer);timer=setTimeout(fold,auto?12000:20000);
+  }
+  function fold(){ /* fold into a small bubble the visitor can open again */
+    card.classList.remove('in');setTimeout(function(){card.hidden=true;bub.hidden=false;requestAnimationFrame(function(){bub.classList.add('in')})},400);
+  }
+  function done(){ /* closed: nothing more today */
+    LS.set('dn-fx-c',today);clearTimeout(timer);card.classList.remove('in');bub.classList.remove('in');
+    setTimeout(function(){card.hidden=true;bub.hidden=true},400);
+  }
+  function show(){
+    if(shown||!rows.length)return;
+    if(busy()){setTimeout(show,4000);return;}
+    shown=true;LS.set('dn-fx-c',today);build();open(true);
+  }
+  function arm(){
+    var t=setTimeout(show,9000);
+    function sc(){if(scrollY>innerHeight*.6){removeEventListener('scroll',sc);clearTimeout(t);setTimeout(show,600);}}
+    addEventListener('scroll',sc,{passive:true});
+  }
+  /* today's deal, live */
+  var dealDone=false;
+  if(LS.get('dn-fx-d')!==today&&!onDeals){
+    fetch('/api/today/').then(function(r){return r.ok?r.json():null}).then(function(t){
+      if(t&&t.winner&&t.niche){var nm=((t.names&&t.names[K])||[])[+t.wi||0]||'';
+        rows.push({h:'/'+LG+'/c/'+t.niche+'/',img:t.winner.img,i:'🔥',s:'🔥 '+T.d,t:nm||T.d,p:t.winner.price?'$'+t.winner.price:'',k:'d'});}
+    }).catch(function(){}).then(function(){if(!dealDone){dealDone=true;if(rows.length)arm();}});
+  } else if(rows.length) arm();
+ }catch(e){}
+})();

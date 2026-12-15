@@ -1055,5 +1055,73 @@ html[dir=ltr] .pz-prog{--pz-o:left}
 .kw-c{padding:6px 12px;border-radius:999px;font-size:13.5px;background:rgba(230,185,91,.12);border:1px solid rgba(230,185,91,.3)}
 @media (prefers-reduced-motion:reduce){.nv-pane{animation:none}.nv-c,.nv-c i,.ft-chip{transition:none}}
 
+/* ---- fresh: the Guides button lights up now and then ---- */
+.mainnav a.nav-guide{position:relative;display:inline-flex;align-items:center;gap:6px;overflow:hidden;isolation:isolate;
+ border:1px solid rgba(242,194,102,.28);padding-inline:12px 14px;animation:fxGlow 7s ease-in-out infinite}
+.mainnav a.nav-guide .fx-ic{display:inline-block;font-size:16px;line-height:1;animation:fxIc 7s ease-in-out infinite}
+.mainnav a.nav-guide .fx-tx{background:linear-gradient(100deg,#FFFFFF 0 40%,#FFE3A0 48%,#FFFFFF 56% 100%);background-size:250% 100%;background-position:100% 0;
+ -webkit-background-clip:text;background-clip:text;color:transparent;font-weight:700;animation:fxText 7s ease-in-out infinite}
+.mainnav a.nav-guide::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;transform:translateX(-130%);
+ background:linear-gradient(100deg,transparent 30%,rgba(255,236,180,.35) 50%,transparent 70%);animation:fxSweep 7s ease-in-out infinite}
+html[dir=rtl] .mainnav a.nav-guide::after{animation-name:fxSweepR}
+@keyframes fxGlow{0%,70%,100%{box-shadow:0 0 0 0 rgba(242,194,102,0);border-color:rgba(242,194,102,.28)}
+ 80%{box-shadow:0 0 18px 2px rgba(242,194,102,.55),inset 0 0 10px rgba(242,194,102,.25);border-color:rgba(242,194,102,.9)}}
+@keyframes fxIc{0%,72%,100%{transform:none}78%{transform:translateY(-3px) rotate(-8deg) scale(1.15)}86%{transform:rotate(6deg)}}
+@keyframes fxText{0%,70%{background-position:100% 0}90%,100%{background-position:-60% 0}}
+@keyframes fxSweep{0%,70%{transform:translateX(-130%)}92%,100%{transform:translateX(130%)}}
+@keyframes fxSweepR{0%,70%{transform:translateX(130%)}92%,100%{transform:translateX(-130%)}}
+.mainnav a.nav-guide.fx-on{animation-duration:4.5s;border-color:rgba(242,194,102,.6)}
+.mainnav a.nav-guide.fx-on .fx-ic,.mainnav a.nav-guide.fx-on .fx-tx,.mainnav a.nav-guide.fx-on::after{animation-duration:4.5s}
+.mainnav a.nav-guide[aria-current="page"] .fx-tx{background:none;color:#FFFFFF}
+.fx-new{font-size:10.5px;font-weight:800;line-height:1;padding:4px 7px;border-radius:999px;margin-inline-start:2px;
+ background:linear-gradient(135deg,#FF7A59,#3DCFFF);color:#FFFFFF;box-shadow:0 0 0 0 rgba(61,207,255,.6);animation:fxPing 2s ease-out infinite}
+@keyframes fxPing{0%{box-shadow:0 0 0 0 rgba(61,207,255,.6)}70%,100%{box-shadow:0 0 0 9px rgba(61,207,255,0)}}
+
+/* ---- fresh: live dot on Deals once a day ---- */
+.fx-dot{position:absolute;top:5px;inset-inline-end:7px;width:9px;height:9px;border-radius:50%;background:#3DCFFF;border:2px solid #0F2757;animation:fxPing 2s ease-out infinite}
+.bbar a{position:relative}.bbar .fx-dot{top:4px;inset-inline-end:calc(50% - 16px)}
+
+/* ---- fresh: floating "new on the site" card ---- */
+.fx-card{position:fixed;z-index:49;inset-inline-start:max(16px,env(safe-area-inset-left,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));
+ width:min(340px,calc(100vw - 32px));padding:14px 14px 12px;border-radius:20px;color:#EEF0F8;
+ background:linear-gradient(160deg,rgba(15,39,87,.97),rgba(7,18,39,.97));border:1px solid rgba(242,194,102,.45);
+ box-shadow:0 24px 50px -16px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.04) inset,0 0 30px -8px rgba(59,212,207,.35);
+ opacity:0;transform:translateY(24px) scale(.96);transition:opacity .4s cubic-bezier(.2,.8,.2,1),transform .45s cubic-bezier(.2,.8,.2,1)}
+.fx-card.in{opacity:1;transform:none}
+.fx-card::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;
+ background:linear-gradient(120deg,transparent 20%,rgba(255,227,160,.9) 45%,rgba(59,212,207,.8) 55%,transparent 80%) border-box;background-size:250% 100%;
+ -webkit-mask:linear-gradient(#000000 0 0) content-box,linear-gradient(#000000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:fxBorder 4s linear infinite}
+@keyframes fxBorder{from{background-position:150% 0}to{background-position:-100% 0}}
+.fx-hd{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.fx-hd b{font-size:14px;color:#FFE3A0;flex:1}
+.fx-spark{display:inline-block;animation:fxIc 3s ease-in-out infinite}
+.fx-x{border:0;background:rgba(255,255,255,.08);color:#FFFFFF;width:28px;height:28px;border-radius:50%;cursor:pointer;font-size:16px;line-height:1}
+.fx-x:hover{background:rgba(255,255,255,.18)}
+.fx-row{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:14px;text-decoration:none;color:inherit;
+ background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07);transition:background .25s,transform .25s}
+.fx-row+.fx-row{margin-top:7px}
+.fx-row:hover{background:rgba(242,194,102,.12);transform:translateX(var(--fx-mv,3px))}
+html[dir=rtl] .fx-row{--fx-mv:-3px}
+.fx-row i{font-style:normal;font-size:22px;width:40px;height:40px;flex:none;display:grid;place-items:center;border-radius:12px;background:rgba(242,194,102,.14)}
+.fx-row img{width:40px;height:40px;flex:none;border-radius:12px;object-fit:cover;background:#FFFFFF}
+.fx-row span{display:grid;gap:2px;min-width:0}
+.fx-row small{font-size:11px;font-weight:700;color:#3BD4CF;letter-spacing:.2px}
+.fx-row em{font-style:normal;font-size:13.5px;font-weight:600;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.fx-row em u{text-decoration:none;color:#F2C266;font-weight:800;margin-inline-start:4px}
+.fx-bub{position:fixed;z-index:49;inset-inline-start:max(16px,env(safe-area-inset-left,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));
+ width:52px;height:52px;border-radius:50%;border:1px solid rgba(242,194,102,.6);cursor:pointer;font-size:22px;color:#FFFFFF;
+ background:radial-gradient(circle at 35% 30%,#2851A3,#0C1E43);box-shadow:0 14px 30px -10px rgba(0,0,0,.7),0 0 18px -4px rgba(242,194,102,.6);
+ transform:scale(0);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.fx-bub.in{transform:scale(1)}
+.fx-bub b{position:absolute;top:-4px;inset-inline-end:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;font-size:11px;line-height:20px;
+ background:#3DCFFF;color:#FFFFFF;animation:fxPing 2s ease-out infinite}
+@media (max-width:760px){.fx-card,.fx-bub{bottom:calc(92px + env(safe-area-inset-bottom,0px));inset-inline-start:10px}.fx-card{width:calc(100vw - 20px)}}
+@media print{.fx-card,.fx-bub{display:none!important}}
+@media (prefers-reduced-motion: reduce){
+ .mainnav a.nav-guide,.mainnav a.nav-guide .fx-ic,.mainnav a.nav-guide .fx-tx,.mainnav a.nav-guide::after,.fx-new,.fx-dot,.fx-card::before,.fx-spark,.fx-bub b{animation:none!important}
+ .mainnav a.nav-guide{box-shadow:0 0 10px rgba(242,194,102,.35)}.mainnav a.nav-guide .fx-tx{background:none;color:#FFE3A0}
+ .fx-card,.fx-bub{transition:none}
+}
+
 @media (max-width:560px){.lang a{padding:4px 7px;font-size:12px}.lang{gap:0;padding:2px}.tright{gap:6px}}
 @media (max-width:380px){.lang a{padding:4px 6px}}
