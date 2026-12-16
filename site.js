@@ -618,7 +618,7 @@ show(0);
 if(location.hash&&/^#w\d+$/.test(location.hash)){var el=document.getElementById(location.hash.slice(1));if(el)el.scrollIntoView({block:'start'})}
 })();
 
-var DN_FRESH={"key": "2026-12-15:new-year-tech-gift-guide,power-bank-buying-guide", "g": [{"slug": "new-year-tech-gift-guide", "ar": "هدايا تقنية لرأس السنة تُستعمل فعلاً", "en": "New Year tech gifts people actually use", "fr": "Des cadeaux high-tech qu'on utilise vraiment"}, {"slug": "power-bank-buying-guide", "ar": "كيف تختار الباور بانك (البطارية المتنقلة)؟", "en": "How to choose a power bank", "fr": "Comment choisir une batterie externe"}]};
+var DN_FRESH={"key": "2026-12-16:smart-led-strip-buying-guide", "g": [{"slug": "smart-led-strip-buying-guide", "ar": "كيف تختار شريط LED ذكي؟", "en": "How to choose a smart LED strip", "fr": "Comment choisir un ruban LED connecté"}]};
 
 /* fresh: guides button badge, deals live dot, floating "new" card */
 (function(){
