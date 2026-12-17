@@ -1,155 +1,125 @@
 {
- "updated": "2026-12-11",
- "source": "AliExpress Affiliate Program newsletter (2026-12-10T12:03:42.000Z 【AliExpress Affiliate Program】Available Promo Codes for Christmas Sale/Gift Season！)",
+ "updated": "2026-12-17",
+ "source": "AliExpress Affiliate Program newsletter (2026-12-16T11:03:14.000Z 【AliExpress Affiliate Program】Snowfall Offers/Sunshine Savings/Los Reyes Magos on sale!)",
  "campaigns": [
   {
-   "id": "christmas-gift-2026",
-   "start": "2026-12-07T08:00:00Z",
-   "end": "2026-12-14T07:59:59Z",
+   "id": "snowfall-offers-dec-2026",
+   "start": "2026-12-15T08:00:00Z",
+   "end": "2026-12-19T07:59:59Z",
    "name": {
-    "ar": "تخفيضات الكريسماس وموسم الهدايا",
-    "en": "Christmas Sale / Gift Season",
-    "fr": "Promo de Noël et saison des cadeaux"
+    "ar": "عروض تساقط الثلوج",
+    "en": "Snowfall Offers",
+    "fr": "Offres de la neige"
    },
    "benefit": {
-    "ar": "وفّر أكثر مع أكواد الخصم على المنتجات المختارة",
-    "en": "Save more with coupon codes on selected items",
-    "fr": "Économisez plus avec des codes promo sur les articles sélectionnés"
+    "ar": "خصومات عبر أكواد الشراء على منتجات مختارة",
+    "en": "Coupon discounts on selected products",
+    "fr": "Réductions par codes sur une sélection de produits"
    },
    "regions": {
     "global": {
-     "start": "2026-12-07T08:00:00Z",
-     "end": "2026-12-14T07:59:59Z",
+     "start": "2026-12-15T08:00:00Z",
+     "end": "2026-12-18T07:59:59Z",
      "cur": "$",
      "codes": [
       [
-       "OTSBF03",
+       "SNAE02",
        15,
-       3
+       2
       ],
       [
-       "OTSBF04",
-       24,
-       4
+       "SNAE06",
+       49,
+       6
       ],
       [
-       "OTSBF08",
-       60,
-       8
+       "SNAE12",
+       109,
+       12
       ],
       [
-       "OTSBF19",
-       115,
-       19
-      ],
-      [
-       "OTSBF34",
+       "SNAE23",
        209,
-       34
+       23
       ],
       [
-       "OTSBF50",
-       305,
-       50
-      ],
-      [
-       "OTSBF66",
-       405,
-       66
+       "SNAE32",
+       309,
+       32
       ]
      ]
     },
     "gcc": {
-     "start": "2026-12-06T21:00:00Z",
-     "end": "2026-12-13T20:59:59Z",
+     "start": "2026-12-15T08:00:00Z",
+     "end": "2026-12-18T07:59:59Z",
      "name": {
-      "ar": "موسم الهدايا - الخليج",
-      "en": "Gift Season - GCC",
-      "fr": "Saison des cadeaux - Golfe"
+      "ar": "عروض تساقط الثلوج",
+      "en": "Snowfall Offers",
+      "fr": "Offres de la neige"
      },
      "cur": "SAR",
      "codes": [
       [
-       "GCC8",
-       71,
-       8
+       "SNAE02",
+       15,
+       2
       ],
       [
-       "GCCD19",
-       150,
-       19
+       "SNAE06",
+       49,
+       6
       ],
       [
-       "GCCD46",
-       345,
-       46
+       "SNAE12",
+       109,
+       12
       ],
       [
-       "GCCD78",
-       615,
-       78
+       "SNAE23",
+       209,
+       23
       ],
       [
-       "GCC125",
-       985,
-       125
-      ],
-      [
-       "GCC170",
-       1350,
-       170
-      ],
-      [
-       "GCC230",
-       1800,
-       230
+       "SNAE32",
+       309,
+       32
       ]
      ]
     },
     "fr": {
-     "start": "2026-12-06T23:00:00Z",
-     "end": "2026-12-13T22:59:59Z",
+     "start": "2026-12-15T08:00:00Z",
+     "end": "2026-12-18T07:59:59Z",
      "name": {
-      "ar": "تخفيضات الكريسماس - فرنسا",
-      "en": "Christmas Sale - France",
-      "fr": "Promo de Noël - France"
+      "ar": "عروض تساقط الثلوج",
+      "en": "Snowfall Offers",
+      "fr": "Offres de la neige"
      },
      "cur": "€",
      "codes": [
       [
-       "12CSFR02",
-       19,
+       "SNAE02",
+       15,
        2
       ],
       [
-       "12CSFR05",
-       45,
-       5
+       "SNAE06",
+       49,
+       6
       ],
       [
-       "12CSFR10",
-       89,
-       10
+       "SNAE12",
+       109,
+       12
       ],
       [
-       "12CSFR15",
-       139,
-       15
+       "SNAE23",
+       209,
+       23
       ],
       [
-       "12CSFR25",
-       225,
-       25
-      ],
-      [
-       "12CSFR39",
-       345,
-       39
-      ],
-      [
-       "12CSFR55",
-       460,
-       55
+       "SNAE32",
+       309,
+       32
       ]
      ]
     }
