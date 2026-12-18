@@ -58,6 +58,22 @@ HEAD = ('<link rel="manifest" href="/manifest.webmanifest"><meta name="theme-col
         "<script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})</script>")
 
 
+PRIVACY_APP = """<section id="app" style="margin-top:32px">
+<h2>تطبيق DoniaNova على أندرويد</h2>
+<p>تطبيق DoniaNova على Google Play يفتح هذا الموقع نفسه داخل متصفح Chrome، وتنطبق عليه هذه السياسة كاملة. التطبيق لا يطلب حساباً، ولا يقرأ جهات الاتصال أو الصور أو الموقع الجغرافي.</p>
+<ul>
+<li><b>الميكروفون:</b> يُستعمل فقط عندما تضغط زر البحث بالصوت، ويحوّل المتصفح كلامك إلى نص عبر خدمة التعرّف على الكلام الخاصة به. لا نسجّل صوتك ولا نحفظه.</li>
+<li><b>البحث بالصورة:</b> الصورة التي تختارها تُرسل إلى خدمة Google Gemini للتعرّف على المنتج فقط، ولا نحفظها.</li>
+<li><b>الإحصاءات:</b> نستعمل Vercel Web Analytics لعدّ الزيارات دون ملفات تعريف الارتباط (كوكيز) ودون بيانات شخصية.</li>
+<li><b>العمل دون اتصال:</b> يحفظ التطبيق نسخة من الصفحات في هاتفك فقط لتظهر عند انقطاع الإنترنت.</li>
+</ul>
+<h2>DoniaNova Android app</h2>
+<p>The DoniaNova app on Google Play opens this same website in Chrome, and this policy applies to it in full. No account is needed; the app does not read contacts, photos or location. The microphone is used only when you tap voice search, and your browser turns speech into text with its own speech service; we do not record or keep audio. Photos you choose for image search are sent to Google Gemini only to identify the product and are not stored. Vercel Web Analytics counts visits without cookies or personal data. The app keeps a copy of pages on your phone only so they open offline.</p>
+<p>Application Android : l'application DoniaNova sur Google Play ouvre ce même site dans Chrome et cette politique s'y applique entièrement. Aucun compte, aucune lecture des contacts, photos ou position. Le micro sert uniquement à la recherche vocale (reconnaissance vocale du navigateur, rien n'est enregistré). Les photos de la recherche par image sont envoyées à Google Gemini uniquement pour identifier le produit, sans stockage. Vercel Web Analytics compte les visites sans cookies ni données personnelles.</p>
+<p>Contact: contact@donialabstech.online</p>
+</section>"""
+
+
 def apply(out):
     def w(rel, txt):
         p = os.path.join(out, rel); os.makedirs(os.path.dirname(p) or out, exist_ok=True)
@@ -67,6 +83,11 @@ def apply(out):
     w(".well-known/assetlinks.json", json.dumps([{
         "relation": ["delegate_permission/common.handle_all_urls"],
         "target": {"namespace": "android_app", "package_name": PKG, "sha256_cert_fingerprints": FINGERPRINTS}}], indent=1))
+    pv = os.path.join(out, "privacy", "index.html")
+    if os.path.exists(pv):
+        t = open(pv, encoding="utf-8").read()
+        if 'id="app"' not in t and "</main>" in t:
+            open(pv, "w", encoding="utf-8").write(t.replace("</main>", PRIVACY_APP + "</main>", 1))
     n = 0
     for d, _, files in os.walk(out):
         for f in files:
