@@ -1,0 +1,14 @@
+[
+ {
+  "relation": [
+   "delegate_permission/common.handle_all_urls"
+  ],
+  "target": {
+   "namespace": "android_app",
+   "package_name": "online.donialabstech.donianova",
+   "sha256_cert_fingerprints": [
+    "9D:E3:00:50:76:03:AF:67:59:08:E6:66:C3:BE:CE:93:F7:3B:35:34:C3:68:B0:70:73:A1:CD:72:79:C8:32:7A"
+   ]
+  }
+ }
+]

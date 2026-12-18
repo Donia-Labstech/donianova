@@ -1408,6 +1408,7 @@ def main():
         "functions":{"api/telegram.js":{"maxDuration":60},"api/cat.js":{"includeFiles":"_cat/**","maxDuration":30}},
         "crons":[{"path":"/api/telegram?daily=1","schedule":"30 7 * * *"},{"path":"/api/indexnow","schedule":"0 6 * * 1"}],
         "headers":[{"source":"/img/(.*)","headers":[{"key":"Cache-Control","value":"public, max-age=604800"}]}]}, indent=1))
+    import pwa; pwa.apply(OUT)   # PWA + Android app (TWA) layer
     print(f"{len(PRODUCTS)} products, {len(urls)} pages -> {OUT}/ (base {BASE})")
 
 main()
