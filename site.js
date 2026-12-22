@@ -708,3 +708,13 @@ var DN_FRESH={"key": "2026-12-16:smart-led-strip-buying-guide", "g": [{"slug": "
   } else if(rows.length) arm();
  }catch(e){}
 })();
+
+/* house ads: read-aloud button */
+(function(){
+var L=(document.documentElement.lang||'ar'),SP={ar:'ar-DZ',en:'en-US',fr:'fr-FR'}[L]||'ar';
+function say(t,btn){if(!('speechSynthesis' in window)||!t)return;var s=speechSynthesis;if(s.speaking){s.cancel();if(btn)btn.classList.remove('on');return}
+ var u=new SpeechSynthesisUtterance(t);u.lang=SP;var v=s.getVoices().filter(function(x){return x.lang&&x.lang.slice(0,2)===L})[0];if(v)u.voice=v;
+ u.onend=u.onerror=function(){if(btn)btn.classList.remove('on')};if(btn)btn.classList.add('on');s.speak(u)}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.hl-say');if(!b)return;var el=document.querySelector(b.getAttribute('data-say'));
+ if(!el)return;var t=[].map.call(el.querySelectorAll('h2,.hl-p,.hl-card b,.hl-card small'),function(n){return n.textContent}).join('. ');say(t,b)});
+})();
