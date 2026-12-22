@@ -10,7 +10,8 @@ PKG = "online.donialabstech.donianova"
 # SHA-256 of the app signing certificates. 1st = upload key made for DoniaNova.
 # Add the "App signing key" SHA-256 from Play Console (Setup > App integrity) here too.
 FINGERPRINTS = [
-    "9D:E3:00:50:76:03:AF:67:59:08:E6:66:C3:BE:CE:93:F7:3B:35:34:C3:68:B0:70:73:A1:CD:72:79:C8:32:7A",
+    "9D:E3:00:50:76:03:AF:67:59:08:E6:66:C3:BE:CE:93:F7:3B:35:34:C3:68:B0:70:73:A1:CD:72:79:C8:32:7A",  # upload key
+    "22:86:94:69:DB:64:09:C9:F2:D8:F7:EC:6B:55:6E:DD:11:26:35:2E:16:A1:61:46:ED:85:C3:4E:B0:17:9A:29",  # Play App Signing key
 ]
 THEME, BG = "#101634", "#0B1028"
 
