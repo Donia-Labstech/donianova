@@ -3,6 +3,17 @@
  "trailingSlash": true,
  "redirects": [
   {
+   "source": "/:path((?!api/).*)",
+   "has": [
+    {
+     "type": "host",
+     "value": "donianova.vercel.app"
+    }
+   ],
+   "destination": "https://nova.donialabstech.online/:path",
+   "permanent": true
+  },
+  {
    "source": "/_src/:path*",
    "destination": "/",
    "permanent": false

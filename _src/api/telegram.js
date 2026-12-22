@@ -5,7 +5,7 @@ const crypto = require('crypto');
 const products = require('./products.js');
 const ali = require('./_ali.js');
 const NAMES = require('./_names.js');
-const SITE = 'https://donianova.vercel.app';
+const SITE = 'https://nova.donialabstech.online';
 const TG = m => `https://api.telegram.org/bot${process.env.TELEGRAM_BOT_TOKEN}/${m}`;
 // derived from the bot token (stable), so changing CRON_SECRET never breaks the bot
 const hookSecret = () => crypto.createHash('sha256').update('tg-hook:' + (process.env.TELEGRAM_BOT_TOKEN || '')).digest('hex').slice(0, 48);

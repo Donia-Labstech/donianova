@@ -1403,7 +1403,7 @@ def main():
     names["fr"] = {k: tr_text(v) for k, v in names["en"].items()}
     dump_missing()
     with open(os.path.join(OUT,"api","_names.js"),"w",encoding="utf-8") as f: f.write("module.exports = "+json.dumps(names,ensure_ascii=False)+";\n")
-    write("vercel.json", json.dumps({"cleanUrls": False, "trailingSlash": True, "redirects": [{"source": "/_src/:path*", "destination": "/", "permanent": False}, {"source": "/_build/:path*", "destination": "/", "permanent": False}, {"source": "/_cat/:path*", "destination": "/", "permanent": False}],
+    write("vercel.json", json.dumps({"cleanUrls": False, "trailingSlash": True, "redirects": [{"source": "/:path((?!api/).*)", "has": [{"type": "host", "value": "donianova.vercel.app"}], "destination": "https://nova.donialabstech.online/:path", "permanent": True}, {"source": "/_src/:path*", "destination": "/", "permanent": False}, {"source": "/_build/:path*", "destination": "/", "permanent": False}, {"source": "/_cat/:path*", "destination": "/", "permanent": False}],
         "rewrites":[{"source":"/pv/:path*","destination":"https://nova.donialabstech.online/api/:path*"},{"source":"/go/","destination":"/api/feed?go=1"},{"source":"/daily.xml","destination":"/api/feed"},{"source":"/:lang(ar|en|fr)/c/:niche([a-z0-9]+)/","destination":"/api/cat?lang=:lang&niche=:niche"}],
         "functions":{"api/telegram.js":{"maxDuration":60},"api/cat.js":{"includeFiles":"_cat/**","maxDuration":30}},
         "crons":[{"path":"/api/telegram?daily=1","schedule":"30 7 * * *"},{"path":"/api/indexnow","schedule":"0 6 * * 1"}],

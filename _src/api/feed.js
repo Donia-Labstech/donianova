@@ -2,7 +2,7 @@
 // One item per day (guid = date + category), cached at the edge until the next UTC midnight,
 // so DeepSeek is called about once a day.
 const daily = require('./daily.js');
-const SITE = 'https://donianova.vercel.app';
+const SITE = 'https://nova.donialabstech.online';
 
 // /go?u=<affiliate link>&i=<image>&t=<title>: a small page on our domain that Facebook can read
 // (big product image, title), then sends the visitor straight to AliExpress. Only AliExpress links/images.
