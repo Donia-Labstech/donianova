@@ -25,6 +25,7 @@ PRODUCTS = [
      "fr": "Gestion de l'établissement : absences, résultats, espace parents et assistant IA pour le directeur."},
     {"id": "calcter", "ic": "🧮", "name": "CALCTER PRO",
      "href": "https://donialabstech.online/products/calcter-pro.html?" + UTM,
+     "href_ar": "https://payhip.com/b/051mK",   # Payhip, Arabic RTL version (his link); EN/FR go to the lab page (both versions)
      "ar": "حاسبة تكلفة تفاعلية جاهزة لموقعك: يختار زبونك الخدمة ويرسل طلبه عبر واتساب. نسخة عربية وأخرى أوروبية.",
      "en": "A ready interactive cost calculator for your website: customers pick a service and send their request on WhatsApp. Arabic and European versions.",
      "fr": "Un calculateur de coûts interactif prêt pour votre site : le client choisit un service et envoie sa demande sur WhatsApp. Versions arabe et européenne."},
@@ -51,7 +52,7 @@ T = {
 def block(lang):
     t = T[lang]
     cards = "".join(
-        f'<a class="hl-card" href="{E(p["href"])}" target="_blank" rel="noopener" data-hl="{p["id"]}">'
+        f'<a class="hl-card" href="{E(p.get("href_" + lang, p["href"]))}" target="_blank" rel="noopener" data-hl="{p["id"]}">'
         f'<i aria-hidden="true">{p["ic"]}</i><span><b>{E(p["name"])}</b><small>{E(p[lang])}</small></span>'
         f'<em>{E(t["go"])} ↗</em></a>' for p in PRODUCTS)
     return (f'<section class="hl" id="donia-lab" aria-labelledby="hl-h"><div class="wrap"><div class="hl-box">'
@@ -64,7 +65,7 @@ def block(lang):
 
 def strip(lang):
     t = T[lang]
-    links = "".join(f'<a href="{E(p["href"])}" target="_blank" rel="noopener">{p["ic"]} {E(p["name"])}</a>' for p in PRODUCTS)
+    links = "".join(f'<a href="{E(p.get("href_" + lang, p["href"]))}" target="_blank" rel="noopener">{p["ic"]} {E(p["name"])}</a>' for p in PRODUCTS)
     return (f'<section class="hl-strip-s"><div class="wrap"><div class="hl-strip"><b>✦ {E(t["strip"])}</b>{links}'
             f'<small>{E(t["tag"])}</small></div></div></section>\n')
 
