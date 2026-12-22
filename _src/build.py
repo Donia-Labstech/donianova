@@ -3,7 +3,7 @@
 import json, os, re, shutil, html, datetime
 from guides import GUIDES
 
-BASE = os.environ.get("DN_BASE", "https://donianova.vercel.app").rstrip("/")
+BASE = os.environ.get("DN_BASE", "https://nova.donialabstech.online").rstrip("/")
 HERE = os.path.dirname(os.path.abspath(__file__)); os.chdir(HERE)
 SRC_IMG = os.path.join(HERE, "img")
 OUT = os.environ.get("DN_OUT", "dist")
@@ -323,12 +323,12 @@ def footer(lang):
     share = f"""<section id="share"><div class="wrap"><div class="share">
   <img src="/img/qr-400.png" alt="{e(S['alt'])}" width="200" height="200" loading="lazy">
   <div class="share-t"><h2>{e(S['h'])}</h2><p>{e(S['p'])}</p>
-  <p class="share-url" dir="ltr">donianova.vercel.app</p>
+  <p class="share-url" dir="ltr">nova.donialabstech.online</p>
   <div class="share-b">
     <button type="button" class="sb sb-copy" data-copied="{e(S['copied'])}">🔗 <span>{e(S['copy'])}</span></button>
-    <a class="sb sb-wa" data-net="wa" href="https://wa.me/?text=https%3A%2F%2Fdonianova.vercel.app%2F" target="_blank" rel="noopener">WhatsApp</a>
-    <a class="sb sb-fb" data-net="fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fdonianova.vercel.app%2F" target="_blank" rel="noopener">Facebook</a>
-    <a class="sb sb-tg" data-net="tg" href="https://t.me/share/url?url=https%3A%2F%2Fdonianova.vercel.app%2F" target="_blank" rel="noopener">Telegram</a>
+    <a class="sb sb-wa" data-net="wa" href="https://wa.me/?text=https%3A%2F%2Fnova.donialabstech.online%2F" target="_blank" rel="noopener">WhatsApp</a>
+    <a class="sb sb-fb" data-net="fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fnova.donialabstech.online%2F" target="_blank" rel="noopener">Facebook</a>
+    <a class="sb sb-tg" data-net="tg" href="https://t.me/share/url?url=https%3A%2F%2Fnova.donialabstech.online%2F" target="_blank" rel="noopener">Telegram</a>
     <a class="sb sb-dl" href="/img/qr.png" download="DoniaNova-QR.png">⬇ {e(S['dl'])}</a>
   </div></div></div></div></section>"""
     return share + f"""<section><div class="wrap"><div class="note"><h2 style="font-size:17px">{e(t['discT'])}</h2><p>{e(t['discD'])}</p></div></div></section>
@@ -1404,7 +1404,7 @@ def main():
     dump_missing()
     with open(os.path.join(OUT,"api","_names.js"),"w",encoding="utf-8") as f: f.write("module.exports = "+json.dumps(names,ensure_ascii=False)+";\n")
     write("vercel.json", json.dumps({"cleanUrls": False, "trailingSlash": True, "redirects": [{"source": "/_src/:path*", "destination": "/", "permanent": False}, {"source": "/_build/:path*", "destination": "/", "permanent": False}, {"source": "/_cat/:path*", "destination": "/", "permanent": False}],
-        "rewrites":[{"source":"/pv/:path*","destination":"https://donianova.vercel.app/api/:path*"},{"source":"/go/","destination":"/api/feed?go=1"},{"source":"/daily.xml","destination":"/api/feed"},{"source":"/:lang(ar|en|fr)/c/:niche([a-z0-9]+)/","destination":"/api/cat?lang=:lang&niche=:niche"}],
+        "rewrites":[{"source":"/pv/:path*","destination":"https://nova.donialabstech.online/api/:path*"},{"source":"/go/","destination":"/api/feed?go=1"},{"source":"/daily.xml","destination":"/api/feed"},{"source":"/:lang(ar|en|fr)/c/:niche([a-z0-9]+)/","destination":"/api/cat?lang=:lang&niche=:niche"}],
         "functions":{"api/telegram.js":{"maxDuration":60},"api/cat.js":{"includeFiles":"_cat/**","maxDuration":30}},
         "crons":[{"path":"/api/telegram?daily=1","schedule":"30 7 * * *"},{"path":"/api/indexnow","schedule":"0 6 * * 1"}],
         "headers":[{"source":"/img/(.*)","headers":[{"key":"Cache-Control","value":"public, max-age=604800"}]}]}, indent=1))

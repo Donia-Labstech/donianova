@@ -21,7 +21,7 @@
  "rewrites": [
   {
    "source": "/pv/:path*",
-   "destination": "https://donianova.vercel.app/api/:path*"
+   "destination": "https://nova.donialabstech.online/api/:path*"
   },
   {
    "source": "/go/",

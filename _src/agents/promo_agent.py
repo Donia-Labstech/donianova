@@ -10,7 +10,7 @@ ROOT = os.path.dirname(SRC)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from llm import ask_json, USED  # noqa: E402
 from notify import report, queue_channel  # noqa: E402
-SITE = "https://donianova.vercel.app"
+SITE = "https://nova.donialabstech.online"
 
 PROMOS = os.path.join(ROOT, "promos.json")
 NOW = datetime.datetime.now(datetime.timezone.utc)

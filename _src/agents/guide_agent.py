@@ -11,7 +11,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from llm import ask_json, USED  # noqa: E402
 from notify import report, queue_channel  # noqa: E402
 
-SITE = "https://donianova.vercel.app"
+SITE = "https://nova.donialabstech.online"
 TODAY = datetime.date.today().isoformat()
 EXTRA = os.path.join(SRC, "guides_extra.json")
 TREND_FIRST = ["smartring", "seccam", "ledstrip", "carvac", "gamepad", "massager", "trimmer", "toothbrush", "neckfan",

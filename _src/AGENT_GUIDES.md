@@ -1,6 +1,6 @@
 # DoniaNova guides agent: strict rules
 
-You add ONE new buying guide per run to DoniaNova (https://donianova.vercel.app),
+You add ONE new buying guide per run to DoniaNova (https://nova.donialabstech.online),
 an honest AliExpress affiliate site in Arabic, English and French.
 
 ## What you may change (nothing else)
@@ -15,7 +15,7 @@ Never edit `promos.json`, anything under `api/`, `vercel.json`, `googlea296abd80
 2. Pick a section (niche key) from `NICHES` in `_src/api/products.js` that has no guide yet.
    Prefer the "trending" niches (smartring, seccam, ledstrip, carvac, gamepad, massager, trimmer,
    toothbrush, neckfan) and seasonal relevance (back to school, Ramadan, summer heat, travel season, sales events).
-3. Check demand: fetch `https://donianova.vercel.app/api/products/?niche=<key>&lang=en` and make sure it
+3. Check demand: fetch `https://nova.donialabstech.online/api/products/?niche=<key>&lang=en` and make sure it
    returns at least 8 live items. If not, choose another niche.
 
 ## Research and honesty (mandatory)
@@ -51,5 +51,5 @@ Never edit `promos.json`, anything under `api/`, `vercel.json`, `googlea296abd80
 3. `git status`: only `_src/guides_extra.json`, `_src/fr_dict.json` and generated site files may change.
    If anything else changed, `git checkout` it.
 4. Commit: `guide: <english title> (auto)`, then `git -c push.negotiate=true push origin HEAD:main`.
-5. Wait ~90 s, then check `https://donianova.vercel.app/ar/guides/<slug>/` and `/fr/guides/<slug>/` return 200.
-6. Ping search engines: `curl -s "https://donianova.vercel.app/api/indexnow"` (ignore errors).
+5. Wait ~90 s, then check `https://nova.donialabstech.online/ar/guides/<slug>/` and `/fr/guides/<slug>/` return 200.
+6. Ping search engines: `curl -s "https://nova.donialabstech.online/api/indexnow"` (ignore errors).

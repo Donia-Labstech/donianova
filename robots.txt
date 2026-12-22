@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://donianova.vercel.app/sitemap.xml
+Sitemap: https://nova.donialabstech.online/sitemap.xml
