@@ -3,7 +3,7 @@
 // Env: DEEPSEEK_API_KEY, FB_PAGE_ID, FB_PAGE_TOKEN, CRON_SECRET (Vercel sends it automatically to cron calls).
 const products = require('./products.js');
 const NAMES = require('./_names.js');
-const SITE = 'https://donianova.vercel.app';
+const SITE = 'https://nova.donialabstech.online';
 
 function pickNiche(date) {
   const keys = Object.keys(products.NICHES);
