@@ -1,0 +1,18 @@
+workflows:
+  donianova-android:
+    name: DoniaNova Android (Play)
+    instance_type: mac_mini_m2
+    max_build_duration: 30
+    environment:
+      android_signing:
+        - donianova_upload
+      java: 17
+    scripts:
+      - name: Build signed AAB and APK
+        script: |
+          chmod +x ./gradlew
+          ./gradlew bundleRelease assembleRelease
+    artifacts:
+      - app/build/outputs/**/*.aab
+      - app/build/outputs/**/*.apk
+      - app/build/outputs/mapping/release/mapping.txt
