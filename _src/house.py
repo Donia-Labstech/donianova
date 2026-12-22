@@ -54,7 +54,7 @@ def block(lang):
     cards = "".join(
         f'<a class="hl-card" href="{E(p.get("href_" + lang, p["href"]))}" target="_blank" rel="noopener" data-hl="{p["id"]}">'
         f'<i aria-hidden="true">{p["ic"]}</i><span><b>{E(p["name"])}</b><small>{E(p[lang])}</small>'
-        + (f'<strong class="hl-price">{E(p["price"])}</strong>' if p.get("price") else '') + '</span>'
+        + (f'<strong class="hl-price" dir="ltr">{E(p["price"])}</strong>' if p.get("price") else '') + '</span>'
         f'<em>{E(t["go"])} ↗</em></a>' for p in PRODUCTS)
     return (f'<section class="hl" id="donia-lab" aria-labelledby="hl-h"><div class="wrap"><div class="hl-box">'
             f'<div class="hl-top"><span class="hl-pill">✦ {E(t["pill"])}</span>'
