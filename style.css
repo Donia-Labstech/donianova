@@ -1140,6 +1140,7 @@ html[dir=rtl] .fx-row{--fx-mv:-3px}
 .hl-card b{font-size:14.5px;color:#FFFFFF;letter-spacing:.2px}
 .hl-card small{font-size:12.8px;line-height:1.6;opacity:.78}
 .hl-card em{font-style:normal;flex:none;align-self:center;font-size:12.5px;font-weight:700;color:#F2CF7E;white-space:nowrap}
+.hl-price{align-self:flex-start;margin-top:4px;padding:3px 10px;border-radius:999px;font-size:12.5px;font-weight:800;color:#101634;background:linear-gradient(135deg,#F7D98D,#E6B95B)}
 .hl-sv{border-style:dashed;border-color:rgba(242,194,102,.45)}
 .hl-sv i{background:rgba(242,194,102,.18)}
 .hl-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:14px;font-size:13px}

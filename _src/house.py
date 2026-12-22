@@ -23,7 +23,7 @@ PRODUCTS = [
      "ar": "تسيير المؤسسة التربوية: الغياب والنتائج، فضاء الأولياء ومساعد ذكي للمدير.",
      "en": "School management: attendance, results, a parents' space and an AI assistant for the principal.",
      "fr": "Gestion de l'établissement : absences, résultats, espace parents et assistant IA pour le directeur."},
-    {"id": "calcter", "ic": "🧮", "name": "CALCTER PRO",
+    {"id": "calcter", "ic": "🧮", "name": "CALCTER PRO", "price": "29 US$",   # price shown on its public Payhip page (Dec 22 2026)
      "href": "https://donialabstech.online/products/calcter-pro.html?" + UTM,
      "href_ar": "https://payhip.com/b/051mK",   # Payhip, Arabic RTL version (his link); EN/FR go to the lab page (both versions)
      "ar": "حاسبة تكلفة تفاعلية جاهزة لموقعك: يختار زبونك الخدمة ويرسل طلبه عبر واتساب. نسخة عربية وأخرى أوروبية.",
@@ -53,7 +53,8 @@ def block(lang):
     t = T[lang]
     cards = "".join(
         f'<a class="hl-card" href="{E(p.get("href_" + lang, p["href"]))}" target="_blank" rel="noopener" data-hl="{p["id"]}">'
-        f'<i aria-hidden="true">{p["ic"]}</i><span><b>{E(p["name"])}</b><small>{E(p[lang])}</small></span>'
+        f'<i aria-hidden="true">{p["ic"]}</i><span><b>{E(p["name"])}</b><small>{E(p[lang])}</small>'
+        + (f'<strong class="hl-price">{E(p["price"])}</strong>' if p.get("price") else '') + '</span>'
         f'<em>{E(t["go"])} ↗</em></a>' for p in PRODUCTS)
     return (f'<section class="hl" id="donia-lab" aria-labelledby="hl-h"><div class="wrap"><div class="hl-box">'
             f'<div class="hl-top"><span class="hl-pill">✦ {E(t["pill"])}</span>'
@@ -87,6 +88,7 @@ CSS = r"""
 .hl-card b{font-size:14.5px;color:#fff;letter-spacing:.2px}
 .hl-card small{font-size:12.8px;line-height:1.6;opacity:.78}
 .hl-card em{font-style:normal;flex:none;align-self:center;font-size:12.5px;font-weight:700;color:#F2CF7E;white-space:nowrap}
+.hl-price{align-self:flex-start;margin-top:4px;padding:3px 10px;border-radius:999px;font-size:12.5px;font-weight:800;color:#101634;background:linear-gradient(135deg,#F7D98D,#E6B95B)}
 .hl-sv{border-style:dashed;border-color:rgba(242,194,102,.45)}
 .hl-sv i{background:rgba(242,194,102,.18)}
 .hl-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:14px;font-size:13px}
