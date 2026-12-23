@@ -618,7 +618,7 @@ show(0);
 if(location.hash&&/^#w\d+$/.test(location.hash)){var el=document.getElementById(location.hash.slice(1));if(el)el.scrollIntoView({block:'start'})}
 })();
 
-var DN_FRESH={"key": "2026-12-16:smart-led-strip-buying-guide", "g": [{"slug": "smart-led-strip-buying-guide", "ar": "كيف تختار شريط LED ذكي؟", "en": "How to choose a smart LED strip", "fr": "Comment choisir un ruban LED connecté"}]};
+var DN_FRESH={"key": "2026-12-23:car-vacuum-buying-guide", "g": [{"slug": "car-vacuum-buying-guide", "ar": "كيف تختار مكنسة السيارة؟", "en": "How to choose a car vacuum", "fr": "Comment choisir un aspirateur de voiture"}]};
 
 /* fresh: guides button badge, deals live dot, floating "new" card */
 (function(){
