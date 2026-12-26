@@ -11,7 +11,7 @@ const TG = m => `https://api.telegram.org/bot${process.env.TELEGRAM_BOT_TOKEN}/$
 const hookSecret = () => crypto.createHash('sha256').update('tg-hook:' + (process.env.TELEGRAM_BOT_TOKEN || '')).digest('hex').slice(0, 48);
 
 async function api(method, body) {
-  const r = await fetch(TG(method), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  const r = await fetch(TG(method), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: AbortSignal.timeout(20000) });
   return r.json();
 }
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -50,10 +50,12 @@ async function sendProducts(chat, items, title) {
   return api('sendMessage', { chat_id: chat, text: '🔎 ابحث عن منتج آخر بكتابة اسمه، أو اختر قسماً:', reply_markup: menuKeyboard() });
 }
 
+// The first call of the day builds the comparison (AliExpress + DeepSeek) and can be slow,
+// so each wait is capped: a hung request must never eat the whole function time.
 async function getToday() {
-  for (let i = 0; i < 2; i++) {
+  for (const ms of [90000, 30000]) {
     try {
-      const r = await fetch(SITE + '/api/today/', { headers: { 'cache-control': 'no-cache' } });
+      const r = await fetch(SITE + '/api/today/', { headers: { 'cache-control': 'no-cache' }, signal: AbortSignal.timeout(ms) });
       if (r.ok) { const t = await r.json(); if (t && t.winner && t.post) return t; }
     } catch (e) {}
   }
@@ -116,17 +118,26 @@ module.exports = async (req, res) => {
 
   // daily post to a channel (Vercel Cron)
   if (q.daily) {
-    if (!key || (req.headers.authorization !== 'Bearer ' + key && q.key !== key)) return res.status(401).json({ error: 'unauthorized' });
+    if (!key || (req.headers.authorization !== 'Bearer ' + key && q.key !== key)) {
+      console.log('tg-daily ' + JSON.stringify({ ok: false, error: key ? 'unauthorized' : 'no CRON_SECRET', ua: String(req.headers['user-agent'] || '').slice(0, 40) }));
+      return res.status(401).json({ error: 'unauthorized' });
+    }
     if (!process.env.TELEGRAM_CHANNEL) { console.log('tg-daily ' + JSON.stringify({ ok: false, error: 'no channel' })); return res.status(200).json({ skipped: 'no channel' }); }
     // one retry after a short pause: AliExpress / DeepSeek / Telegram can fail transiently
+    // a deadline below maxDuration (300s in vercel.json) so the log line below is always written
+    const started = Date.now(), DEADLINE = 270000;
+    const timeLeft = () => DEADLINE - (Date.now() - started);
     let r = null, tries = 0;
     for (; tries < 2; tries++) {
-      try { r = await sendToday(process.env.TELEGRAM_CHANNEL, true); } catch (e) { r = { ok: false, description: String(e.message || e) }; }
+      let timer;
+      const timeout = new Promise(f => { timer = setTimeout(() => f({ ok: false, description: 'timeout after ' + Math.round((Date.now() - started) / 1000) + 's' }), Math.max(1000, timeLeft())); });
+      try { r = await Promise.race([sendToday(process.env.TELEGRAM_CHANNEL, true), timeout]); } catch (e) { r = { ok: false, description: String(e.message || e) }; }
+      clearTimeout(timer);
       if (r && r.ok) break;
-      if (tries === 0) await new Promise(f => setTimeout(f, 15000));
+      if (tries === 0) { if (timeLeft() < 120000) { tries++; break; } await new Promise(f => setTimeout(f, 15000)); }
     }
     // one greppable line per run, read by the daily monitor (Vercel runtime logs)
-    console.log('tg-daily ' + JSON.stringify({ ok: !!(r && r.ok), tries: tries + (r && r.ok ? 1 : 0), error: r && !r.ok ? (r.description || 'unknown') : undefined, msg: r && r.result && r.result.message_id }));
+    console.log('tg-daily ' + JSON.stringify({ ok: !!(r && r.ok), tries: tries + (r && r.ok ? 1 : 0), error: r && !r.ok ? (r.description || 'unknown') : undefined, msg: r && r.result && r.result.message_id, secs: Math.round((Date.now() - started) / 1000) }));
     return res.status(200).json(r);
   }
 
