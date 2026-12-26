@@ -25,7 +25,7 @@ def footer_v12(lang, guides, url, t, year, worlds=None):
     site = "".join(f'<a href="{h}">{e(n)}</a>' for h, n in [
         (url(lang), L("الرئيسية","Home")), (url(lang, "deals/"), L("عروض اليوم","Today's deals")),
         (url(lang, "c/"), L("كل الأقسام","All sections")), (url(lang) + "#devices", L("المستشار الذكي للأجهزة","Smart device advisor")),
-        (url(lang, "guides/"), L("كل أدلة الشراء","All buying guides")), ("/privacy/", L("سياسة الخصوصية","Privacy policy"))])
+        (url(lang, "guides/"), L("كل أدلة الشراء","All buying guides")), ("https://donialabstech.online/ramadan/", L("رمضان العائلة","Family Ramadan planner")), ("/privacy/", L("سياسة الخصوصية","Privacy policy"))])
     soc = (f'<a class="fs-b fs-fb" href="https://www.facebook.com/305535802642278" target="_blank" rel="noopener" aria-label="Facebook">{SVG["fb"]}</a>'
            f'<a class="fs-b fs-tg" href="https://t.me/donianova_deals" target="_blank" rel="noopener" aria-label="{e(L("قناة تيليغرام","Telegram channel"))}">{SVG["tg"]}</a>'
            f'<a class="fs-b fs-bot" href="/api/telegram?go=1" target="_blank" rel="noopener" aria-label="{e(L("بوت تيليغرام","Telegram bot"))}">{SVG["bot"]}</a>'
@@ -39,7 +39,7 @@ def footer_v12(lang, guides, url, t, year, worlds=None):
         site_l = [(h, n) for h, n in [
             (url(lang), L("الرئيسية","Home")), (url(lang, "deals/"), L("عروض اليوم","Today's deals")),
             (url(lang) + "#devices", L("المستشار الذكي للأجهزة","Smart device advisor")),
-            (url(lang, "guides/"), L("كل أدلة الشراء","All buying guides")), ("/privacy/", L("سياسة الخصوصية","Privacy policy"))]]
+            (url(lang, "guides/"), L("كل أدلة الشراء","All buying guides")), ("https://donialabstech.online/ramadan/", L("رمضان العائلة","Family Ramadan planner")), ("/privacy/", L("سياسة الخصوصية","Privacy policy"))]]
         cols = footer_nav(lang, worlds, url, SECS, guides, site_l); grid_cls = " fx3"
     else:
         grid_cls = ""
