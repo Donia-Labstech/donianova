@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """DoniaNova static site generator: bilingual, SEO-ready pages from data.json."""
 import json, os, re, shutil, html, datetime
+import hero3d
 from guides import GUIDES
 
 BASE = os.environ.get("DN_BASE", "https://nova.donialabstech.online").rstrip("/")
@@ -1379,7 +1380,7 @@ def main():
     from frtr import tr_html, tr_text, dump_missing
     for lang in LANGS:
         W = (lambda p_, s_: write(p_, tr_html(s_))) if lang == "fr" else write
-        W(f"{lang}/index.html", home(lang)); urls.append(url(lang))
+        W(f"{lang}/index.html", hero3d.inject(home(lang))); urls.append(url(lang))
         W(f"{lang}/deals/index.html", deals(lang)); urls.append(url(lang, "deals/"))
         W(f"{lang}/guides/index.html", guides_index(lang)); urls.append(url(lang, "guides/"))
         for g in GUIDES:
