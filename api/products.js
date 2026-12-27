@@ -208,7 +208,7 @@ const RULES = {
   quranspk: { min: 8, keep: /quran|koran|coran|قرآن|القرآن|قران/i, drop: /book only|stand only|holder|\bcase\b|cover|غلاف|حامل/i },
   ramlight: { min: 3, keep: /ramadan|eid|lantern|crescent|رمضان|فانوس|هلال|عيد/i, drop: /costume|cake topper|balloon|paper plate|tableware|banner flag|بالون|أطباق/i },
   kidsquran: { min: 6, keep: /quran|koran|coran|islamic|muslim|arabic|قرآن|القرآن|إسلامي|عربي|العربية/i, drop: /book only|sticker|poster|ملصق/i },
-  smartplug: { min: 4, keep: /plug|socket|outlet|مقبس|قابس|مأخذ/i, drop: /travel adapter|converter only|tester|detector|carplay|camera|محول سفر/i },
+  smartplug: { min: 4, keep: /plug|socket|outlet|مقبس|قابس|مأخذ/i, drop: /travel adapter|converter only|tester|detector|carplay|camera|charger|battery|lead.?acid|محول سفر|شاحن/i },
   smartbulb: { min: 3, keep: /(smart|wifi|tuya|zigbee|alexa|ذكي).*(bulb|lamp|مصباح)|(bulb|lamp|مصباح).*(smart|wifi|tuya|zigbee|alexa|ذكي)/i, drop: /camera|holder only|car|automotive|headlight|كاميرا|سيارة/i },
   irremote: { min: 4, keep: /\bir\b|infrared|remote|تحكم|أشعة/i, drop: /replacement remote for|cover|\bcase\b|battery only|غطاء/i },
   doorbell: { min: 12, keep: /doorbell|door bell|جرس/i, drop: /chime only|battery only|bracket only|cover|sticker|حامل/i },
