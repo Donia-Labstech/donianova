@@ -350,9 +350,9 @@ window.HERO3D={mount:'.mast',scene:'orbit',colors:{gold:0xF2C266,gold2:0xFFE3A0,
   var t=document.querySelector('.hx-txt'), tx=t?t.getBoundingClientRect():{left:0,width:0};
   var outerLeft=(c.left+c.width/2)<(tx.left+tx.width/2);
   var edge=outerLeft?c.left:c.right, room=outerLeft?(c.left-r.left):(r.right-c.right);
-  var size=Math.max(110,Math.min(170,room*1.15));
-  var x=edge+(outerLeft?-1:1)*size*.42;
-  return [x-r.left, c.top-r.top+size*.42, size];
+  var size=Math.max(100,Math.min(150,room*.75));
+  var x=edge+(outerLeft?-1:1)*size*.62;
+  return [x-r.left, c.top-r.top+size*.5, size];
  }};
 </script>
 <script>
