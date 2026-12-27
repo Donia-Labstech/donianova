@@ -150,7 +150,20 @@ body.nv3-open .nv3-veil{opacity:1;pointer-events:auto}
 #cpGrid.cp3 article.deal .shot{background:radial-gradient(circle at 50% 45%,#fff,#EEF2FA);border-radius:16px}
 #cpGrid.cp3 article.cp3-top{position:relative;outline:2px solid #F2C266;outline-offset:-2px}
 #cpGrid.cp3 article.cp3-top::before{content:attr(data-pick);position:absolute;top:12px;inset-inline-start:12px;z-index:2;font-size:12.5px;font-weight:800;padding:6px 11px;border-radius:999px;background:linear-gradient(135deg,#FFE3A0,#F2C266);color:#3A2600;box-shadow:0 8px 18px -8px rgba(242,194,102,.9)}
-@media (min-width:900px){#cpGrid.cp3 article.cp3-top{grid-column:span 2}#cpGrid.cp3 article.cp3-top .shot{max-height:360px;object-fit:contain;width:100%}}
+#cpGrid.cp3 article.cp3-top::before{z-index:5}
+@media (min-width:900px){#cpGrid.cp3 article.cp3-top{grid-column:span 2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:20px;align-content:center;grid-auto-rows:min-content}
+ #cpGrid.cp3 article.cp3-top>a:first-child{grid-row:1/span 4;align-self:center}#cpGrid.cp3 article.cp3-top .shot{width:100%;max-height:300px;object-fit:contain}
+ #cpGrid.cp3 article.cp3-top h3{font-size:19px;-webkit-line-clamp:4}#cpGrid.cp3 article.cp3-top .priceRow b{font-size:28px}}
+.cp3-show{display:none}
+@media (min-width:1000px){.cp3-hero>h1,.cp3-hero>p,.cp3-hero>.cp3-stats{max-width:calc(100% - 360px)}
+ .cp3-show{display:flex;flex-direction:column;gap:8px;position:absolute;inset-inline-end:0;top:50%;transform:translateY(-50%) rotate(-2deg);width:300px;padding:14px;border-radius:26px;text-decoration:none;color:#17123D;
+  background:rgba(255,255,255,.96);box-shadow:0 40px 80px -30px rgba(0,0,0,.85),0 0 0 6px color-mix(in srgb,var(--t1) 35%,transparent);animation:cp3f 7s ease-in-out infinite}
+ .cp3-show img{width:100%;aspect-ratio:1/1;object-fit:contain;border-radius:18px;background:radial-gradient(circle at 50% 40%,#fff,#EEF0FA)}
+ .cp3-show b{font-size:15px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ .cp3-show em{font-style:normal;font-size:24px;font-weight:800}
+ .cp3-show span{align-self:flex-start;font-size:12.5px;font-weight:800;padding:5px 10px;border-radius:999px;background:linear-gradient(135deg,#FFE3A0,#F2C266);color:#3A2600}}
+@keyframes cp3f{0%,100%{transform:translateY(-50%) rotate(-2deg)}50%{transform:translateY(calc(-50% - 10px)) rotate(-1deg)}}
+@media (prefers-reduced-motion:reduce){.cp3-show{animation:none}}
 .cp3-share{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;margin-top:22px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:18px 22px}
 .cp3-share h2{font-size:18px;margin:0 0 6px}.cp3-share p{margin:0 0 12px;opacity:.8}
 .cp3-qr{width:132px;height:132px;padding:8px;border-radius:16px;background:#fff;display:grid;place-items:center}
@@ -201,7 +214,12 @@ function decorate(){var it=[].slice.call(g.querySelectorAll('article.deal'));if(
   var low=Math.min.apply(null,it.map(function(a){return a._d.p||1e9})),rate=Math.max.apply(null,it.map(function(a){return a._d.r}));
   if(st){st.querySelector('[data-s="n"]').textContent=it.length;st.querySelector('[data-s="low"]').textContent=low<1e9?'$'+low:'-';
     st.querySelector('[data-s="rate"]').textContent=rate?(rate>5?rate+'%':'★ '+rate):'-';st.hidden=false}
-  it[0].classList.add('cp3-top');it[0].setAttribute('data-pick',pick);return true}
+  it[0].classList.add('cp3-top');it[0].setAttribute('data-pick',pick);
+  var h=document.querySelector('.cp3-hero'),a0=it[0].querySelector('a'),im=it[0].querySelector('img');
+  if(h&&a0&&im&&!h.querySelector('.cp3-show')){var c=document.createElement('a');c.className='cp3-show';c.href=a0.href;c.target='_blank';c.rel='sponsored nofollow noopener';
+    var i2=document.createElement('img');i2.src=im.src;i2.alt='';var sp=document.createElement('span');sp.textContent=pick;var b=document.createElement('b');b.textContent=(it[0].querySelector('h3')||{}).textContent||'';
+    var em=document.createElement('em');em.textContent=(it[0].querySelector('.priceRow b')||{}).textContent||'';c.appendChild(i2);c.appendChild(sp);c.appendChild(b);c.appendChild(em);h.appendChild(c)}
+  return true}
 if(!decorate()){new MutationObserver(function(m,o){if(decorate())o.disconnect()}).observe(g,{childList:true})}
 [].forEach.call(document.querySelectorAll('.cp3-sort button'),function(b){b.addEventListener('click',function(){
   [].forEach.call(document.querySelectorAll('.cp3-sort button'),function(x){x.classList.toggle('on',x===b)});
