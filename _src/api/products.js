@@ -102,6 +102,21 @@ const NICHES = {
   packcubes: 'packing cubes travel organizer set',
   tsalock:   'TSA luggage lock combination',
   neckpillow: 'memory foam travel neck pillow',
+  // 🌙 Ramadan, 🏠 smart home, 🚗 car (Dec 2026)
+  tasbih: 'digital tasbih counter ring smart zikr',
+  azanclock: 'azan clock prayer times digital mosque',
+  quranspk: 'quran speaker LED lamp bluetooth',
+  ramlight: 'ramadan lantern LED decoration lights',
+  kidsquran: 'kids quran learning machine arabic educational',
+  smartplug: 'wifi smart plug energy monitor tuya',
+  smartbulb: 'wifi smart LED bulb RGB tuya alexa',
+  robovac: 'robot vacuum cleaner mopping smart app',
+  doorbell: 'wifi video doorbell camera wireless',
+  smartlock: 'smart door lock fingerprint app',
+  tireinflator: 'cordless tire inflator portable air compressor digital',
+  jumpstarter: 'car jump starter power bank 12V',
+  carhud: 'car HUD head up display OBD GPS speed',
+  carcharger: 'car charger fast USB C PD 12V'
 };
 
 // Never list spy / covert-surveillance gear (illegal in many countries, against our values)
@@ -188,6 +203,20 @@ const RULES = {
   packcubes: { min: 5, keep: /cube|organizer|organiser|منظم|منظّم/i, drop: /makeup only|jewel|drawer|closet|خزانة/i },
   tsalock:   { min: 3, keep: /lock|قفل/i, drop: /bike|bicycle|door|cabinet|gun|دراجة|باب/i },
   neckpillow: { min: 5, keep: /pillow|وسادة|مخدة/i, drop: /cover only|pillowcase|case only|غطاء/i },
+  tasbih: { min: 2, keep: /tasbih|tasbeeh|zikr|dhikr|tally|counter|تسبيح|سبحة|مسبحة|عداد/i, drop: /necklace|keychain only|sticker|ملصق/i },
+  azanclock: { min: 10, keep: /azan|adhan|athan|prayer|أذان|اذان|صلاة|الصلاة/i, drop: /sticker|decal|wall art|ملصق/i },
+  quranspk: { min: 8, keep: /quran|koran|coran|قرآن|القرآن|قران/i, drop: /book only|stand only|holder|\bcase\b|cover|غلاف|حامل/i },
+  ramlight: { min: 3, keep: /ramadan|eid|lantern|crescent|رمضان|فانوس|هلال|عيد/i, drop: /costume|cake topper|balloon|paper plate|tableware|banner flag|بالون|أطباق/i },
+  kidsquran: { min: 6, keep: /quran|koran|coran|islamic|muslim|arabic|قرآن|القرآن|إسلامي|عربي|العربية/i, drop: /book only|sticker|poster|ملصق/i },
+  smartplug: { min: 4, keep: /plug|socket|outlet|مقبس|قابس|مأخذ/i, drop: /travel adapter|converter only|tester|محول سفر/i },
+  smartbulb: { min: 3, keep: /bulb|lamp|مصباح|لمبة/i, drop: /holder only|car|automotive|headlight|سيارة/i },
+  robovac: { min: 60, keep: /robot|روبوت/i, drop: /filter|brush|mop pad|mop cloth|side brush|replacement|accessor|parts|spare|toy|فلتر|فرشاة|قطع/i },
+  doorbell: { min: 12, keep: /doorbell|door bell|جرس/i, drop: /chime only|battery only|bracket only|cover|sticker|حامل/i },
+  smartlock: { min: 25, keep: /lock|قفل/i, drop: /padlock|bike|bicycle|cabinet|drawer|gun|luggage|\bbox\b|دراجة|حقيبة|خزانة/i },
+  tireinflator: { min: 15, keep: /inflator|compressor|air pump|منفاخ|ضاغط|مضخة/i, drop: /valve cap|nozzle only|adapter only|gauge only|hose only|bike pump|ball pump only|غطاء صمام/i },
+  jumpstarter: { min: 25, keep: /jump|starter|booster|تشغيل|اشتغال/i, drop: /cable only|clamp only|clamps only|كابل فقط/i },
+  carhud: { min: 10, keep: /hud|head.?up|شاشة/i, drop: /film only|projection film|sticker|holder only|فيلم/i },
+  carcharger: { min: 3, keep: /(car|vehicle|سيارة).*(charger|شاحن)|(charger|شاحن).*(car|vehicle|سيارة)/i, drop: /holder|mount|inverter|jump|wireless pad|battery charger|حامل/i },
 };
 
 // Free-text search: Arabic (or mixed) queries are turned into short English keywords,

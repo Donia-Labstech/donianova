@@ -7,6 +7,7 @@ import frtr
 
 # one icon per section, so each choice is recognisable at a glance
 ICON = {
+ "tasbih":"📿","azanclock":"🕌","quranspk":"📗","ramlight":"🏮","kidsquran":"🧸","smartplug":"🔌","smartbulb":"💡","robovac":"🤖","doorbell":"🔔","smartlock":"🗝️","tireinflator":"🛞","jumpstarter":"🔋","carhud":"📟","carcharger":"🚘",
  "smartring":"💍","dashcam":"🚗","seccam":"📹","ledstrip":"💡","carvac":"🧹","gamepad":"🎮","massager":"💆","trimmer":"✂️",
  "toothbrush":"🪥","neckfan":"🌀","smartphone":"📱","rugged":"🛡️","tablet":"📲","kidstab":"🧒","ereader":"📖","laptop":"💻",
  "minipc":"🖥️","tvbox":"📺","tvstick":"📡","airmouse":"🎙️","inkjet":"🖨️","a4print":"📄","photoprn":"🖼️","labelprn":"🏷️",
@@ -38,6 +39,9 @@ HOOK = {
 # one line per world, in the order of DEALS tabs: (ar, en, fr)
 WORLD_HOOK = [
  ("ما يطلبه الناس الآن","What people are buying right now","Ce que les gens achètent en ce moment"),
+ ("أجهزة تعينك على العبادة وتزيّن رمضان","Gadgets for worship and a brighter Ramadan","Des appareils pour la prière et un Ramadan plus lumineux"),
+ ("بيت يطيعك من هاتفك","A home you control from your phone","Une maison que vous pilotez depuis votre téléphone"),
+ ("طريق أكثر أماناً وراحة","Safer, easier time on the road","Plus de sécurité et de confort sur la route"),
  ("هواتف وحواسيب وأجهزة لوحية","Phones, laptops and tablets","Téléphones, ordinateurs et tablettes"),
  ("تلفاز ذكي وطباعة من الهاتف","Smart TV and printing from your phone","TV connectée et impression depuis le téléphone"),
  ("كل ما يعمل بلا أسلاك","Everything that works without wires","Tout ce qui marche sans fil"),
