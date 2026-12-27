@@ -137,8 +137,11 @@ function layout(){
   extras.forEach(g=>{ const u=g.userData; const [lx,ly]=toWorld(u.px(W,H), u.py(W,H)); g.position.set(lx, ly, 0); g.scale.setScalar((u.s/.55)/ppu); u.y0=ly; });
   starSets.forEach(p=>{ const sp=p.userData.sp; p.scale.set(visW/sp[0]*1.15, visH/sp[1]*1.1, 1); p.material.size = p.userData.px*Math.min(devicePixelRatio||1, small()?1.25:1.5); });
 }
+document.documentElement.classList.add('has-3d');   // before layout: the stage space must exist first
 layout();
 new ResizeObserver(layout).observe(mount);
+const artEl = document.querySelector('.hx-art'); if (artEl) new ResizeObserver(layout).observe(artEl);
+addEventListener('load', layout);
 new MutationObserver(()=>{ layout(); if(!running) renderer.render(scene,camera); }).observe(document.documentElement,{attributes:true,attributeFilter:['dir','lang']});
 
 /* ---------- input: pointer and tilt ---------- */
@@ -165,6 +168,5 @@ function stop(){ running = false; }
 new IntersectionObserver(es=>{ visible = es[0].isIntersecting; visible ? start() : stop(); }, {threshold:0}).observe(mount);
 document.addEventListener('visibilitychange', ()=>{ document.hidden ? stop() : start(); });
 tick(0, 0); renderer.render(scene, camera);   // first (and, with reduced motion, only) frame
-document.documentElement.classList.add('has-3d');
 start();
 })();
