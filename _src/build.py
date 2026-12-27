@@ -254,7 +254,7 @@ def masthead(lang, path, hero=""):
     u = UI[_L(lang)]; ar = lang == "ar"
     L = (lambda a, b: a if ar else b)
     W = worlds(lang)
-    mega = nav2.mega(lang, W, url, CARD)
+    mega = nav3.mega(lang, W, url, CARD)
     cur = "home" if path == "" else "deals" if path.startswith("deals") else "guides" if path.startswith("guides") else "page"
     def nl(key, href, label):
         return f'<a href="{href}"{" aria-current=\"page\"" if cur==key else ""}>{label}</a>'
@@ -361,7 +361,7 @@ from v11 import devices_band, ph_rotator, V11_JS, CSS_V11
 from v12 import footer_v12, CSS_FOOT
 from v13 import hero_v13, HERO_JS, CSS_HERO
 from polish import CSS_POLISH, POLISH_JS, PREVIEW_JS, recolor, PALETTE_JS, CSS_PAL
-import nav2
+import nav2, nav3
 from nav2 import CSS_NAV2, NAV2_JS
 import fresh
 from fresh import CSS_FRESH
@@ -712,8 +712,9 @@ def cat_page(k, lang):
             {"@type":"ListItem","position":2,"name":U["hub"],"item":BASE+url(lang,"c/")},
             {"@type":"ListItem","position":3,"name":name,"item":BASE+url(lang,path)}]},
           {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in C["faq"] + C.get("faq2", [])]}]
-    hero = (f'<div class="hero" style="padding-block:28px 56px"><div class="eyebrow"><span aria-hidden="true">{w["ic"]}</span> {e(w["name"])}</div>'
-            f'<h1><span class="glow">{e(C["title"])}</span></h1><p>{e(C["intro"])}</p></div>')
+    st3, tools3, share3 = nav3.cat_extras(lang)
+    hero = (f'<div class="hero cp3-hero tone-{w["tone"]}" style="padding-block:28px 56px"><i class="cp3-ic" aria-hidden="true">{nav2.ICON.get(k, w["ic"])}</i><div class="eyebrow"><span aria-hidden="true">{w["ic"]}</span> {e(w["name"])}</div>'
+            f'<h1><span class="glow">{e(C["title"])}</span></h1><p>{e(C["intro"])}</p>{st3}</div>')
     rel = "".join(f'<a href="{url(lang,"c/"+kk+"/")}">{e(nn)}</a>' for kk, nn in w["items"] if kk != k)
     g = next((g for g in GUIDES if g.get("deals") == k), None)
     btns = f'<a class="btn btn-gold" href="{url(lang,"deals/")}#{k}">{e(U["all"])}</a>'
@@ -726,7 +727,7 @@ def cat_page(k, lang):
     page = (head(lang, C["title"] + (" من علي إكسبريس" if L_ == "ar" else " on AliExpress") + " | DoniaNova", C["desc"], path, jsonld=ld) + masthead(lang, path, hero) + f"""<main>
 <div class="wrap"><nav class="crumbs" aria-label="breadcrumb"><a href="{url(lang)}">{e(u['home'])}</a><span>/</span><a href="{url(lang,'c/')}">{e(U['hub'])}</a><span>/</span><span>{e(name)}</span></nav></div>
 <section class="cp-deals"><div class="wrap"><div class="head"><div><h2>{e(U['deals'])}</h2><p>{e(U['dealsP'])}</p></div></div>
-<div class="grid" id="cpGrid" data-n="{k}"><!--DN-PRODUCTS--></div>
+{tools3}<div class="grid" id="cpGrid" data-n="{k}"><!--DN-PRODUCTS--></div>
 <p class="status" id="cpSt" hidden>{e(U['load'])}</p>
 <div class="cp-btns">{btns}</div></div></section>
 <section class="cp-tg-s"><div class="wrap"><a class="cp-tg" href="https://t.me/donianova_deals" target="_blank" rel="noopener">
@@ -737,6 +738,7 @@ def cat_page(k, lang):
 <div class="cp-tips"><h2>{e(U['tips'])}</h2><ul>{tips}</ul><p class="cp-avoid"><span aria-hidden="true">⚠️</span> {e(C['avoid'])}</p></div>
 <div class="cp-faq"><h2>{e(U['faq'])}</h2><div class="faq">{faq}</div></div></div>
 {nav2.kw_block(name, lang)}
+{share3}
 <div class="cp-rel"><h2>{e(U['rel'])}</h2><div class="cp-chips">{rel}</div></div>
 <p class="cp-disc">{e(U['disc'])}</p>
 </div></section>
@@ -1379,11 +1381,11 @@ def main():
     write("deals.js", DEALS_JS); shutil.copytree("api", os.path.join(OUT, "api"))
     cat = [{"slug":p["slug"],"cat":p["cat"],"ar":{"name":p["ar"][0],"why":p["ar"][1],"best":p["ar"][2]},"en":{"name":p["en"][0],"why":p["en"][1],"best":p["en"][2]}} for p in PRODUCTS]
     write("api/_catalog.js", "module.exports = " + json.dumps(cat, ensure_ascii=False, indent=1) + ";\n")
-    _css = CSS + CSS_V4 + CSS_V5 + CSS_V6 + CSS_V7 + CSS_V8 + CSS_V9 + CSS_V10 + CSS_PROMO + CSS_GLOW + CSS_V11 + CSS_CAT + CSS_FOOT + CSS_HERO + CSS_VOICE + CSS_POLISH + CSS_NAV2 + CSS_FRESH + house.CSS + "\n@media (max-width:560px){.lang a{padding:4px 7px;font-size:12px}.lang{gap:0;padding:2px}.tright{gap:6px}}\n@media (max-width:380px){.lang a{padding:4px 6px}}\n"; write("style.css", recolor(_css, "lab")); write("site.js", PREVIEW_JS + JS + NOVA_JS + TILT_JS + NAV_JS + V10_JS + PROMO_JS + V11_JS + HERO_JS + VOICE_JS + POLISH_JS + NAV2_JS + fresh.fresh_js(GUIDES) + house.JS); shutil.copy("promos.json", os.path.join(OUT, "promos.json")); shutil.copy("labels.json", os.path.join(OUT, "img", "labels.json")); write("favicon.svg", FAVICON); write("index.html", ROOT)
+    _css = CSS + CSS_V4 + CSS_V5 + CSS_V6 + CSS_V7 + CSS_V8 + CSS_V9 + CSS_V10 + CSS_PROMO + CSS_GLOW + CSS_V11 + CSS_CAT + CSS_FOOT + CSS_HERO + CSS_VOICE + CSS_POLISH + CSS_NAV2 + nav3.CSS + CSS_FRESH + house.CSS + "\n@media (max-width:560px){.lang a{padding:4px 7px;font-size:12px}.lang{gap:0;padding:2px}.tright{gap:6px}}\n@media (max-width:380px){.lang a{padding:4px 6px}}\n"; write("style.css", recolor(_css, "lab")); write("site.js", PREVIEW_JS + JS + NOVA_JS + TILT_JS + NAV_JS + V10_JS + PROMO_JS + V11_JS + HERO_JS + VOICE_JS + POLISH_JS + NAV2_JS + nav3.JS + fresh.fresh_js(GUIDES) + house.JS); shutil.copy("promos.json", os.path.join(OUT, "promos.json")); shutil.copy("labels.json", os.path.join(OUT, "img", "labels.json")); write("favicon.svg", FAVICON); write("index.html", ROOT)
     for g in os.listdir("."):
         if g.startswith("google") and g.endswith(".html"): shutil.copy(g, os.path.join(OUT, g))
     urls = []
-    nav2.register_fr(worlds("en"), CATP, CARD)
+    nav2.register_fr(worlds("en"), CATP, CARD); nav3.register_fr()
     from frtr import tr_html, tr_text, dump_missing
     for lang in LANGS:
         W = (lambda p_, s_: write(p_, tr_html(s_))) if lang == "fr" else write

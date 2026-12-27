@@ -618,6 +618,71 @@ show(0);
 if(location.hash&&/^#w\d+$/.test(location.hash)){var el=document.getElementById(location.hash.slice(1));if(el)el.scrollIntoView({block:'start'})}
 })();
 
+;(function(){
+/* ---- nav3: menu photos and prices, dimmed page behind the menu ---- */
+var mega=document.getElementById('mega'),grid=document.querySelector('.mg-grid.nv3');if(!mega||!grid)return;
+var L=document.documentElement.lang||'en',FROM=((grid.querySelector('.nv-from')||{}).textContent||'').trim(),cache={},done={};
+try{cache=JSON.parse(sessionStorage.getItem('nv3t_'+L)||'{}')}catch(e){}
+var veil=document.createElement('div');veil.className='nv3-veil';document.body.appendChild(veil);
+function sync(){var open=!mega.hidden&&!document.body.classList.contains('sheet-mega');document.body.classList.toggle('nv3-open',open);if(!mega.hidden)load(cur())}
+function cur(){return grid.querySelector('.nv-pane:not([hidden])')}
+function fill(p){var ks=[].slice.call(p.querySelectorAll('[data-k]'));ks.forEach(function(a){var d=cache[a.dataset.k];a.classList.remove('ld');if(!d)return;
+  var im=a.querySelector('img');if(im&&d.img&&!im.src){im.onload=function(){im.classList.add('on')};im.src=d.img;im.hidden=false}
+  var pr=a.querySelector('.nv-p');if(pr&&d.low)pr.textContent=FROM+' $'+d.low;
+  if(a.classList.contains('nv-feat')){var n=a.querySelector('.nv-fn'),f=a.querySelector('.nv-fp');if(n&&d.title)n.textContent=d.title;if(f&&d.price)f.textContent='$'+d.price}})}
+function load(p){if(!p)return;var i=p.dataset.i;if(done[i])return fill(p);done[i]=1;
+  var ks=[],seen={};[].forEach.call(p.querySelectorAll('[data-k]'),function(a){var k=a.dataset.k;if(!seen[k]){seen[k]=1;if(!cache[k])ks.push(k)}});
+  if(!ks.length)return fill(p);
+  [].forEach.call(p.querySelectorAll('[data-k]'),function(a){if(!cache[a.dataset.k])a.classList.add('ld')});
+  var pre=window.__dnThumbs;if(pre){ks.forEach(function(k){if(pre[k])cache[k]=pre[k]});return fill(p)}
+  fetch('/api/products?thumbs='+ks.slice(0,12).join(',')+'&lang='+L).then(function(r){return r.ok?r.json():null}).then(function(j){
+    if(j&&j.thumbs){for(var k in j.thumbs)cache[k]=j.thumbs[k];try{sessionStorage.setItem('nv3t_'+L,JSON.stringify(cache))}catch(e){}}
+    fill(p)}).catch(function(){fill(p)})}
+new MutationObserver(sync).observe(mega,{attributes:true,attributeFilter:['hidden']});
+new MutationObserver(function(){if(!mega.hidden)load(cur())}).observe(grid.querySelector('.nv-panes'),{subtree:true,attributes:true,attributeFilter:['hidden']});
+new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['class']});
+veil.addEventListener('click',function(){var b=document.querySelector('.mg-btn');if(b&&!mega.hidden)b.click()});
+})();
+;(function(){
+/* ---- nav3: section pages ---- */
+var g=document.getElementById('cpGrid');if(!g)return;g.classList.add('cp3');
+var L=document.documentElement.lang||'en',st=document.getElementById('cp3Stats'),pick=(document.querySelector('.cp3-pick')||{}).textContent||'';
+function num(s){var m=String(s||'').replace(/,/g,'').match(/[\d.]+/);return m?parseFloat(m[0]):0}
+function info(a){var pr=a.querySelector('.priceRow b'),me=(a.querySelector('.meta')||{}).textContent||'';
+  var r=me.match(/★\s*([\d.]+)/),s=me.match(/([\d,.]+)\s*[^\d★·]/);return {p:num(pr&&pr.textContent),r:r?parseFloat(r[1]):0,s:s?num(s[1]):0}}
+function decorate(){var it=[].slice.call(g.querySelectorAll('article.deal'));if(!it.length)return false;
+  it.forEach(function(a,i){a._i=a._i==null?i:a._i;a._d=info(a)});
+  var low=Math.min.apply(null,it.map(function(a){return a._d.p||1e9})),rate=Math.max.apply(null,it.map(function(a){return a._d.r}));
+  if(st){st.querySelector('[data-s="n"]').textContent=it.length;st.querySelector('[data-s="low"]').textContent=low<1e9?'$'+low:'-';
+    st.querySelector('[data-s="rate"]').textContent=rate?(rate>5?rate+'%':'★ '+rate):'-';st.hidden=false}
+  it[0].classList.add('cp3-top');it[0].setAttribute('data-pick',pick);return true}
+if(!decorate()){new MutationObserver(function(m,o){if(decorate())o.disconnect()}).observe(g,{childList:true})}
+[].forEach.call(document.querySelectorAll('.cp3-sort button'),function(b){b.addEventListener('click',function(){
+  [].forEach.call(document.querySelectorAll('.cp3-sort button'),function(x){x.classList.toggle('on',x===b)});
+  var it=[].slice.call(g.querySelectorAll('article.deal')),k=b.dataset.sort;
+  it.sort(function(a,c){return k==='low'?(a._d.p-c._d.p):k==='rate'?(c._d.r-a._d.r):(a._i-c._i)});
+  it.forEach(function(a){a.classList.remove('cp3-top');g.appendChild(a)});if(it[0]){it[0].classList.add('cp3-top');it[0].setAttribute('data-pick',pick)}})});
+/* read aloud: words only (no emoji, symbols or links) */
+var say=document.getElementById('cp3Say');
+function clean(s){return String(s||'').replace(/https?:\/\/\S+|www\.\S+/g,' ').replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\u{200D}]/gu,' ').replace(/[★☆•·→←⚠️#*_|<>\[\]{}~^=+\/\\]/g,' ').replace(/\s+/g,' ').trim()}
+if(say&&window.speechSynthesis){say.addEventListener('click',function(){var on=say.getAttribute('aria-pressed')==='true';speechSynthesis.cancel();
+  function set(v){say.setAttribute('aria-pressed',v?'true':'false');say.querySelector('.l1').hidden=v;say.querySelector('.l2').hidden=!v}
+  if(on)return set(false);
+  var parts=[document.querySelector('.hero h1'),document.querySelector('.hero p')].concat([].slice.call(document.querySelectorAll('.cp-tips li,.cp-avoid')))
+    .map(function(n){return n?clean(n.textContent):''}).filter(Boolean);
+  var vs=speechSynthesis.getVoices(),lc=L==='ar'?'ar':L==='fr'?'fr':'en',v=vs.filter(function(x){return (x.lang||'').toLowerCase().indexOf(lc)===0})[0];
+  set(true);parts.forEach(function(p,i){var u=new SpeechSynthesisUtterance(p);u.lang=L==='ar'?'ar-SA':L==='fr'?'fr-FR':'en-US';if(v)u.voice=v;
+    if(i===parts.length-1)u.onend=function(){set(false)};speechSynthesis.speak(u)})})}else if(say){say.hidden=true}
+/* share: QR code, copy, WhatsApp, Telegram */
+var url=location.origin+location.pathname,title=document.title,qr=document.getElementById('cp3Qr');
+var wa=document.getElementById('cp3Wa'),tg=document.getElementById('cp3Tg'),cp=document.getElementById('cp3Copy');
+if(wa)wa.href='https://wa.me/?text='+encodeURIComponent(title+' '+url);
+if(tg)tg.href='https://t.me/share/url?url='+encodeURIComponent(url)+'&text='+encodeURIComponent(title);
+if(cp)cp.addEventListener('click',function(){var t=cp.textContent;(navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(function(){cp.textContent=((document.getElementById('cp3Ok')||{}).textContent||'✓');setTimeout(function(){cp.textContent=t},1600)}).catch(function(){})});
+if(qr){var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js';s.async=true;
+  s.onload=function(){try{var q=qrcode(0,'M');q.addData(url);q.make();qr.innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true})}catch(e){}};document.head.appendChild(s)}
+})();
+
 var DN_FRESH={"key": "2026-12-23:car-vacuum-buying-guide", "g": [{"slug": "car-vacuum-buying-guide", "ar": "كيف تختار مكنسة السيارة؟", "en": "How to choose a car vacuum", "fr": "Comment choisir un aspirateur de voiture"}]};
 
 /* fresh: guides button badge, deals live dot, floating "new" card */

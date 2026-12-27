@@ -270,6 +270,22 @@ module.exports = async (req, res) => {
     return res.status(500).json({ error: 'missing_config' });
   }
   const q = req.query || {};
+  // Menu photos: /api/products?thumbs=tasbih,smartplug&lang=ar -> top product photo, title, price and lowest price per section
+  if (q.thumbs) {
+    const lang = q.lang === 'ar' || q.lang === 'fr' ? q.lang : 'en';
+    const ks = String(q.thumbs).split(',').map(s => s.replace(/[^a-z0-9]/g, '')).filter(k => NICHES[k]).slice(0, 12);
+    const out = {};
+    await Promise.all(ks.map(async k => {
+      try {
+        const it = await nicheItems(k, lang);
+        if (!it.length) return;
+        const p = it[0], low = Math.min(...it.map(x => Number(x.price) || 1e9));
+        out[k] = { img: p.img, title: String(p.title || '').slice(0, 80), price: p.price, low: low < 1e9 ? String(+low.toFixed(2)) : p.price };
+      } catch (e) {}
+    }));
+    res.setHeader('Cache-Control', Object.keys(out).length ? 's-maxage=21600, stale-while-revalidate=86400' : 's-maxage=300');
+    return res.status(200).json({ thumbs: out });
+  }
   const text = String(q.q || '').replace(/[<>"'`]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 60);
   if (text.length >= 2) {
     const lang = q.lang === 'ar' || q.lang === 'fr' ? q.lang : 'en';
