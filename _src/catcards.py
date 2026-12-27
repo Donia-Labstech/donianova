@@ -81,7 +81,7 @@ CARD = {
  "kidsquran": ("gold", "", "", "يتعلم طفلك الحروف والسور وهو يلعب", "Your child learns letters and surahs through play"),
  "smartplug": ("teal", "🏠 جديد", "🏠 New", "شغّل وأطفئ أجهزتك من هاتفك", "Switch your devices on and off from your phone"),
  "smartbulb": ("teal", "", "", "ألوان وإضاءة تتحكم فيها بصوتك", "Colours and light you control by voice"),
- "robovac": ("teal", "", "", "أرضيات نظيفة وأنت مرتاح", "Clean floors while you relax"),
+ "irremote": ("teal", "", "", "شغّل المكيف قبل أن تصل إلى البيت", "Turn on the air conditioner before you get home"),
  "doorbell": ("teal", "", "", "اعرف من على الباب وأنت في أي مكان", "See who is at the door from anywhere"),
  "smartlock": ("teal", "", "", "افتح بابك ببصمتك أو بهاتفك", "Open your door with a fingerprint or your phone"),
  "tireinflator": ("blue", "🚗 جديد", "🚗 New", "إطارات بالضغط الصحيح في دقائق", "Tyres at the right pressure in minutes"),

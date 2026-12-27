@@ -7,7 +7,7 @@ import frtr
 
 # one icon per section, so each choice is recognisable at a glance
 ICON = {
- "tasbih":"📿","azanclock":"🕌","quranspk":"📗","ramlight":"🏮","kidsquran":"🧸","smartplug":"🔌","smartbulb":"💡","robovac":"🤖","doorbell":"🔔","smartlock":"🗝️","tireinflator":"🛞","jumpstarter":"🔋","carhud":"📟","carcharger":"🚘",
+ "tasbih":"📿","azanclock":"🕌","quranspk":"📗","ramlight":"🏮","kidsquran":"🧸","smartplug":"🔌","smartbulb":"💡","irremote":"📡","doorbell":"🔔","smartlock":"🗝️","tireinflator":"🛞","jumpstarter":"🔋","carhud":"📟","carcharger":"🚘",
  "smartring":"💍","dashcam":"🚗","seccam":"📹","ledstrip":"💡","carvac":"🧹","gamepad":"🎮","massager":"💆","trimmer":"✂️",
  "toothbrush":"🪥","neckfan":"🌀","smartphone":"📱","rugged":"🛡️","tablet":"📲","kidstab":"🧒","ereader":"📖","laptop":"💻",
  "minipc":"🖥️","tvbox":"📺","tvstick":"📡","airmouse":"🎙️","inkjet":"🖨️","a4print":"📄","photoprn":"🖼️","labelprn":"🏷️",
