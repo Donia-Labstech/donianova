@@ -280,7 +280,7 @@ module.exports = async (req, res) => {
         const it = await nicheItems(k, lang);
         if (!it.length) return;
         const p = it[0], low = Math.min(...it.map(x => Number(x.price) || 1e9));
-        out[k] = { img: p.img, title: String(p.title || '').slice(0, 80), price: p.price, low: low < 1e9 ? String(+low.toFixed(2)) : p.price };
+        out[k] = { img: p.img, alts: it.slice(1, 4).map(x => x.img).filter(Boolean), title: String(p.title || '').slice(0, 80), price: p.price, low: low < 1e9 ? String(+low.toFixed(2)) : p.price };
       } catch (e) {}
     }));
     res.setHeader('Cache-Control', Object.keys(out).length ? 's-maxage=21600, stale-while-revalidate=86400' : 's-maxage=300');
