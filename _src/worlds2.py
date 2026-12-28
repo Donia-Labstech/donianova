@@ -84,7 +84,7 @@ CSS = r"""
 .wx-head p{margin:0;color:#52607a;font-size:16px;line-height:1.7}
 .wx-all{display:inline-flex;gap:8px;align-items:center;font-weight:700;font-size:14px;color:#0A1A3F;text-decoration:none;padding:9px 18px;border-radius:999px;border:1px solid rgba(10,26,63,.14);background:#fff;box-shadow:0 6px 18px -10px rgba(10,26,63,.35);transition:transform .25s,box-shadow .25s}
 .wx-all:hover{transform:translateY(-2px);box-shadow:0 12px 26px -12px rgba(10,26,63,.45)}
-.wx-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(196px,auto);grid-auto-flow:dense;gap:18px}
+.wx-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(226px,auto);grid-auto-flow:dense;gap:18px}
 .wx{position:relative;isolation:isolate;overflow:hidden;border-radius:26px;color:#fff;
  background:linear-gradient(150deg,color-mix(in srgb,var(--t2) 92%,#000) 0%,#0B1838 62%,#081430 100%);
  box-shadow:0 1px 0 rgba(255,255,255,.12) inset,0 18px 40px -22px color-mix(in srgb,var(--t2) 80%,#000);
@@ -142,6 +142,8 @@ CSS = r"""
 .wx:not(.wx-big) .wx-n{display:none}
 .wx:not(.wx-big):hover .wx-ph0{transform:scale(1.08) rotate(-4deg)}
 .wx:not(.wx-big) .wx-a b,.wx:not(.wx-big) .wx-chips{max-width:100%}
+.wx:not(.wx-big) .wx-body{padding-top:112px}
+.wx:not(.wx-big) .wx-top{position:absolute;top:20px;inset-inline-start:20px}
 /* big card: fanned stack */
 .wx-big .wx-body{padding:30px 30px 26px;gap:12px}
 .wx-big .wx-ic{width:64px;height:64px;font-size:32px;border-radius:20px}
@@ -164,10 +166,11 @@ CSS = r"""
 @media (max-width:1080px){.wx-grid{grid-template-columns:repeat(2,1fr)}.wx-big,.wx-big.wx-e{grid-column:span 2;grid-row:span 1}.wx-big{min-height:300px}}
 @media (max-width:620px){
  .wx-s{padding:46px 0 26px}.wx-head{margin-bottom:22px}.wx-head p{font-size:14.5px}
- .wx-grid{gap:12px;grid-auto-rows:minmax(170px,auto)}
+ .wx-grid{gap:12px;grid-auto-rows:minmax(160px,auto)}
  .wx-body{padding:14px 14px 13px}.wx-ic{width:42px;height:42px;font-size:20px;border-radius:13px}
  .wx-a b{font-size:15.5px}.wx-chips{display:none}
  .wx:not(.wx-big) .wx-photos{width:58px;height:58px;top:12px;inset-inline-end:12px}
+ .wx:not(.wx-big) .wx-body{padding-top:80px}.wx:not(.wx-big) .wx-top{top:14px;inset-inline-start:14px}
  .wx-go i{width:30px;height:30px}
  .wx-big{min-height:250px}.wx-big .wx-body{padding:20px 18px}.wx-big .wx-chips{display:flex;max-width:58%}
  .wx-big .wx-ic{width:50px;height:50px;font-size:24px}.wx-big .wx-a b{font-size:22px;max-width:58%}
