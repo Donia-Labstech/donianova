@@ -34,6 +34,11 @@ def register_fr():
         if b not in frtr.FR: frtr.FR[b] = c
 
 BIG = {0, 1, 2, 3}  # Trending, Ramadan, Smart home, Car
+# One colour pair per world (hues the "lab" recolor keeps), so the 16 cards are told apart at a glance
+PAL = [("#FFA24C", "#C2410C"), ("#FFD27A", "#065F46"), ("#2FD6C8", "#0B7F86"), ("#FF7A7A", "#B91C1C"),
+       ("#6FB8FF", "#2457D6"), ("#5CF2FF", "#0A84C6"), ("#7DD3FC", "#1D4ED8"), ("#4ADE80", "#15803D"),
+       ("#FBBF24", "#B45309"), ("#38BDF8", "#0369A1"), ("#A3E635", "#4D7C0F"), ("#FB923C", "#9A3412"),
+       ("#F87171", "#991B1B"), ("#5EEAD4", "#0F766E"), ("#34D399", "#047857"), ("#FCD34D", "#A16207")]
 
 def section(lang, W, url):
     ar = lang == "ar"; ix = 0 if ar else 1
@@ -50,7 +55,7 @@ def section(lang, W, url):
                          for j, k in enumerate(keys))
         chips = "".join(f'<a class="wx-chip" href="/{lang}/c/{k}/">{e(nm)}</a>' for k, nm in w["items"][:4 if big else 2])
         cards.append(
-            f'<div class="wx{" wx-big" if big else ""}{side} tone-{w["tone"]}" style="--d:{i}" data-ks="{",".join(keys)}">'
+            f'<div class="wx{" wx-big" if big else ""}{side} tone-{w["tone"]}" style="--d:{i};--t1:{PAL[i % len(PAL)][0]};--t2:{PAL[i % len(PAL)][1]}" data-ks="{",".join(keys)}">'
             f'<span class="wx-mesh" aria-hidden="true"></span><span class="wx-spot" aria-hidden="true"></span><span class="wx-shine" aria-hidden="true"></span>'
             f'<div class="wx-photos" aria-hidden="true">{photos}</div>'
             f'<div class="wx-body"><span class="wx-top"><i class="wx-ic" aria-hidden="true">{w["ic"]}</i><em class="wx-n"><span>{n}</span> {e(t("secs", lang))}</em></span>'
@@ -74,13 +79,13 @@ CSS = r"""
 /* ---------- worlds2: shop by world ---------- */
 .wx-s{padding:70px 0 40px;position:relative}
 .wx-head{display:grid;justify-items:center;text-align:center;gap:10px;margin:0 auto 34px;max-width:720px}
-.wx-kick{font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#0A84C6;background:linear-gradient(90deg,rgba(92,242,255,.16),rgba(255,210,122,.18));padding:7px 14px;border-radius:999px}
+.wx-kick{font-size:12.5px;font-weight:800;letter-spacing:.06em;color:#0A84C6;background:linear-gradient(90deg,rgba(92,242,255,.16),rgba(255,210,122,.18));padding:7px 14px;border-radius:999px}
 .wx-head h2{font-size:clamp(30px,4.2vw,48px);line-height:1.1;margin:0;letter-spacing:-.02em;background:linear-gradient(100deg,#0A1A3F 10%,#1D4ED8 45%,#0A84C6 70%,#C98A1E 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .wx-head p{margin:0;color:#52607a;font-size:16px;line-height:1.7}
 .wx-all{display:inline-flex;gap:8px;align-items:center;font-weight:700;font-size:14px;color:#0A1A3F;text-decoration:none;padding:9px 18px;border-radius:999px;border:1px solid rgba(10,26,63,.14);background:#fff;box-shadow:0 6px 18px -10px rgba(10,26,63,.35);transition:transform .25s,box-shadow .25s}
 .wx-all:hover{transform:translateY(-2px);box-shadow:0 12px 26px -12px rgba(10,26,63,.45)}
 .wx-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(196px,auto);grid-auto-flow:dense;gap:18px}
-.wx{--t1:#6FB8FF;--t2:#2457D6;position:relative;isolation:isolate;overflow:hidden;border-radius:26px;color:#fff;
+.wx{position:relative;isolation:isolate;overflow:hidden;border-radius:26px;color:#fff;
  background:linear-gradient(150deg,color-mix(in srgb,var(--t2) 92%,#000) 0%,#0B1838 62%,#081430 100%);
  box-shadow:0 1px 0 rgba(255,255,255,.12) inset,0 18px 40px -22px color-mix(in srgb,var(--t2) 80%,#000);
  transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s}
