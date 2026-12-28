@@ -691,6 +691,34 @@ if(qr){var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/np
   s.onload=function(){try{var q=qrcode(0,'M');q.addData(url);q.make();qr.innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true})}catch(e){}};document.head.appendChild(s)}
 })();
 
+;(function(){
+/* ---- worlds2: live photos + spotlight for the shop-by-world cards ---- */
+var s=document.querySelector('.wx-s');if(!s)return;s.classList.add('wx-js');
+var L=document.documentElement.lang||'en',cache={},started=0;
+try{cache=JSON.parse(sessionStorage.getItem('nv3t_'+L)||'{}')}catch(e){}
+function fill(){var used={};[].forEach.call(s.querySelectorAll('.wx'),function(c){
+  var low=1e9;(c.dataset.ks||'').split(',').forEach(function(k){var d=cache[k];if(d&&d.low&&+d.low<low)low=+d.low});
+  var f=c.querySelector('.wx-from');if(f&&low<1e9&&!f.firstChild){f.textContent=f.dataset.from+' ';var b=document.createElement('b');b.textContent='$'+low;f.appendChild(b)}
+  [].forEach.call(c.querySelectorAll('.wx-ph'),function(p){var d=cache[p.dataset.k];p.classList.remove('ld');if(!d)return;var im=p.querySelector('img');if(!im||im.getAttribute('src'))return;
+    var src=[d.img].concat(d.alts||[]).filter(function(x){return x&&!used[x]})[0]||d.img;if(!src)return;used[src]=1;
+    im.onload=function(){im.classList.add('on');var i=p.querySelector('i');if(i)i.style.visibility='hidden'};im.src=src;im.hidden=false})})}
+function load(){if(started)return;started=1;
+  var ks=[],seen={};[].forEach.call(s.querySelectorAll('.wx'),function(c){(c.dataset.ks||'').split(',').forEach(function(k){if(k&&!seen[k]&&!cache[k]){seen[k]=1;ks.push(k)}})});
+  [].forEach.call(s.querySelectorAll('.wx-ph'),function(p){if(!cache[p.dataset.k])p.classList.add('ld')});
+  var pre=window.__dnThumbs;if(pre){ks.forEach(function(k){if(pre[k])cache[k]=pre[k]});return fill()}
+  if(!ks.length)return fill();
+  var photo=[].map.call(s.querySelectorAll('.wx-ph'),function(p){return p.dataset.k}).filter(function(k){return ks.indexOf(k)>=0});
+  var rest=ks.filter(function(k){return photo.indexOf(k)<0}),order=photo.concat(rest),batches=[];
+  for(var i=0;i<order.length;i+=12)batches.push(order.slice(i,i+12));
+  Promise.all(batches.map(function(b){return fetch('/api/products?thumbs='+b.join(',')+'&lang='+L).then(function(r){return r.ok?r.json():null}).then(function(j){
+    if(j&&j.thumbs){for(var k in j.thumbs)cache[k]=j.thumbs[k];fill()}}).catch(function(){})})).then(function(){
+    try{sessionStorage.setItem('nv3t_'+L,JSON.stringify(cache))}catch(e){}fill()})}
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){s.classList.add('in');setTimeout(function(){s.classList.add('done')},1700);load();io.disconnect()}})},{rootMargin:'300px 0px'});io.observe(s)}
+else{s.classList.add('in','done');load()}
+s.addEventListener('pointermove',function(ev){var c=ev.target.closest&&ev.target.closest('.wx');if(!c)return;var r=c.getBoundingClientRect();
+  c.style.setProperty('--mx',(ev.clientX-r.left)+'px');c.style.setProperty('--my',(ev.clientY-r.top)+'px')});
+})();
+
 var DN_FRESH={"key": "2026-12-23:car-vacuum-buying-guide", "g": [{"slug": "car-vacuum-buying-guide", "ar": "كيف تختار مكنسة السيارة؟", "en": "How to choose a car vacuum", "fr": "Comment choisir un aspirateur de voiture"}]};
 
 /* fresh: guides button badge, deals live dot, floating "new" card */

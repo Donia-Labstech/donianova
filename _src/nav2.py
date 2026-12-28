@@ -139,7 +139,6 @@ def footer_nav(lang, W, url, secs, guides, site_links):
     gl = "".join(f'<a class="ft-g" href="{url(lang, "guides/"+g["slug"]+"/")}"><i aria-hidden="true">📘</i><span>{e(g["ar" if ar else "en"]["card"])}</span></a>' for g in gs)
     site = "".join(f'<a href="{h}">{e(n)}</a>' for h, n in site_links)
     return (f'<div class="ft-nav">'
-            f'<div class="ft-row"><h4>{e(T["worlds"][ix])}</h4><div class="ft-chips">{world}</div></div>'
             f'<div class="ft-row"><h4>{e(T["top"][ix])}</h4><div class="ft-chips">{top}<a class="ft-chip ft-more" href="{url(lang, "c/")}">🧭 <span>{e(T["all"][ix])}</span></a></div></div>'
             f'<div class="ft-row"><h4>{e(T["guides"][ix])}</h4><div class="ft-gs">{gl}</div></div>'
             f'<nav class="ft-site" aria-label="{e(T["site"][ix])}">{site}</nav></div>')

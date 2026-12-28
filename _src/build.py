@@ -361,7 +361,7 @@ from v11 import devices_band, ph_rotator, V11_JS, CSS_V11
 from v12 import footer_v12, CSS_FOOT
 from v13 import hero_v13, HERO_JS, CSS_HERO
 from polish import CSS_POLISH, POLISH_JS, PREVIEW_JS, recolor, PALETTE_JS, CSS_PAL
-import nav2, nav3
+import nav2, nav3, worlds2
 from nav2 import CSS_NAV2, NAV2_JS
 import fresh
 from fresh import CSS_FRESH
@@ -516,7 +516,7 @@ def home(lang):
   <p class="count" id="count" data-tpl="{e(count_tpl)}" aria-live="polite">{e(count_tpl.replace('{n}', str(len(PRODUCTS))))}</p>
   <div class="grid" id="grid">{''.join(card(p, lang) for p in PRODUCTS)}</div>
 </div></section>
-{worlds_section(lang)}
+{worlds2.section(lang, worlds(lang), url)}
 {brands_band(lang)}
 <section id="how" class="reveal" style="padding-top:8px"><div class="wrap"><div class="head"><div><h2>{e(t['guidesT'])}</h2><p>{e(t['guidesD'])}</p></div></div>
 <div class="guides">{guides}</div></div></section>
@@ -1381,11 +1381,11 @@ def main():
     write("deals.js", DEALS_JS); shutil.copytree("api", os.path.join(OUT, "api"))
     cat = [{"slug":p["slug"],"cat":p["cat"],"ar":{"name":p["ar"][0],"why":p["ar"][1],"best":p["ar"][2]},"en":{"name":p["en"][0],"why":p["en"][1],"best":p["en"][2]}} for p in PRODUCTS]
     write("api/_catalog.js", "module.exports = " + json.dumps(cat, ensure_ascii=False, indent=1) + ";\n")
-    _css = CSS + CSS_V4 + CSS_V5 + CSS_V6 + CSS_V7 + CSS_V8 + CSS_V9 + CSS_V10 + CSS_PROMO + CSS_GLOW + CSS_V11 + CSS_CAT + CSS_FOOT + CSS_HERO + CSS_VOICE + CSS_POLISH + CSS_NAV2 + nav3.CSS + CSS_FRESH + house.CSS + "\n@media (max-width:560px){.lang a{padding:4px 7px;font-size:12px}.lang{gap:0;padding:2px}.tright{gap:6px}}\n@media (max-width:380px){.lang a{padding:4px 6px}}\n"; write("style.css", recolor(_css, "lab")); write("site.js", PREVIEW_JS + JS + NOVA_JS + TILT_JS + NAV_JS + V10_JS + PROMO_JS + V11_JS + HERO_JS + VOICE_JS + POLISH_JS + NAV2_JS + nav3.JS + fresh.fresh_js(GUIDES) + house.JS); shutil.copy("promos.json", os.path.join(OUT, "promos.json")); shutil.copy("labels.json", os.path.join(OUT, "img", "labels.json")); write("favicon.svg", FAVICON); write("index.html", ROOT)
+    _css = CSS + CSS_V4 + CSS_V5 + CSS_V6 + CSS_V7 + CSS_V8 + CSS_V9 + CSS_V10 + CSS_PROMO + CSS_GLOW + CSS_V11 + CSS_CAT + CSS_FOOT + CSS_HERO + CSS_VOICE + CSS_POLISH + CSS_NAV2 + nav3.CSS + worlds2.CSS + CSS_FRESH + house.CSS + "\n@media (max-width:560px){.lang a{padding:4px 7px;font-size:12px}.lang{gap:0;padding:2px}.tright{gap:6px}}\n@media (max-width:380px){.lang a{padding:4px 6px}}\n"; write("style.css", recolor(_css, "lab")); write("site.js", PREVIEW_JS + JS + NOVA_JS + TILT_JS + NAV_JS + V10_JS + PROMO_JS + V11_JS + HERO_JS + VOICE_JS + POLISH_JS + NAV2_JS + nav3.JS + worlds2.JS + fresh.fresh_js(GUIDES) + house.JS); shutil.copy("promos.json", os.path.join(OUT, "promos.json")); shutil.copy("labels.json", os.path.join(OUT, "img", "labels.json")); write("favicon.svg", FAVICON); write("index.html", ROOT)
     for g in os.listdir("."):
         if g.startswith("google") and g.endswith(".html"): shutil.copy(g, os.path.join(OUT, g))
     urls = []
-    nav2.register_fr(worlds("en"), CATP, CARD); nav3.register_fr()
+    nav2.register_fr(worlds("en"), CATP, CARD); nav3.register_fr(); worlds2.register_fr()
     from frtr import tr_html, tr_text, dump_missing
     for lang in LANGS:
         W = (lambda p_, s_: write(p_, tr_html(s_))) if lang == "fr" else write
