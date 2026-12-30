@@ -1,125 +1,155 @@
 {
- "updated": "2026-12-17",
- "source": "AliExpress Affiliate Program newsletter (2026-12-16T11:03:14.000Z 【AliExpress Affiliate Program】Snowfall Offers/Sunshine Savings/Los Reyes Magos on sale!)",
+ "updated": "2026-12-30",
+ "source": "AliExpress Affiliate Program newsletter (2026-12-29T16:03:20.000Z 【AliExpress Affiliate Program】New Year Deals/Local Day/The Three Wise Men is coming!)",
  "campaigns": [
   {
-   "id": "snowfall-offers-dec-2026",
-   "start": "2026-12-15T08:00:00Z",
-   "end": "2026-12-19T07:59:59Z",
+   "id": "new-year-deals-2027",
+   "start": "2026-12-30T08:00:00Z",
+   "end": "2027-01-08T07:59:59Z",
    "name": {
-    "ar": "عروض تساقط الثلوج",
-    "en": "Snowfall Offers",
-    "fr": "Offres de la neige"
+    "ar": "تخفيضات العام الجديد",
+    "en": "New Year Deals",
+    "fr": "Promo du Nouvel An"
    },
    "benefit": {
-    "ar": "خصومات عبر أكواد الشراء على منتجات مختارة",
-    "en": "Coupon discounts on selected products",
-    "fr": "Réductions par codes sur une sélection de produits"
+    "ar": "وفّر أكثر مع أكواد الخصم",
+    "en": "Save more with coupon codes",
+    "fr": "Économisez plus avec des codes promo"
    },
    "regions": {
     "global": {
-     "start": "2026-12-15T08:00:00Z",
-     "end": "2026-12-18T07:59:59Z",
+     "start": "2027-01-01T08:00:00Z",
+     "end": "2027-01-08T07:59:59Z",
      "cur": "$",
      "codes": [
       [
-       "SNAE02",
+       "OTNY02",
        15,
        2
       ],
       [
-       "SNAE06",
-       49,
-       6
+       "OTNY04",
+       30,
+       4
       ],
       [
-       "SNAE12",
-       109,
-       12
+       "OTNY08",
+       65,
+       8
       ],
       [
-       "SNAE23",
-       209,
-       23
+       "OTNY15",
+       119,
+       15
       ],
       [
-       "SNAE32",
-       309,
-       32
+       "OTNY28",
+       229,
+       28
+      ],
+      [
+       "OTNY42",
+       339,
+       42
+      ],
+      [
+       "OTNY55",
+       449,
+       55
       ]
      ]
     },
     "gcc": {
-     "start": "2026-12-15T08:00:00Z",
-     "end": "2026-12-18T07:59:59Z",
+     "start": "2026-12-30T08:00:00Z",
+     "end": "2027-01-08T07:59:59Z",
      "name": {
-      "ar": "عروض تساقط الثلوج",
-      "en": "Snowfall Offers",
-      "fr": "Offres de la neige"
+      "ar": "يوم الاختيار",
+      "en": "Choice Day",
+      "fr": "Choice Day"
      },
      "cur": "SAR",
      "codes": [
       [
-       "SNAE02",
-       15,
-       2
+       "GCC8",
+       71,
+       8
       ],
       [
-       "SNAE06",
-       49,
-       6
+       "GCC19",
+       150,
+       19
       ],
       [
-       "SNAE12",
-       109,
-       12
+       "GCC39",
+       305,
+       39
       ],
       [
-       "SNAE23",
-       209,
-       23
+       "GCC78",
+       615,
+       78
       ],
       [
-       "SNAE32",
-       309,
-       32
+       "GCC125",
+       985,
+       125
+      ],
+      [
+       "GCC170",
+       1350,
+       170
+      ],
+      [
+       "GCC230",
+       1800,
+       230
       ]
      ]
     },
     "fr": {
-     "start": "2026-12-15T08:00:00Z",
-     "end": "2026-12-18T07:59:59Z",
+     "start": "2026-12-29T23:00:00Z",
+     "end": "2027-01-07T22:59:59Z",
      "name": {
-      "ar": "عروض تساقط الثلوج",
-      "en": "Snowfall Offers",
-      "fr": "Offres de la neige"
+      "ar": "اليوم المحلي",
+      "en": "Local Day",
+      "fr": "Local Day"
      },
      "cur": "€",
      "codes": [
       [
-       "SNAE02",
-       15,
+       "FRLD02",
+       19,
        2
       ],
       [
-       "SNAE06",
-       49,
-       6
+       "FRLD05",
+       45,
+       5
       ],
       [
-       "SNAE12",
-       109,
-       12
+       "FRLD07",
+       79,
+       7
       ],
       [
-       "SNAE23",
-       209,
-       23
+       "FRLD15",
+       149,
+       15
       ],
       [
-       "SNAE32",
-       309,
-       32
+       "FRLD26",
+       239,
+       26
+      ],
+      [
+       "FRLD40",
+       369,
+       40
+      ],
+      [
+       "FRLD46",
+       459,
+       46
       ]
      ]
     }
