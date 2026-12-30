@@ -719,7 +719,7 @@ s.addEventListener('pointermove',function(ev){var c=ev.target.closest&&ev.target
   c.style.setProperty('--mx',(ev.clientX-r.left)+'px');c.style.setProperty('--my',(ev.clientY-r.top)+'px')});
 })();
 
-var DN_FRESH={"key": "2026-12-23:car-vacuum-buying-guide", "g": [{"slug": "car-vacuum-buying-guide", "ar": "كيف تختار مكنسة السيارة؟", "en": "How to choose a car vacuum", "fr": "Comment choisir un aspirateur de voiture"}]};
+var DN_FRESH={"key": "2026-12-30:gamepad-buying-guide", "g": [{"slug": "gamepad-buying-guide", "ar": "كيف تختار يد تحكم للألعاب؟", "en": "How to choose a game controller", "fr": "Comment choisir une manette de jeu"}]};
 
 /* fresh: guides button badge, deals live dot, floating "new" card */
 (function(){
