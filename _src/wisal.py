@@ -20,7 +20,7 @@ import os, re, json, html
 E = lambda s: html.escape(s, quote=True)
 TAP = "https://tap.donialabstech.online/?utm_source=donianova&utm_medium=wisal"
 PUSH = {"key": os.environ.get("WISAL_VAPID_PUBLIC", ""), "api": "/api/wisal/"}
-VER = "1"
+VER = "2"
 
 T = {
  "ar": dict(
@@ -212,7 +212,7 @@ CSS = r"""
 .ws-bub.in{transform:none;opacity:1;pointer-events:auto}
 .ws-bub b{color:#F6D98A;font-weight:700;display:block}
 .ws-bub img{width:42px;height:42px;border-radius:10px;object-fit:cover;flex:none;background:#fff}
-@media (max-width:760px){.ws-chip{bottom:calc(92px + env(safe-area-inset-bottom,0px));width:50px;height:50px}.ws-bub{bottom:calc(152px + env(safe-area-inset-bottom,0px))}}
+@media (max-width:760px){.ws-chip{bottom:calc(154px + env(safe-area-inset-bottom,0px));inset-inline-start:12px;width:48px;height:48px}.ws-bub{bottom:calc(212px + env(safe-area-inset-bottom,0px))}.ws-toast{bottom:calc(160px + env(safe-area-inset-bottom,0px))}}
 @keyframes wsPing{0%{box-shadow:0 0 0 0 rgba(61,214,245,.7)}80%,100%{box-shadow:0 0 0 10px rgba(61,214,245,0)}}
 @keyframes wsPlus{0%{opacity:0;top:0}15%{opacity:1;top:-14px}75%{opacity:1;top:-20px}100%{opacity:0;top:-26px}}
 @keyframes wsPop{0%{transform:scale(.6);opacity:.3}60%{transform:scale(1.18)}100%{transform:scale(1);opacity:1}}
@@ -245,7 +245,7 @@ polygon.ws-new{transform-origin:50% 50%;transform-box:view-box;animation:wsPop .
 /* sheet */
 .ws-veil{position:fixed;inset:0;z-index:118;background:rgba(3,8,26,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;transition:opacity .3s}
 .ws-veil.in{opacity:1}
-.ws-sheet{position:fixed;z-index:119;inset-inline:0;bottom:0;max-height:92vh;overflow:auto;overscroll-behavior:contain;border-radius:28px 28px 0 0;padding:20px 18px calc(22px + env(safe-area-inset-bottom,0px));color:#EEF2FF;
+.ws-sheet{scrollbar-width:thin;scrollbar-color:rgba(246,217,138,.35) transparent;position:fixed;z-index:119;inset-inline:0;bottom:0;max-height:92vh;overflow:auto;overscroll-behavior:contain;border-radius:28px 28px 0 0;padding:20px 18px calc(22px + env(safe-area-inset-bottom,0px));color:#EEF2FF;
  background:radial-gradient(80% 50% at 50% 0%,rgba(61,214,245,.12),transparent 70%),linear-gradient(180deg,#0E1F4C,#070F2A);border:1px solid rgba(246,217,138,.22);border-bottom:0;font-family:var(--f-body,system-ui);
  transform:translateY(105%);transition:transform .45s cubic-bezier(.2,.9,.25,1)}
 .ws-sheet.in{transform:none}
@@ -390,7 +390,7 @@ function pushSub(on){if(!WS_PUSH.key)return Promise.resolve(false);return reg().
 var chip=document.createElement('button');chip.type='button';chip.className='ws-chip';chip.setAttribute('aria-haspopup','dialog');
 function paintChip(pop){var lit=S?S.pts%8:0;if(S&&lit===0&&S.pts>0&&pop)lit=8;
  chip.setAttribute('aria-label',T.chip+(S?' · '+TN[tier(S)]+' · '+(S.pts%8)+'/8':''));
- chip.innerHTML=star(S?lit:0,{pop:pop})+'<span class="ws-dot"></span><span class="ws-plus">+'+earned+' '+esc(T.plus)+'</span>'}
+ chip.innerHTML=star(S?lit:0,{pop:pop})+'<span class="ws-dot" aria-hidden="true"></span><span class="ws-plus" aria-hidden="true">+'+earned+' '+esc(T.plus)+'</span>'}
 document.body.appendChild(chip);
 function showChip(){chip.classList.add('in')}
 /* ---- toast ---- */
@@ -407,7 +407,7 @@ function open(){lastFocus=document.activeElement;if(!sheet){veil=document.create
   sheet=document.createElement('div');sheet.className='ws-sheet';sheet.setAttribute('role','dialog');sheet.setAttribute('aria-modal','true');sheet.setAttribute('aria-labelledby','ws-h');
   document.body.appendChild(veil);document.body.appendChild(sheet);sheet.addEventListener('click',onClick);sheet.addEventListener('change',onChange);sheet.addEventListener('keydown',onKey)}
  delArm=false;render();veil.hidden=sheet.hidden=false;requestAnimationFrame(function(){veil.classList.add('in');sheet.classList.add('in')});
- document.documentElement.style.overflow='hidden';setTimeout(function(){var f=sheet.querySelector('input,button.ws-go,button');if(f)f.focus({preventScroll:true})},60)}
+ document.documentElement.style.overflow='hidden';setTimeout(function(){var f=sheet.querySelector('#ws-name')||sheet.querySelector('.ws-go')||sheet.querySelector('.ws-ib');if(f)f.focus({preventScroll:true})},60)}
 function close(){if(!sheet)return;veil.classList.remove('in');sheet.classList.remove('in');document.documentElement.style.overflow='';
  if('speechSynthesis' in window)speechSynthesis.cancel();setTimeout(function(){veil.hidden=sheet.hidden=true},RM?0:420);if(lastFocus&&lastFocus.focus)lastFocus.focus()}
 function onKey(e){if(e.key==='Escape'){close();return}if(e.key!=='Tab')return;var f=[].filter.call(sheet.querySelectorAll('a[href],button,input'),function(x){return x.offsetParent!==null});
