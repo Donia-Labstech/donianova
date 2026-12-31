@@ -1422,6 +1422,7 @@ def main():
     import pwa; pwa.apply(OUT)   # PWA + Android app (TWA) layer
     house.apply(OUT)             # «من مختبر DONIA» block on home + strip on guides
     import greetings_layer; greetings_layer.apply(OUT)   # occasion greetings (Islamic + Algerian days)
+    import wisal; wisal.apply(OUT)   # DONIA TAP star card + Wisal reminders (layer _src/wisal.py)
     print(f"{len(PRODUCTS)} products, {len(urls)} pages -> {OUT}/ (base {BASE})")
 
 main()
