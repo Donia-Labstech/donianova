@@ -1421,6 +1421,7 @@ def main():
         "headers":[{"source":"/img/(.*)","headers":[{"key":"Cache-Control","value":"public, max-age=604800"}]}]}, indent=1))
     import pwa; pwa.apply(OUT)   # PWA + Android app (TWA) layer
     house.apply(OUT)             # «من مختبر DONIA» block on home + strip on guides
+    import wisal; wisal.apply(OUT)   # DONIA TAP star card + Wisal reminders (layer _src/wisal.py)
     print(f"{len(PRODUCTS)} products, {len(urls)} pages -> {OUT}/ (base {BASE})")
 
 main()
