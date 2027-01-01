@@ -191,11 +191,12 @@ JS = r"""
     s=s.replace(/[،,.!?؟]+$/,'').trim();
     return {q:s,b:b,dinar:dinar};
   }
+  function stem(w){return w.replace(/(ات|ة|ه|ون|ين)$/,'').replace(/(es|s)$/,'')}
   function match(q){
     var words=norm(q).split(/[^a-z0-9\u0621-\u064A]+/).filter(function(w){return w.length>2}), best=null, bs=0;
     SECS.forEach(function(r){
       for(var j=1;j<r.length;j++){var nm=norm(r[j]||''), toks=nm.split(/[^a-z0-9\u0621-\u064A]+/).filter(function(w){return w.length>2}); if(!toks.length)continue;
-        var hit=toks.filter(function(x){return words.some(function(w){return w===x||(x.length>3&&w.length>3&&(w.indexOf(x)===0||x.indexOf(w)===0))})}).length, sc=hit/toks.length;
+        var hit=toks.filter(function(x){var sx=stem(x);return words.some(function(w){var sw=stem(w);return w===x||sw===sx||(sx.length>3&&sw.length>3&&(sw.indexOf(sx)===0||sx.indexOf(sw)===0))})}).length, sc=hit/toks.length;
         if(sc>bs||(sc===bs&&best&&toks.length>best.n)){bs=sc;best={k:r[0],n:toks.length};}}
     });
     return bs>=0.67?best.k:'';
@@ -205,9 +206,10 @@ JS = r"""
     return {p:price, o:orig, off:off>0&&off<60?off:0, inflated:off>=60, r:num(p.rating), s:+p.sold||0};}
   function key(p){return norm(p.title||'').replace(/[^a-z0-9\u0621-\u064A]/g,'').slice(0,34)}
   var WL=/(لاسلكي|wireless|sans\s*fil|bluetooth|بلوتوث)/i, WIRED=/(\bwired\b|سلكي|filaire)/i;
+  var ACC=/(كابل شحن|كيبل شحن|مهايئ شاحن|حوض شحن|قاعدة شحن|واقي للشاشة|واقي شاشة|لاصق شاشة|زجاج مقوى|حزام بديل|سوار بديل|أحزمة بديلة|charging cable|charger cable|charging dock|charger adapter|charging cradle|screen protector|protective film|tempered glass|replacement strap|replacement band|watch strap for|watch band for|câble de charge|station de charge|protecteur d.écran|film de protection|verre trempé|bracelet de remplacement)/i;
   function choose(items,budget,q){
-    var seen={}, list=[], wl=WL.test(q||'');
-    items.forEach(function(p){var k=key(p); if(!p.link||!p.img||seen[k])return; if(wl&&WIRED.test((p.title||'').replace(/لاسلكي\S*|wireless/gi,''))&&!WL.test(p.title))return; seen[k]=1; var f=facts(p); if(!f.p)return; list.push({p:p,f:f});});
+    var seen={}, list=[], wl=WL.test(q||''), acc=ACC.test(q||'');
+    items.forEach(function(p){var k=key(p); if(!p.link||!p.img||seen[k])return; if(wl&&WIRED.test((p.title||'').replace(/لاسلكي\S*|wireless/gi,''))&&!WL.test(p.title))return; if(!acc&&ACC.test(p.title||''))return; seen[k]=1; var f=facts(p); if(!f.p)return; list.push({p:p,f:f});});
     if(!list.length)return [];
     var minP=Math.min.apply(null,list.map(function(x){return x.f.p}));
     list.forEach(function(x){var f=x.f; x.v=(f.r||88)*0.5+Math.log10(f.s+10)*12+(minP/f.p)*25+f.off*0.1-(budget&&f.p>budget?40:0);});
