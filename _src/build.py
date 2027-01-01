@@ -177,12 +177,12 @@ footer{background:linear-gradient(165deg,#1B1155,var(--night) 60%,#07041A);paddi
 UI = {
  "en": dict(dir="ltr", other="ar", label="EN", home="Home", view="View on AliExpress", details="Details",
             best="Best for", back="All picks", related="More picks in", disc_short="Affiliate link: we may earn a small commission at no extra cost to you.",
-            site_title="AliExpress deals today at live prices: top-rated phones and smart gadgets | DoniaNova",
-            site_desc="Only the top-rated, best-selling and trending tech, health and travel gear from AliExpress, honestly reviewed, with live prices. In Arabic, English and French."),
+            site_title="AliExpress Deals at Live Prices, Honestly Picked | DoniaNova",
+            site_desc="Tell Nova what you need and your budget, and get 3 AliExpress picks at live prices, each with why we picked it and one honest drawback. Tech, health and travel."),
  "ar": dict(dir="rtl", other="en", label="عربي", home="الرئيسية", view="عرض على علي إكسبريس", details="التفاصيل",
             best="الأنسب لـ", back="كل المختارات", related="مختارات أخرى في", disc_short="رابط عمولة: قد نحصل على عمولة صغيرة دون أي تكلفة إضافية عليك.",
-            site_title="عروض علي إكسبريس اليوم بأسعار حيّة: أفضل الهواتف والأجهزة الذكية | دنيا نوفا DoniaNova",
-            site_desc="نعرض لك فقط الأعلى تقييماً والأكثر مبيعاً والأكثر رواجاً من التقنية والصحة والسفر على علي إكسبريس، بمراجعة صادقة وأسعار حيّة. بالعربية والإنجليزية والفرنسية."),
+            site_title="عروض علي إكسبريس بأسعار حيّة ومختارة بصدق | دنيا نوفا DoniaNova",
+            site_desc="قل ما تحتاجه وميزانيتك، ونختار لك 3 منتجات من علي إكسبريس بأسعار حيّة، مع سبب الاختيار وعيب واحد بصراحة. تقنية وصحة وسفر بالعربية والإنجليزية والفرنسية."),
 }
 
 def _L(lang):
@@ -366,6 +366,8 @@ from nav2 import CSS_NAV2, NAV2_JS
 import fresh
 from fresh import CSS_FRESH
 import house   # «من مختبر DONIA» house-ads layer
+import home2   # home v2: six sections + «Nova picks for you» + compare tray
+import frtr
 
 HOME_CATS = {
  "ar": ("كل أقسام التقنية 🧭","عروض حيّة من علي إكسبريس، تتحدّث تلقائياً كل ساعة.",[("📶","قارئ QR لاسلكي","qrscan"),("⚡","شاحن لاسلكي","wcharge"),("🎧","سماعات رأس لاسلكية","headphone"),("🔊","مكبر صوت بلوتوث","btspeaker"),("🖱️","فأرة لاسلكية","wmouse"),("🚗","CarPlay لاسلكي","carplay"),("📡","مقوّي واي فاي","extender"),("💍","ماسح الخاتم","ringscan"),("🏷️","قارئ الباركود","barcode"),("💾","أقراص SSD محمولة","ssd"),("🗄️","أقراص صلبة خارجية","hdd"),("🔌","شواحن سريعة","charger"),("🔋","بطاريات محمولة","powerbank"),("📱","حوامل الهاتف","phone"),("⌚","ساعات ذكية","watch"),("🎧","سماعات","audio"),("⌨️","لوحات مفاتيح","keyboard"),("✍️","ألواح الكتابة","board"),("🎥","كاميرات ويب","webcam"),("🎙️","ميكروفونات","mic"),("📽️","بروجكتور داتاشو","projector"),("🖥️","شاشات محمولة","monitor"),("🌐","أجهزة الترجمة","translator"),("🖊️","قلم الترجمة","scanpen"),("🎙️","مسجّل صوت","recorder"),("💡","إضاءة وحامل","ringlight"),("🎬","كاميرا أكشن","actioncam"),("💳","بطاقات الذاكرة","microsd"),("🧾","طابعات الفواتير","receiptprn"),("📄","كاميرا المستندات","doccam"),("✈️","محوّلات السفر","travel"),("🧳","ميزان الحقائب","luggage"),("🛡️","حماية RFID","rfid")],
@@ -477,49 +479,37 @@ def wireless_band(lang):
 <div class="wl-grid">{tiles}</div></div></div></section>"""
 
 def home(lang):
+    """Home v2 (Jan 2027): six clear sections. 1 hero (search + pick of the day), 2 «Nova picks for you»,
+    3 most wanted, 4 shop by world, 5 buying guides, 6 Telegram. Lab products, share QR and the footer follow."""
     t = D["T"][_L(lang)]; u = UI[_L(lang)]
-    cats_used = [k for k in CATS if k == "all" or any(p["cat"] == k for p in PRODUCTS)]
-    filters = "".join(f'<button type="button" id="f-{k}" data-cat="{k}" aria-pressed="{str(k=="all").lower()}">{e(CATS[k][_L(lang)])}</button>' for k in cats_used)
-    cta = ("تصفّح المختارات", "🔥 عروض اليوم") if lang == "ar" else ("Browse the picks", "🔥 Today's deals")
     art_items = [p for p in PRODUCTS if p.get("img")][:3]
-    live = "أسعار حيّة · تتحدث كل ساعة" if lang == "ar" else "Live prices · updated hourly"
-    art = '<div class="h-art" aria-hidden="true"><span class="h-live">⚡ ' + e(live) + '</span>' + "".join(
-        f'<div class="fc fc{i+1}"><img src="/{p["img"]}" alt="" width="220" height="220"><b>{e(p[_L(lang)][0][:34])}</b><span>{e(CATS[p["cat"]][_L(lang)])}</span></div>'
-        for i, p in enumerate(art_items)) + '<div class="h-orb"></div></div>'
     fb = [dict(img="/"+p["img"], name=p[_L(lang)][0], cat=CATS[p["cat"]][_L(lang)]) for p in art_items]
-    hero = hero_v13(lang, hsearch(lang), url, fb)
-    TR = {"ar":[("✓","مختارة يدوياً","كل منتج نراجع مواصفاته"),("⚠","عيوب بصراحة","نذكر ما لا يناسبك أيضاً"),("🌍","3 لغات","عربي، إنجليزي، فرنسي"),("↻","تحديث أسبوعي","عروض وحملات جديدة")],
-          "en":[("✓","Hand-picked","Every spec checked"),("⚠","Honest downsides","We say who it is not for"),("🌍","3 languages","Arabic, English, French"),("↻","Updated weekly","New deals and campaigns")]}[_L(lang)]
-    trust = "".join(f'<div><i aria-hidden="true">{a}</i><p style="margin:0"><b>{e(b)}</b><span>{e(c)}</span></p></div>' for a,b,c in TR)
-    count_tpl = ("المعروض: {n}" if lang == "ar" else "Showing: {n}")
+    W = worlds(lang)
+    nsec = len({k for w in W for k, _ in w["items"]})
+    hero = hero_v13(lang, hsearch(lang), url, fb, home2.honest_line(lang, nsec))
     readl = "اقرأ الدليل ←" if lang == "ar" else "Read the guide →"
     guides = "".join(f'<a class="guide" href="{url(lang, "guides/"+g["slug"]+"/")}" style="text-decoration:none;color:inherit"><span class="soon">{e(readl)}</span>{new_badge(g, lang)}<h3>{e(g[_L(lang)]["card"])}</h3><p>{e(g[_L(lang)]["cardp"])}</p></a>' for g in GUIDES)
+    secs, seen = [], set()
+    for (_, en_items), (_, ar_items) in zip(DEALS_T["en"]["tabs"], DEALS_T["ar"]["tabs"]):
+        for (k, en), (_, arn) in zip(en_items, ar_items):
+            if k in seen: continue
+            seen.add(k); secs.append([k, en, arn, frtr.FR.get(en, "")])
     ld = [
       {"@context":"https://schema.org","@type":"WebSite","name":"DoniaNova","url":BASE+url(lang),"inLanguage":lang,
-       "publisher":{"@type":"Organization","name":"DONIA LABS TECH","url":"https://donialabstech.online"}},
-      {"@context":"https://schema.org","@type":"ItemList","name":t["picksT"],"itemListElement":[
-        {"@type":"ListItem","position":i+1,"url":BASE+url(lang,"p/"+p["slug"]+"/"),"name":p[_L(lang)][0]} for i,p in enumerate(PRODUCTS)]}
+       "publisher":{"@type":"Organization","name":"DONIA LABS TECH","url":"https://donialabstech.online"},
+       "potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":BASE+url(lang,"deals/")+"?q={search_term_string}"},"query-input":"required name=search_term_string"}},
+      {"@context":"https://schema.org","@type":"ItemList","name":t["guidesT"],"itemListElement":[
+        {"@type":"ListItem","position":i+1,"url":BASE+url(lang,"guides/"+g["slug"]+"/"),"name":g[_L(lang)]["card"]} for i,g in enumerate(GUIDES)]}
     ]
     return (head(lang, u["site_title"], u["site_desc"], "", jsonld=ld) + masthead(lang, "", hero) + f"""<main>
-<div class="wrap"><div class="trust">{trust}</div></div>
-{promo_bar(lang)}
-{devices_band(lang)}
+{home2.pick_section(lang, secs)}
 {hot_section(lang)}
-{promise_band(lang)}
-{stats_band(lang)}
-{wireless_band(lang)}
-{tg_band(lang)}
-{today_section(lang)}
-<section id="picks"><div class="wrap">
-  <div class="head"><div><h2>{e(t['picksT'])}</h2><p>{e(t['picksD'])}</p></div>
-  <div class="filters" id="filters" role="group">{filters}</div></div>
-  <p class="count" id="count" data-tpl="{e(count_tpl)}" aria-live="polite">{e(count_tpl.replace('{n}', str(len(PRODUCTS))))}</p>
-  <div class="grid" id="grid">{''.join(card(p, lang) for p in PRODUCTS)}</div>
-</div></section>
-{worlds2.section(lang, worlds(lang), url)}
-{brands_band(lang)}
+{promo_bar(lang)}
+{worlds2.section(lang, W, url, ask=False)}
 <section id="how" class="reveal" style="padding-top:8px"><div class="wrap"><div class="head"><div><h2>{e(t['guidesT'])}</h2><p>{e(t['guidesD'])}</p></div></div>
 <div class="guides">{guides}</div></div></section>
+{tg_band(lang)}
+{home2.cmp_tray(lang)}
 """ + footer(lang))
 
 def product(p, lang):
@@ -1381,7 +1371,7 @@ def main():
     write("deals.js", DEALS_JS); shutil.copytree("api", os.path.join(OUT, "api"))
     cat = [{"slug":p["slug"],"cat":p["cat"],"ar":{"name":p["ar"][0],"why":p["ar"][1],"best":p["ar"][2]},"en":{"name":p["en"][0],"why":p["en"][1],"best":p["en"][2]}} for p in PRODUCTS]
     write("api/_catalog.js", "module.exports = " + json.dumps(cat, ensure_ascii=False, indent=1) + ";\n")
-    _css = CSS + CSS_V4 + CSS_V5 + CSS_V6 + CSS_V7 + CSS_V8 + CSS_V9 + CSS_V10 + CSS_PROMO + CSS_GLOW + CSS_V11 + CSS_CAT + CSS_FOOT + CSS_HERO + CSS_VOICE + CSS_POLISH + CSS_NAV2 + nav3.CSS + worlds2.CSS + CSS_FRESH + house.CSS + "\n@media (max-width:560px){.lang a{padding:4px 7px;font-size:12px}.lang{gap:0;padding:2px}.tright{gap:6px}}\n@media (max-width:380px){.lang a{padding:4px 6px}}\n"; write("style.css", recolor(_css, "lab")); write("site.js", PREVIEW_JS + JS + NOVA_JS + TILT_JS + NAV_JS + V10_JS + PROMO_JS + V11_JS + HERO_JS + VOICE_JS + POLISH_JS + NAV2_JS + nav3.JS + worlds2.JS + fresh.fresh_js(GUIDES) + house.JS); shutil.copy("promos.json", os.path.join(OUT, "promos.json")); shutil.copy("labels.json", os.path.join(OUT, "img", "labels.json")); write("favicon.svg", FAVICON); write("index.html", ROOT)
+    _css = CSS + CSS_V4 + CSS_V5 + CSS_V6 + CSS_V7 + CSS_V8 + CSS_V9 + CSS_V10 + CSS_PROMO + CSS_GLOW + CSS_V11 + CSS_CAT + CSS_FOOT + CSS_HERO + CSS_VOICE + CSS_POLISH + CSS_NAV2 + nav3.CSS + worlds2.CSS + CSS_FRESH + house.CSS + home2.CSS + "\n@media (max-width:560px){.lang a{padding:4px 7px;font-size:12px}.lang{gap:0;padding:2px}.tright{gap:6px}}\n@media (max-width:380px){.lang a{padding:4px 6px}}\n"; write("style.css", recolor(_css, "lab")); write("site.js", PREVIEW_JS + JS + NOVA_JS + TILT_JS + NAV_JS + V10_JS + PROMO_JS + V11_JS + HERO_JS + VOICE_JS + POLISH_JS + NAV2_JS + nav3.JS + worlds2.JS + fresh.fresh_js(GUIDES) + house.JS + home2.JS); shutil.copy("promos.json", os.path.join(OUT, "promos.json")); shutil.copy("labels.json", os.path.join(OUT, "img", "labels.json")); write("favicon.svg", FAVICON); write("index.html", ROOT)
     for g in os.listdir("."):
         if g.startswith("google") and g.endswith(".html"): shutil.copy(g, os.path.join(OUT, g))
     urls = []

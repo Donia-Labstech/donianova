@@ -9,7 +9,7 @@ FR = json.load(open(DICT_PATH, encoding="utf-8")) if os.path.exists(DICT_PATH) e
 MISSING = {}
 LETTERS = re.compile(r"[A-Za-z]{2,}|^[A-Za-z]$")
 SKIP_KEYS = {"lang", "home", "tones", "icons", "url", "image", "img", "link", "@type", "@context", "@id", "sameAs", "logo",
-             "item", "priceCurrency", "availability", "inLanguage", "datePublished", "dateModified", "slug", "ic"}
+             "item", "query-input", "urlTemplate", "priceCurrency", "availability", "inLanguage", "datePublished", "dateModified", "slug", "ic"}
 
 def tr_text(s):
     if not s or not LETTERS.search(s): return s

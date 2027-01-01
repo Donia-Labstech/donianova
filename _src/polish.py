@@ -145,7 +145,7 @@ POLISH_JS = r"""
 PREVIEW_JS = r"""
 (function(){var h=location.hostname;
   if(/\.vercel\.app$/.test(h)&&h!=='donianova.vercel.app'&&window.fetch){var f=window.fetch;
-    window.fetch=function(u,o){if(typeof u==='string'&&u.indexOf('/api/')===0)u='/pv/'+u.slice(5);return f.call(this,u,o)}}
+    window.fetch=function(u,o){if(typeof u==='string'&&u.indexOf('/api/')===0){var q=u.slice(5).split('?');u='/api/pvproxy/?__p='+encodeURIComponent(q[0])+(q[1]?'&'+q[1]:'')}return f.call(this,u,o)}}
 })();
 """
 

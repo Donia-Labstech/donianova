@@ -3,9 +3,9 @@
 from html import escape as e
 
 CATS5 = [("tvbox","📺","تي في بوكس","TV boxes"),("laptop","💻","حواسيب","Laptops"),("smartphone","📱","هواتف","Phones"),
-         ("tablet","📲","تابلت","Tablets"),("inkjet","🖨️","طابعات","Printers")]
+         ("tablet","📲","تابلت","Tablets"),("a4print","🖨️","طابعات","Printers")]
 
-def hero_v13(lang, search_html, url, fallback):
+def hero_v13(lang, search_html, url, fallback, honest=""):
     import json as _j, os as _o
     NSEC = len(_j.load(open(_o.path.join(_o.path.dirname(_o.path.abspath(__file__)), "catpages.json"), encoding="utf-8")))
     """fallback: list of up to 3 dicts {img, name, cat} from the reviewed picks (shown until /api/today loads)."""
@@ -24,12 +24,7 @@ def hero_v13(lang, search_html, url, fallback):
  <p class="hx-p">{e(L("نقارن التقييم والمبيعات والسعر الحقيقي، ونقول لك بصدق لمن يناسب كل منتج ولمن لا يناسب.","We compare real ratings, sales and prices, and tell you honestly who each product suits, and who it does not."))}</p>
  {search_html}
  <nav class="hx-cats" aria-label="{e(L("أقسام سريعة","Quick sections"))}">{cats}</nav>
- <ul class="hx-stats">
-  <li><b>85%+</b><span>{e(L("حدّ أدنى للتقييم","minimum rating"))}</span></li>
-  <li><b>{NSEC}</b><span>{e(L("قسماً","sections"))}</span></li>
-  <li><b>3</b><span>{e(L("لغات","languages"))}</span></li>
-  <li><b>24/7</b><span>{e(L("أسعار محدّثة","fresh prices"))}</span></li>
- </ul>
+ {honest}
 </div>
 <div class="hx-art">
  <div class="hx-halo" aria-hidden="true"></div><div class="hx-ring" aria-hidden="true"><i></i><i></i><i></i></div>

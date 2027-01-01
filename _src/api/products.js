@@ -221,8 +221,9 @@ const RULES = {
 
 // Free-text search: Arabic (or mixed) queries are turned into short English keywords,
 // because AliExpress matches English titles far better.
-async function toKeywords(q) {
-  if (!/[\u0600-\u06FF]/.test(q) || !process.env.DEEPSEEK_API_KEY) return q;
+async function toKeywords(q, lang) {
+  // Arabic and French queries are turned into English keywords (the affiliate search works best in English)
+  if (!(/[\u0600-\u06FF]/.test(q) || lang === 'fr') || !process.env.DEEPSEEK_API_KEY) return q;
   try {
     const r = await fetch('https://api.deepseek.com/chat/completions', {
       method: 'POST',
@@ -252,10 +253,13 @@ async function nicheItems(niche, lang, trace) {
   return frOverlay(items, NICHES[niche], lang);
 }
 
+// Listings that claim a Core i7/i9 laptop far below any real price are hidden, not shown as bargains.
+const implausible = p => /core\s*i[79]|\bi[79][- ]?\d{4,5}/i.test(p.title) && /laptop|notebook|computer|حاسوب|لابتوب|كمبيوتر/i.test(p.title) && Number(p.price) < 350;
+
 async function nicheItemsEn(niche, lang, trace) {
   const rule = RULES[niche] || {};
   return (await ali.search(NICHES[niche], { lang, size: 50, trace }))
-    .filter(p => !BANNED.test(p.title))
+    .filter(p => !BANNED.test(p.title) && !implausible(p))
     .filter(p => !(rule.min && Number(p.price) < rule.min))
     .filter(p => !(rule.max && Number(p.price) > rule.max))
     .filter(p => !(rule.drop && rule.drop.test(p.title)))
@@ -293,12 +297,12 @@ module.exports = async (req, res) => {
     const rule = RULES[q.kind] || null;
     const lo = Math.max(0, Number(q.min) || 0), hi = Math.max(0, Number(q.max) || 0);
     try {
-      let kw = await toKeywords(text), raw;
+      let kw = await toKeywords(text, lang), raw;
       try { raw = await ali.search(kw, { lang: lang === 'ar' ? 'ar' : 'en', size: 50 }); }
       catch (e) { if (!rule || !NICHES[q.kind]) throw e; raw = []; }
       if (rule && NICHES[q.kind] && raw.length < 8) { kw = NICHES[q.kind]; raw = await ali.search(kw, { lang: lang === 'ar' ? 'ar' : 'en', size: 50 }); }
       let items = raw
-        .filter(p => !BANNED.test(p.title))
+        .filter(p => !BANNED.test(p.title) && !implausible(p))
         .filter(p => { const r = parseFloat(p.rating); return !(r > 0 && r < 85); });
       if (rule) items = items
         .filter(p => !(rule.min && Number(p.price) < rule.min))
@@ -336,7 +340,7 @@ module.exports = async (req, res) => {
 module.exports.NICHES = NICHES;
 module.exports.nicheItems = nicheItems;
 module.exports.searchText = async (text, lang) => {
-  const kw = await toKeywords(text);
+  const kw = await toKeywords(text, lang);
   const items = (await ali.search(kw, { lang, size: 50 }))
     .filter(p => !BANNED.test(p.title))
     .filter(p => { const r = parseFloat(p.rating); return !(r > 0 && r < 85); });

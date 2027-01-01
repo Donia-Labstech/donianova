@@ -40,10 +40,10 @@ PAL = [("#FFA24C", "#C2410C"), ("#FFD27A", "#065F46"), ("#2FD6C8", "#0B7F86"), (
        ("#FBBF24", "#B45309"), ("#38BDF8", "#0369A1"), ("#A3E635", "#4D7C0F"), ("#FB923C", "#9A3412"),
        ("#F87171", "#991B1B"), ("#5EEAD4", "#0F766E"), ("#34D399", "#047857"), ("#FCD34D", "#A16207")]
 
-def section(lang, W, url):
+def section(lang, W, url, ask=True):
     ar = lang == "ar"; ix = 0 if ar else 1
     arrow = "←" if ar else "→"
-    NS = sum(len(w["items"]) for w in W)
+    NS = len({k for w in W for k, _ in w["items"]})   # unique sections (a section can sit in two worlds)
     cards = []
     for i, w in enumerate(W):
         hook = nav2.WORLD_HOOK[i][ix] if i < len(nav2.WORLD_HOOK) else ""
@@ -71,9 +71,9 @@ def section(lang, W, url):
             f'<div class="wx-head"><span class="wx-kick">{e(t("kicker", lang))}</span><h2>{e(t("h", lang))}</h2><p>{e(p)}</p>'
             f'<a class="wx-all" href="{url(lang, "c/")}">{e(t("all", lang))} <span aria-hidden="true">{arrow}</span></a></div>'
             f'<div class="wx-grid">{"".join(cards)}</div>'
-            f'<div class="ask-nova"><div><b>{e(t("nova_h", lang))}</b><p>{e(t("nova_p", lang))}</p></div>'
-            f'<button type="button" class="btn btn-gold" onclick="var f=document.querySelector(\'.nova-fab\');if(f)f.click()">{e(t("nova_b", lang))}</button></div>'
-            f'</div></section>')
+            + (f'<div class="ask-nova"><div><b>{e(t("nova_h", lang))}</b><p>{e(t("nova_p", lang))}</p></div>'
+               f'<button type="button" class="btn btn-gold" onclick="var f=document.querySelector(\'.nova-fab\');if(f)f.click()">{e(t("nova_b", lang))}</button></div>' if ask else '')
+            + '</div></section>')
 
 CSS = r"""
 /* ---------- worlds2: shop by world ---------- */

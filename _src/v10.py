@@ -1,12 +1,13 @@
 # DoniaNova v10: most-wanted section, welcome promise, image/camera search.
 # All visible strings are server-rendered HTML (Arabic or English), so the FR layer translates them.
 from html import escape as e
+from home2 import cmp_button as _cmp
 
 def hot_section(lang):
     ar = lang == "ar"
     L = (lambda a, b: a if ar else b)
     return f"""<section id="hot" class="hot-s"><div class="wrap">
-<div class="head"><div><span class="hot-pill">{e(L('يتحدّث كل ساعة','Updated hourly'))}</span>
+<div class="head"><div>
 <h2>{e(L('🔥 الأكثر طلباً الآن','🔥 Most wanted right now'))}</h2>
 <p>{e(L('أكثر المنتجات مبيعاً في الأقسام الأكثر رواجاً، بتقييم 85% فأكثر فقط. هذا ما يشتريه الناس فعلاً.','The best sellers in the hottest sections, rated 85%+ only. This is what people actually buy.'))}</p></div>
 <div class="filters hot-sort" id="hotSort" role="group" aria-label="{e(L('ترتيب','Sort'))}">
@@ -20,7 +21,7 @@ def hot_section(lang):
 <a class="hl" target="_blank" rel="sponsored nofollow noopener"><img class="shot" alt="" loading="lazy" width="350" height="350"></a>
 <h3></h3><div class="priceRow"><b></b><s></s></div>
 <div class="meta"><span class="m-sold"></span> <span>{e(L('مبيع','sold'))}</span> · ★ <span class="m-rate"></span></div>
-<div style="margin-top:auto"><a class="go buy" target="_blank" rel="sponsored nofollow noopener">{e(L('🛒 اشترِ الآن','🛒 Buy now'))}</a></div></article></template>
+<div class="hc-acts"><a class="go buy" target="_blank" rel="sponsored nofollow noopener">{e(L('شاهد العرض','See the deal'))}</a>{_cmp(lang)}</div></article></template>
 </div></section>"""
 
 def promise_band(lang):
@@ -124,7 +125,7 @@ V10_JS = r"""
       var n=tpl.content.firstElementChild.cloneNode(true), r=parseFloat(p.rating)||0;
       n.querySelector('.hot-rank').textContent='#'+(i+1);
       n.querySelectorAll('a').forEach(function(a){a.href=p.link});
-      n.querySelector('img').src=p.img;
+      var im=n.querySelector('img'); im.src=p.img; im.alt=p.title;
       n.querySelector('h3').textContent=p.title;
       n.querySelector('.priceRow b').textContent='$'+p.price;
       var s=n.querySelector('.priceRow s'); if(p.orig&&+p.orig>+p.price*1.05&&+p.orig<+p.price*2.5)s.textContent='$'+p.orig; else s.remove();
@@ -132,6 +133,7 @@ V10_JS = r"""
       n.querySelector('.m-rate').textContent=r?r.toFixed(1).replace('.0','')+'%':'—';
       var keep=(+p.sold===maxSold||+p.sold>=5000)?'best':(r>=maxRate-0.2&&r>=97?'top':'hot');
       n.querySelectorAll('[data-b]').forEach(function(b){if(b.getAttribute('data-b')!==keep)b.remove()});
+      var cb=n.querySelector('.cmp-b'); if(cb&&window.dnCmpBind)window.dnCmpBind(cb,{t:p.title,i:p.img,p:p.price,r:p.rating,s:p.sold,l:p.link});
       n.style.animationDelay=(i*35)+'ms';
       grid.appendChild(n);
     });
