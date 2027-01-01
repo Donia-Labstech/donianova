@@ -858,14 +858,14 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
     });
     tbl.innerHTML='<div class="cmp-cols n'+list.length+'">'+cols.join('')+'</div>';
   }
-  document.getElementById('cmpOpen').addEventListener('click',function(){draw();dlg.hidden=false;document.body.style.overflow='hidden';var x=dlg.querySelector('[data-cmpx]');if(x)x.focus();});
+  document.getElementById('cmpOpen').addEventListener('click',function(){draw();dlg.hidden=false;document.body.classList.add('ovl-on');requestAnimationFrame(function(){dlg.classList.add('in')});var x=dlg.querySelector('[data-cmpx]');if(x)x.focus();});
   document.getElementById('cmpClear').addEventListener('click',function(){list=[];save(list);sync();});
-  function close(){dlg.hidden=true;document.body.style.overflow='';}
+  function close(){dlg.classList.remove('in');document.body.classList.remove('ovl-on');setTimeout(function(){dlg.hidden=true},220);}
   dlg.addEventListener('click',function(ev){
     if(ev.target===dlg||ev.target.closest('[data-cmpx]'))return close();
     var r=ev.target.closest('.cmp-rm'); if(r){list.splice(+r.dataset.i,1);save(list);sync();if(!list.length)close();else draw();}
   });
-  document.addEventListener('keydown',function(ev){if(ev.key==='Escape'&&!dlg.hidden)close();});
+  
   sync();
 })();
 
