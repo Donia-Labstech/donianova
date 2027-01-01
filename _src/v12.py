@@ -12,7 +12,7 @@ SVG = {
 }
 
 SECS = [("tvbox","أجهزة Android TV","Android TV boxes"),("laptop","حواسيب محمولة","Laptops"),("smartphone","هواتف ذكية","Smartphones"),
-        ("tablet","أجهزة لوحية","Tablets"),("inkjet","طابعات","Printers"),("barcode","قارئ الباركود","Barcode scanners"),
+        ("tablet","أجهزة لوحية","Tablets"),("a4print","طابعات","Printers"),("barcode","قارئ الباركود","Barcode scanners"),
         ("ssd","أقراص SSD محمولة","Portable SSDs"),("projector","بروجكتور داتاشو","Projectors")]
 
 def footer_v12(lang, guides, url, t, year, worlds=None):
@@ -24,7 +24,7 @@ def footer_v12(lang, guides, url, t, year, worlds=None):
     gl = "".join(f'<a href="{url(lang, "guides/"+g["slug"]+"/")}">{e(g["ar" if ar else "en"]["card"])}</a>' for g in gs)
     site = "".join(f'<a href="{h}">{e(n)}</a>' for h, n in [
         (url(lang), L("الرئيسية","Home")), (url(lang, "deals/"), L("عروض اليوم","Today's deals")),
-        (url(lang, "c/"), L("كل الأقسام","All sections")), (url(lang) + "#devices", L("المستشار الذكي للأجهزة","Smart device advisor")),
+        (url(lang, "c/"), L("كل الأقسام","All sections")), (url(lang) + "#pick", L("نوفا تختار لك","Nova picks for you")),
         (url(lang, "guides/"), L("كل أدلة الشراء","All buying guides")), ("https://donialabstech.online/ramadan/", L("رمضان العائلة","Family Ramadan planner")), ("/privacy/", L("سياسة الخصوصية","Privacy policy"))])
     soc = (f'<a class="fs-b fs-fb" href="https://www.facebook.com/305535802642278" target="_blank" rel="noopener" aria-label="Facebook">{SVG["fb"]}</a>'
            f'<a class="fs-b fs-tg" href="https://t.me/donianova_deals" target="_blank" rel="noopener" aria-label="{e(L("قناة تيليغرام","Telegram channel"))}">{SVG["tg"]}</a>'
@@ -38,7 +38,7 @@ def footer_v12(lang, guides, url, t, year, worlds=None):
         from nav2 import footer_nav
         site_l = [(h, n) for h, n in [
             (url(lang), L("الرئيسية","Home")), (url(lang, "deals/"), L("عروض اليوم","Today's deals")),
-            (url(lang) + "#devices", L("المستشار الذكي للأجهزة","Smart device advisor")),
+            (url(lang) + "#pick", L("نوفا تختار لك","Nova picks for you")),
             (url(lang, "guides/"), L("كل أدلة الشراء","All buying guides")), ("https://donialabstech.online/ramadan/", L("رمضان العائلة","Family Ramadan planner")), ("/privacy/", L("سياسة الخصوصية","Privacy policy"))]]
         cols = footer_nav(lang, worlds, url, SECS, guides, site_l); grid_cls = " fx3"
     else:

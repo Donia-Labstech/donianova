@@ -33,7 +33,7 @@ def hero_v13(lang, search_html, url, fallback, honest=""):
   <div class="hx-img"><img id="hxImg" src="{e(f[0]["img"])}" alt="" width="300" height="300"></div>
   <h2 id="hxName">{e(f[0]["name"])}</h2>
   <div class="hx-meta"><b id="hxPrice"></b><span id="hxRate"></span><span id="hxSold"></span></div>
-  <div class="hx-acts"><a class="hx-buy" id="hxBuy" href="{url(lang, "deals/")}" target="_blank" rel="sponsored nofollow noopener">{e(L("🛒 اطلبه الآن","🛒 Order now"))}</a><a class="hx-cmp" id="hxCmp" href="{url(lang, "deals/")}">{e(L("قارن القسم","Compare section"))} {arrow}</a></div>
+  <div class="hx-acts"><a class="hx-buy" id="hxBuy" href="{url(lang, "deals/")}" target="_blank" rel="sponsored nofollow noopener">{e(L("شاهد العرض","See the deal"))}</a><a class="hx-cmp" id="hxCmp" href="{url(lang, "deals/")}">{e(L("قارن القسم","Compare section"))} {arrow}</a></div>
  </article>
  {mini("hx-m1", f[1])}
  {mini("hx-m2", f[2])}
