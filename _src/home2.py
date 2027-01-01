@@ -139,7 +139,8 @@ JS = r"""
   function draw(){
     if(list.length<2){tbl.innerHTML='<p class="cmp-one">'+esc(t('one'))+'</p>';return;}
     var pr=list.map(function(p){return num(p.p)}), ra=list.map(function(p){return num(p.r)}), so=list.map(function(p){return +p.s||0});
-    var iP=pr.indexOf(Math.min.apply(null,pr)), iR=ra.indexOf(Math.max.apply(null,ra)), iS=so.indexOf(Math.max.apply(null,so));
+    function one(a,v){return a.filter(function(x){return x===v}).length===1?a.indexOf(v):-1}
+    var iP=one(pr,Math.min.apply(null,pr)), iR=one(ra,Math.max.apply(null,ra)), iS=one(so,Math.max.apply(null,so));
     var cols=list.map(function(p,i){
       return '<div class="cmp-col"><button type="button" class="cmp-rm" data-i="'+i+'" aria-label="'+esc(t('rm'))+'">×</button><img src="'+esc(p.i)+'" alt="'+esc(p.t)+'" width="120" height="120"><b class="cmp-t">'+esc(p.t)+'</b>'
         +'<dl><dt>'+esc(t('price'))+'</dt><dd'+(i===iP?' class="win"':'')+'>$'+esc(p.p)+(i===iP?' <em>'+esc(t('cheap'))+'</em>':'')+'</dd>'
